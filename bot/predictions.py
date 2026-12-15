@@ -10,7 +10,7 @@ import factor_scan
 import odds_snapshot
 from config import (
     DOCS_DIR, FLAT_STAKE, LEAGUES, LESSONS_FILE, LOGO_CANDIDATES, MIN_EXPECTED_VALUE, MSK, ODDS_CANDIDATE_MAX,
-    ODDS_HARD_MIN, ODDS_WORKING_MIN, OUT_DIR, OWNER_RULES_FILE, PICKS_PER_DAY, RULES_FILE, SHORTLIST_SIZE,
+    ODDS_HARD_MIN, ODDS_WORKING_MIN, OUT_DIR, OWNER_RULES_FILE, PICKS_PER_DAY, ROOT, RULES_FILE, SHORTLIST_SIZE,
     SITE_DATA_FILE, STARTING_BANK,
 )
 from gemini_client import GeminiError, call_json
@@ -101,6 +101,33 @@ def _shortlist_fast(candidates: list) -> list:
     return candidates[:SHORTLIST_SIZE]
 
 
+def _format_picks_post(picks: list) -> str:
+    lines = [
+        "📊 <b>PRO-SPORTIK • ПРОГНОЗЫ ДНЯ</b>",
+        f"<i>Виртуальный банк: флэт {FLAT_STAKE} € (2% от стартового банка {STARTING_BANK} €)</i>",
+    ]
+    for i, p in enumerate(picks, start=1):
+        icon = "🏒" if p["sport"] == "Хоккей" else "⚽"
+        lines.append(
+            f"<b>{i}. {icon} {esc(p['league'])} • {esc(p['kickoff'])}</b>\n"
+            f"<b>{esc(p['match'])}</b>\n"
+            f"🎯 Прогноз: <b>{esc(p['market'])}</b> — кэф <b>{float(p['odds']):.2f}</b>\n"
+            f"💡 {esc(p['reasoning'])}"
+        )
+    return "\n\n".join(lines)
+
+
+def mark_picks_published(pick_ids: set) -> None:
+    site_data = load_site_data()
+    changed = False
+    for p in site_data.get("picks", []):
+        if p.get("id") in pick_ids and not p.get("published"):
+            p["published"] = True
+            changed = True
+    if changed:
+        save_site_data(site_data)
+
+
 def select_daily_picks(force: bool = False) -> tuple:
     """
     Runs:
@@ -114,8 +141,24 @@ def select_daily_picks(force: bool = False) -> tuple:
     today_iso = datetime.now(MSK).date().isoformat()
     existing_today = [p for p in site_data.get("picks", []) if p.get("date") == today_iso]
     if existing_today and not force:
-        log.info("Today's picks already generated (%d)", len(existing_today))
-        return existing_today, "", None
+        if all(p.get("published") for p in existing_today):
+            log.info("Today's picks already generated and published (%d)", len(existing_today))
+            return existing_today, "", None
+        log.info("Today's picks exist from dry-run but were not published yet — preparing Telegram post.")
+        f_card = None
+        f_path = ROOT / "data" / "factors" / f"{today_iso}.json"
+        if f_path.exists():
+            try:
+                saved_facts = json.loads(f_path.read_text(encoding="utf-8"))
+                snap_ev = (odds_snapshot.load_snapshot(today_iso) or {}).get("events", [])
+                if isinstance(saved_facts, list) and not any(f.get("card_published") for f in saved_facts):
+                    f_card = factor_scan.build_card(saved_facts, snap_ev)
+                    for f in saved_facts:
+                        f["card_published"] = True
+                    f_path.write_text(json.dumps(saved_facts, ensure_ascii=False, indent=1), encoding="utf-8")
+            except (ValueError, KeyError):
+                f_card = None
+        return existing_today, _format_picks_post(existing_today), f_card
     if force and existing_today:
         site_data["picks"] = [p for p in site_data["picks"] if p.get("date") != today_iso]
 
@@ -209,19 +252,7 @@ def select_daily_picks(force: bool = False) -> tuple:
 
     save_site_data(site_data)
 
-    lines = [
-        "📊 <b>PRO-SPORTIK • ПРОГНОЗЫ ДНЯ</b>",
-        f"<i>Виртуальный банк: флэт {FLAT_STAKE} € (2% от стартового банка {STARTING_BANK} €)</i>",
-    ]
-    for i, p in enumerate(added, start=1):
-        icon = "🏒" if p["sport"] == "Хоккей" else "⚽"
-        lines.append(
-            f"<b>{i}. {icon} {esc(p['league'])} • {esc(p['kickoff'])}</b>\n"
-            f"<b>{esc(p['match'])}</b>\n"
-            f"🎯 Прогноз: <b>{esc(p['market'])}</b> — кэф <b>{p['odds']:.2f}</b>\n"
-            f"💡 {esc(p['reasoning'])}"
-        )
-    post_html = "\n\n".join(lines)
+    post_html = _format_picks_post(added)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "predictions_post.html").write_text(post_html, encoding="utf-8")
     if factor_card:

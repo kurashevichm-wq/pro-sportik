@@ -73,6 +73,7 @@ def main() -> None:
                     button_text="📊 Открыть полную статистику",
                     button_url=site_url,
                 )
+                predictions.mark_picks_published({p["id"] for p in picks})
 
 
 if __name__ == "__main__":
