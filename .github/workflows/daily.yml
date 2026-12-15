@@ -1,0 +1,73 @@
+name: PRO-SPORTIK Daily AI Automation
+
+on:
+  schedule:
+    # 06:00 UTC = 09:00 МСК (Расчет вчерашних ставок + Утренняя газета + «Сломанная линия»)
+    - cron: '0 6 * * *'
+    # 07:30 UTC = 10:30 МСК («Фактор вне таблицы» + 2 прогноза дня + обновление мини-сайта)
+    - cron: '30 7 * * *'
+    # 21:30 UTC = 00:30 МСК (Ночная проверка завершившихся матчей и обновление банка)
+    - cron: '30 21 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Что запустить прямо сейчас?'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - morning
+          - predictions
+          - settle
+
+permissions:
+  contents: write
+
+jobs:
+  run-pro-sportik:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run PRO-SPORTIK AI Bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          TIMEZONE: Europe/Moscow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ github.event.inputs.mode }}"
+          elif [ "${{ github.event.schedule }}" = "0 6 * * *" ]; then
+            MODE="morning"
+          elif [ "${{ github.event.schedule }}" = "30 7 * * *" ]; then
+            MODE="predictions"
+          else
+            MODE="settle"
+          fi
+          python bot/pro_sportik.py --mode "$MODE" --publish
+
+      - name: Save updated statistics, odds snapshots & hidden lessons
+        run: |
+          git config user.name "pro-sportik-bot"
+          git config user.email "bot@pro-sportik.local"
+          git add docs/data.json docs/data.js docs/latest_cover.jpg docs/logo.jpg lessons_hidden.json data/
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-update PRO-SPORTIK stats, snapshots & lessons [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

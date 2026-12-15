@@ -1,0 +1,84 @@
+[
+ {
+  "event_id": "30aea35d6ace20c82f0fea822bb8f3c6",
+  "category": "вспышка болезни в команде",
+  "fact_ru": "Лидер «Флориды» Мэттью Ткачук пропустит матч из-за болезни.",
+  "impact_ru": "Отсутствие ключевого форварда первого звена значительно снижает атакующий потенциал и эффективность большинства «Пантерз».",
+  "affected_market": "Индивидуальный тотал Флориды (Меньше), Исход матча",
+  "strength": "HIGH",
+  "item_ids": [
+   8,
+   10
+  ],
+  "sources": [
+   {
+    "publisher": "NHL.com",
+    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1SSXpULS1Tc1JVOEZoTEpxaVd0bEphOGRkMkQ2a0JQV0NISmkyN24tclNrUlYzUXFxcXczZ0NWS3h5MjhhbV8yVFNsZzJaVGo4clpnM1VmYjVvMzB1U3RrSWdMTnhaUjEtVjlqcEVzbGtYTlNCTjZ3RmNLYjBqTEk?oc=5"
+   },
+   {
+    "publisher": "Florida Hockey Now",
+    "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONUxQU0dJcnlVTENXbXU1aEc5Ny1PSXJVNm9EbjhiZkY4QUxzS3QzVlY1RGdWQmhGYXAzS0owU0RXVkpqMm9MeGxkR3hwT24zOHVXVkY5S1Z0TGpZOEUwbmxURHN6RWMzY3JzMkNOUDhzS1h1OXVBbXN1VHlrXzZLQTJNQmZlYnNlTEFTaEswRUdKMFg2VFF0eGFFbFN4VmhGWDhtSGNTUzR5OXBtd1Z2VHBXc1BpWmhDZldVWXg3TWVXYUZYemJWUnU4eUllM1JObmtBOTFGVWstbDkyVXFkWnRDellpMTRQ?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "30aea35d6ace20c82f0fea822bb8f3c6",
+  "category": "тяжелая логистика",
+  "fact_ru": "Защитник «Бостона» Никита Задоров выбыл на длительный срок из-за перелома руки.",
+  "impact_ru": "Потеря ведущего защитника силового плана ослабляет оборону «Брюинз» и их способность вести физическую борьбу перед воротами.",
+  "affected_market": "Тотал голов (Больше), Исход матча",
+  "strength": "MEDIUM",
+  "item_ids": [
+   2,
+   7
+  ],
+  "sources": [
+   {
+    "publisher": "Boston Hockey Now",
+    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWTVPcWp3Vi0zV2s1S2FYVE9FQ2YzaG1zWjdwR2o3YTdLMi1uT0V3a2pOTDkxVGlNUFVMa21kcHVwb0VBZG1iYzJFTFl4OU96YTZ5M2RDeEU2dVVET1hycjM3Ym03UjRSaXdtTTgtMnpTMVlVUFdTUFNzZGdzUHhaMXdpVllqMmRST1djOGNR?oc=5"
+   },
+   {
+    "publisher": "Boston.com",
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOY3VoR240MXBXQnpfSXd0dnlDUTVlakJaUXU5aE5wMUI1dm54cEMyU3M5VFhxTDZYLTR4aHhuVVFlLVREMmprUVp3dV83UGJFNW96RWE2NElGdGx2YzBxTDZFUld1azJJTWRvTDBVb2ZWUWlOcURyUGtZdi02d2RWcm9jWmZ1N29CU0JSRUxHN3FvU2JlZnhhMHNoNUZMalBaSnhuXzd6aTMzN3pnUVNFbkxsek5hNjZXeG1UNS1TVFdNQ00?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "18590d9ee1c5a859dfbbdd91312f400b",
+  "category": "вспышка болезни в команде",
+  "fact_ru": "Нападающий «Баффало» Джош Норрис борется с гриппом, что ставит под вопрос его готовность.",
+  "impact_ru": "Болезнь игрока топ-6 может привести к его отсутствию или резкому снижению физических кондиций во время игры.",
+  "affected_market": "Индивидуальный тотал Баффало (Меньше)",
+  "strength": "MEDIUM",
+  "item_ids": [
+   16
+  ],
+  "sources": [
+   {
+    "publisher": "Buffalo Hockey Beat",
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcnViM3MyQV93d1MySlF1LW1EbkJNRXpaem15OVZCZFNINVFxbEVVS0k4UG5TVnZLeGtLOVc4NEIyMC1jQjBCTVctbjk2OHhnQkNyMVk2SXV1emc5a1Y2TE5QcUpnaXJBUEhiWUxEY1lraUdEZXNiTDU1UmVhMDdsdjc3b2JySjNWbWItbURCWHdQNUFKc1k5S3Y2YTRIS0RVcnhhR3poWE0?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "9374d22f89ae34b8218d8c85399c96bf",
+  "category": "разлад",
+  "fact_ru": "Марио Лемье и Рон Беркл официально вышли из состава владельцев «Питтсбурга».",
+  "impact_ru": "Уход легендарных владельцев создает эмоциональный фон неопределенности в организации, что может косвенно влиять на настрой команды.",
+  "affected_market": "Исход матча",
+  "strength": "LOW",
+  "item_ids": [
+   52
+  ],
+  "sources": [
+   {
+    "publisher": "DK Pittsburgh Sports",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVXVHZkwxa1AtcFJ0WlBCVUZGeGV1MnQySzlYR1QxWk4zT3Y3WlRYallOMkdZdmpLTl9GTlN4Z0xjSXBVLXRwb0xQSlRmdEwyaURHUjVPYVFRZG54QkFyVTljanVDRTROYV90bDFTRnlrN3dUZXpieENnWkxKMnZCVDRfNmFhZm5CWE5wWmIzTEhoa01RbFRRTGhJOXZEV0pCTzdGdUFZQ2dqTzBIMkRMMVRqeHl0dFE?oc=5"
+   }
+  ],
+  "verified": true
+ }
+]

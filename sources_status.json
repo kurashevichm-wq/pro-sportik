@@ -1,0 +1,119 @@
+{
+  "_meta": {
+    "checked_at": "2026-12-09",
+    "source_file": "C:\\SPORT\\TOP.MD",
+    "total_unique_urls_tested": 77,
+    "note": "Классификация сайтов из TOP.MD для автоматического ежедневного сбора без обхода антибот-защит и капч."
+  },
+  "working_for_daily_bot": {
+    "livescore_and_results": [
+      "https://flashscorekz.com",
+      "https://www.flashfootball.com",
+      "https://www.livescore.com",
+      "https://www.livescore.in",
+      "https://www.soccer24.com",
+      "https://www.fctables.com"
+    ],
+    "team_and_match_stats": [
+      "https://makeyourstats.com",
+      "https://www.thestatsdontlie.com",
+      "https://www.adamchoi.co.uk",
+      "https://corner-stats.com",
+      "https://www.betclan.com",
+      "https://gamescreener.com",
+      "https://www.statarea.com"
+    ],
+    "xg_metrics": [
+      "https://understat.com",
+      "https://footballxg.com",
+      "https://xgscore.io"
+    ],
+    "odds_movement_and_moneyway": [
+      "https://arbworld.net",
+      "https://betwatch.fr",
+      "https://www.oddsmath.com",
+      "https://www.betmonitor.com/dropping-odds/",
+      "https://bettingexperience.com",
+      "https://www.sports-betting-explorer.com"
+    ],
+    "injuries_and_lineups": [
+      "https://www.injuriesandsuspensions.com",
+      "https://www.fantasyfootballscout.co.uk",
+      "https://www.betclan.com"
+    ],
+    "math_probabilities_cross_check": [
+      "https://www.prosoccer.eu",
+      "https://ratingbet.com",
+      "https://www.bettingclosed.com",
+      "https://www.over25tips.com",
+      "https://progsport.com",
+      "https://accagenerator.com",
+      "https://bet-hub.com"
+    ],
+    "official_leagues": [
+      "https://www.premierleague.com",
+      "https://www.bundesliga.com",
+      "https://ligue1.com",
+      "https://eredivisie.eu",
+      "https://www.legaseriea.it"
+    ],
+    "other_sports_only_ignored_for_football_hockey": [
+      "https://www.tennisexplorer.com",
+      "https://www.tennis-predictions.com",
+      "https://foretennis.com",
+      "https://zcodesystem.com",
+      "https://inplayguru.com",
+      "https://livepick.eu"
+    ]
+  },
+  "blocked_by_antibot_or_403": [
+    "Totalcorner.com",
+    "Soccerstats.com",
+    "Nb-bet.com",
+    "Nb-bet.com/odds-scanner",
+    "Nb-bet.com/value-trends",
+    "Footballfetch.com",
+    "Tennislive.net",
+    "Btfodds.com",
+    "Sofascore.com/betting-tips-today",
+    "Soccer-rating.com",
+    "Football-lineups.com",
+    "Forebet.com",
+    "Btfstats.com",
+    "Btfstats.com/team-streaks",
+    "Bettingtips1x2.com",
+    "Statschecker.com",
+    "Transfermarkt.world"
+  ],
+  "timeout_or_tls_blocked": [
+    "24score.pro",
+    "Fbref.com",
+    "Oddshelp.com",
+    "Betzona.ru/injuriesandsuspensions",
+    "Vprognoze.ru",
+    "Betteam.pro",
+    "Betonmobile.ru",
+    "Legalbet.ru",
+    "Legalbet.ru/trends/",
+    "Vseprosport.ru",
+    "Betinfo.cc",
+    "Zulubet.com",
+    "Smart-tables.ru/trends",
+    "Laliga.com",
+    "Premierliga.ru"
+  ],
+  "repurposed_or_typo_excluded": [
+    {
+      "url": "Goaloo1.com",
+      "reason": "Домен перекуплен под сторонний сайт азиатской лотереи"
+    },
+    {
+      "url": "Megafooty.com",
+      "reason": "Домен переделан в стриминговую заглушку без статистики"
+    },
+    {
+      "url": "Ttf.org",
+      "reason": "Опечатка в исходном списке (вместо Tff.org) — ведет на неспортивный ресурс"
+    }
+  ]
+}
