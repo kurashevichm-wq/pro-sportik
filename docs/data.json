@@ -2,7 +2,7 @@
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "15.12.2026 08:38 МСК",
+  "updated_at": "15.12.2026 09:10 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -21,7 +21,23 @@
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Отсутствие ключевого форварда гостей Мэттью Ткачука существенно снижает креативный потенциал «Флориды» в позиционном нападении и спецбригадах большинства. Принципиальный характер противостояния непримиримых соперников традиционно смещает акцент в сторону жесткого силового хоккея у бортов, поэтому планка в 6.5 шайб выглядит завышенной с точки зрения математического ожидания.",
-      "published": true
+      "published": true,
+      "sport_key": "icehockey_nhl",
+      "odds_open": 1.83,
+      "odds_close": null,
+      "clv_pct": null,
+      "market_type": "ТМ",
+      "odds_bucket": "1.80-1.99",
+      "fair_odds": 1.87,
+      "math_prob": 0.5355,
+      "math_edge_pct": -2.0,
+      "expected_total": 6.13,
+      "triggers": [
+        "poisson_value"
+      ],
+      "key_factors": [
+        "poisson_value"
+      ]
     },
     {
       "id": "2026-12-15-02",
@@ -40,7 +56,28 @@
       "stake": 20,
       "status": "PENDING",
       "reasoning": "«Лос-Анджелес» системно навязывает соперникам плотный хоккей через схему 1-3-1 в средней зоне, эффективно гася темп и минимизируя моменты высокого качества на контратаках. «Детройт» против закрытых команд регулярно испытывает дефицит бросков со слота, что делает сценарный исход с небольшим количеством шайб и страховкой на расход наиболее надежным выбором.",
-      "published": true
+      "published": true,
+      "sport_key": "icehockey_nhl",
+      "odds_open": 1.86,
+      "odds_close": null,
+      "clv_pct": null,
+      "market_type": "ТМ",
+      "odds_bucket": "1.80-1.99",
+      "fair_odds": 2.21,
+      "math_prob": 0.4523,
+      "math_edge_pct": -15.87,
+      "expected_total": 6.28,
+      "triggers": [
+        "poisson_value"
+      ],
+      "key_factors": [
+        "poisson_value"
+      ]
     }
-  ]
+  ],
+  "clv_summary": {
+    "tracked_count": 0,
+    "avg_clv_pct": null,
+    "positive_clv_count": 0
+  }
 }

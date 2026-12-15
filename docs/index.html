@@ -196,6 +196,11 @@
         <div class="kpi-sub">Доходность с оборота</div>
       </div>
       <div class="kpi">
+        <div class="kpi-label">Средний CLV</div>
+        <div class="kpi-val" id="kpiClv">—</div>
+        <div class="kpi-sub" id="kpiClvSub">Перевес над закрытием</div>
+      </div>
+      <div class="kpi">
         <div class="kpi-label">Процент побед</div>
         <div class="kpi-val" id="kpiWinrate">0.0%</div>
         <div class="kpi-sub">Без учета возвратов</div>
@@ -247,7 +252,8 @@
             <th>Спорт / Лига</th>
             <th>Матч</th>
             <th>Прогноз</th>
-            <th>Кэф</th>
+            <th>Кэф (Откр / Закр)</th>
+            <th>CLV</th>
             <th>Ставка</th>
             <th>Статус</th>
             <th>P&amp;L (€)</th>
@@ -378,14 +384,18 @@
 
       let bank = startBank, peak = startBank, maxDD = 0;
       let wins = 0, losses = 0, voids = 0, settledCount = 0, turnover = 0, oddsSum = 0;
+      const clvValues = [];
       const chartPoints = [{ label: "Старт", bank: startBank }];
 
       // Chronological calculation
       const chrono = [...picks].sort((a, b) => (a.date + (a.id || "")).localeCompare(b.date + (b.id || "")));
       chrono.forEach(p => {
         const stake = Number(p.stake || flat);
-        const odds = Number(p.odds || 1.75);
+        const odds = Number(p.odds_open || p.odds || 1.75);
         oddsSum += odds;
+        if (p.clv_pct !== undefined && p.clv_pct !== null) {
+          clvValues.push(Number(p.clv_pct));
+        }
         if (p.status === "WIN") {
           const pnl = +(stake * (odds - 1)).toFixed(2);
           p.pnl = pnl; bank = +(bank + pnl).toFixed(2);
@@ -423,6 +433,20 @@
       roiEl.textContent = (Number(roi) > 0 ? "+" : "") + roi + "%";
       roiEl.className = "kpi-val " + (Number(roi) >= 0 ? "pos" : "neg");
 
+      const clvEl = document.getElementById("kpiClv");
+      const clvSubEl = document.getElementById("kpiClvSub");
+      if (clvValues.length > 0) {
+        const avgClv = clvValues.reduce((a, b) => a + b, 0) / clvValues.length;
+        const beatCnt = clvValues.filter(v => v > 0).length;
+        clvEl.textContent = (avgClv > 0 ? "+" : "") + avgClv.toFixed(2) + "%";
+        clvEl.className = "kpi-val " + (avgClv >= 0 ? "pos" : "neg");
+        clvSubEl.textContent = `Побeда линии: ${beatCnt} из ${clvValues.length}`;
+      } else {
+        clvEl.textContent = "Ждем старт";
+        clvEl.className = "kpi-val";
+        clvSubEl.textContent = "Замер за 5–10 мин до игры";
+      }
+
       document.getElementById("kpiWinrate").textContent = winrate + "%";
       document.getElementById("kpiAvgOdds").textContent = avgOdds;
       document.getElementById("kpiDrawdown").textContent = fmtEur(-maxDD);
@@ -432,7 +456,10 @@
       const reverse = [...chrono].reverse();
       const latestTwo = reverse.slice(0, 2);
       const todayBox = document.getElementById("todayPicks");
-      todayBox.innerHTML = latestTwo.length ? latestTwo.map(p => `
+      todayBox.innerHTML = latestTwo.length ? latestTwo.map(p => {
+        const openO = Number(p.odds_open || p.odds).toFixed(2);
+        const fairInfo = p.fair_odds ? `<div style="font-size:0.76rem;color:var(--win);margin-bottom:8px;">📐 Матем. модель: справедливый кэф <b>${Number(p.fair_odds).toFixed(2)}</b> (перевес <b>+${Number(p.math_edge_pct || 0).toFixed(1)}%</b>)${p.odds_close ? ` • Закрытие: <b>${Number(p.odds_close).toFixed(2)}</b> (CLV <b>${p.clv_pct > 0 ? '+' : ''}${Number(p.clv_pct).toFixed(2)}%</b>)` : ''}</div>` : '';
+        return `
         <div class="pick-card">
           <div class="pick-meta">
             <span class="sport-pill">${p.sport || "Спорт"} • ${p.league || ""}</span>
@@ -441,15 +468,16 @@
           <div class="pick-teams">${p.match}</div>
           <div class="pick-market-row">
             <div class="pick-market">🎯 ${p.market}</div>
-            <div class="pick-odds">${Number(p.odds).toFixed(2)}</div>
+            <div class="pick-odds">${openO}</div>
           </div>
+          ${fairInfo}
           <div class="pick-reason">${p.reasoning || ""}</div>
           <div class="pick-footer">
             <span>Ставка: <b>${Number(p.stake || flat)} € (флэт 2%)</b></span>
             <span class="badge b-${p.status || 'PENDING'}">${STATUS_LABELS[p.status] || "В игре"}</span>
           </div>
         </div>
-      `).join("") : `<div class="kpi">Прогнозы на сегодня формируются ИИ-аналитиком (выход в 10:30 МСК).</div>`;
+      `; }).join("") : `<div class="kpi">Прогнозы на сегодня формируются ИИ-аналитиком (выход в 10:30 МСК).</div>`;
 
       // League filter options
       const leagues = [...new Set(picks.map(p => p.league).filter(Boolean))].sort();
@@ -469,18 +497,28 @@
           (fLeague === "ALL" || p.league === fLeague) &&
           (fStatus === "ALL" || p.status === fStatus)
         );
-        document.getElementById("historyBody").innerHTML = rows.length ? rows.map(p => `
+        document.getElementById("historyBody").innerHTML = rows.length ? rows.map(p => {
+          const openO = Number(p.odds_open || p.odds).toFixed(2);
+          const closeO = p.odds_close ? Number(p.odds_close).toFixed(2) : "—";
+          const fairSub = p.fair_odds ? `<br/><span style="color:var(--muted);font-size:0.73rem;">Fair: ${Number(p.fair_odds).toFixed(2)}</span>` : "";
+          let clvCell = '<span style="color:var(--muted);">—</span>';
+          if (p.clv_pct !== undefined && p.clv_pct !== null) {
+            const cv = Number(p.clv_pct);
+            clvCell = `<b class="${cv >= 0 ? 'pos' : 'neg'}">${cv > 0 ? '+' : ''}${cv.toFixed(2)}%</b>`;
+          }
+          return `
           <tr>
             <td>${p.date}</td>
             <td><b>${p.sport}</b><br/><span style="color:var(--muted);font-size:0.77rem;">${p.league || ""}</span></td>
             <td><b>${p.match}</b>${p.score ? `<br/><span style="color:var(--muted);font-size:0.76rem;">Счет: ${p.score}</span>` : ""}</td>
-            <td>${p.market}</td>
-            <td><b>${Number(p.odds).toFixed(2)}</b></td>
+            <td>${p.market}${fairSub}</td>
+            <td><b>${openO}</b> <span style="color:var(--muted);">/ ${closeO}</span></td>
+            <td>${clvCell}</td>
             <td>${Number(p.stake || flat)} €</td>
             <td><span class="badge b-${p.status}">${STATUS_LABELS[p.status] || p.status}</span></td>
             <td class="${p.pnl > 0 ? 'pos' : (p.pnl < 0 ? 'neg' : '')}"><b>${p.status === 'PENDING' ? '—' : fmtEur(p.pnl, true)}</b></td>
           </tr>
-        `).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">Записей по выбранному фильтру пока нет</td></tr>`;
+        `; }).join("") : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px;">Записей по выбранному фильтру пока нет</td></tr>`;
       }
 
       ["filterSport", "filterLeague", "filterStatus"].forEach(id =>

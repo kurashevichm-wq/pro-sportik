@@ -2,11 +2,14 @@ name: PRO-SPORTIK Daily AI Automation
 
 on:
   schedule:
-    # 06:00 UTC = 09:00 МСК (Расчет вчерашних ставок + Утренняя газета + «Сломанная линия»)
+    # 06:00 UTC = 09:00 МСК (Расчет ставок + обучение learning_engine + Утренняя газета + «Сломанная линия»)
     - cron: '0 6 * * *'
-    # 07:30 UTC = 10:30 МСК («Фактор вне таблицы» + 2 прогноза дня + обновление мини-сайта)
+    # 07:30 UTC = 10:30 МСК (Мат. отбор Пуассона + «Фактор вне таблицы» + 2 прогноза дня)
     - cron: '30 7 * * *'
-    # 21:30 UTC = 00:30 МСК (Ночная проверка завершившихся матчей и обновление банка)
+    # Легкая проверка линии закрытия (CLV) перед стартом вечерних футбольных и ночных хоккейных матчей
+    # Тратит 0 кредитов API, если до старта наших 2 матчей больше 35 минут!
+    - cron: '20,50 11-23,0-3 * * *'
+    # 21:30 UTC = 00:30 МСК (Ночной расчет завершившихся матчей и калибровка весов)
     - cron: '30 21 * * *'
   workflow_dispatch:
     inputs:
@@ -19,6 +22,7 @@ on:
           - all
           - morning
           - predictions
+          - clv
           - settle
 
 permissions:
@@ -56,18 +60,20 @@ jobs:
             MODE="morning"
           elif [ "${{ github.event.schedule }}" = "30 7 * * *" ]; then
             MODE="predictions"
-          else
+          elif [ "${{ github.event.schedule }}" = "30 21 * * *" ]; then
             MODE="settle"
+          else
+            MODE="clv"
           fi
           python bot/pro_sportik.py --mode "$MODE" --publish
 
-      - name: Save updated statistics, odds snapshots & hidden lessons
+      - name: Save updated statistics, CLV, weights & hidden lessons
         run: |
           git config user.name "pro-sportik-bot"
           git config user.email "bot@pro-sportik.local"
           git add docs/data.json docs/data.js docs/latest_cover.jpg docs/logo.jpg lessons_hidden.json data/
           if ! git diff --staged --quiet; then
-            git commit -m "Auto-update PRO-SPORTIK stats, snapshots & lessons [skip ci]"
+            git commit -m "Auto-update PRO-SPORTIK stats, CLV & learning weights [skip ci]"
             git pull --rebase origin main
             git push origin main
           fi

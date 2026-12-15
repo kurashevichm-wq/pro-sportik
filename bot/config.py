@@ -15,6 +15,8 @@ OWNER_RULES_FILE = ROOT / "moi_pravila.md.md"
 LESSONS_FILE = ROOT / "lessons_hidden.json"
 SITE_DATA_FILE = DOCS_DIR / "data.json"
 BROKEN_LINE_LOG = DATA_DIR / "broken_line_reported.json"
+LEARNING_WEIGHTS_FILE = DATA_DIR / "learning_weights.json"
+STATS_CACHE_DIR = DATA_DIR / "stats_cache"
 LOGO_CANDIDATES = [ROOT / "logo.jpg.JPG", ROOT / "logo.jpg", DOCS_DIR / "logo.jpg"]
 
 MSK = timezone(timedelta(hours=3))
@@ -70,8 +72,22 @@ ODDS_WORKING_MIN = 1.70
 ODDS_HARD_MIN = 1.60
 ODDS_CANDIDATE_MAX = 2.40
 MIN_EXPECTED_VALUE = 1.05  # p_our * odds
+MIN_MATH_EDGE_PCT = 2.0    # minimum mathematical edge over Poisson fair odds (%)
+PENALIZED_MATH_EDGE_PCT = 6.5  # raised edge threshold for negative-ROI & negative-CLV segments
 MIN_BOOKMAKERS = 3
-SHORTLIST_SIZE = 6
+SHORTLIST_SIZE = 8
+
+# ---------------------------------------------------------------------------
+# Self-learning & CLV calibration thresholds.
+# ---------------------------------------------------------------------------
+LEARNING_MIN_SAMPLES = 15       # anti-noise floor before lowering weight (15-20 picks)
+LEARNING_PAUSE_SAMPLES = 20     # minimum sample size before temporary pause
+LEARNING_PAUSE_ROI_PCT = -12.0  # pause segment if ROI <= -12% and CLV < -1.5%
+LEARNING_PAUSE_CLV_PCT = -1.5
+LEARNING_PAUSE_DAYS = 7
+CLV_WINDOW_MIN_BEFORE = 35      # capture closing odds 2..35 min before kickoff (covers cron jitter)
+CLV_WINDOW_MIN_AFTER = 2
+CLV_CREDIT_FLOOR = 40           # reserve last 40 credits for morning snapshots
 
 # ---------------------------------------------------------------------------
 # The Odds API economy (free plan: 500 credits/month).

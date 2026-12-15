@@ -14,5 +14,6 @@ temp/
 output/
 .tools/
 knigi/
+data/stats_cache/
 .DS_Store
 Thumbs.db

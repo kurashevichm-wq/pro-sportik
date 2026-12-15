@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PRO-SPORTIK — Главный оркестратор автоматической спортивной ИИ-системы.
+PRO-SPORTIK — Главный оркестратор автоматической спортивной ИИ-системы с самообучением.
 Режимы запуска:
-  --mode morning      (09:00 МСК: расчет вчерашних ставок + скрытая память ошибок + утренняя газета + рубрика «Сломанная линия»)
-  --mode predictions  (10:30 МСК: эконом-снимок линии БК + «Фактор вне таблицы» + 2 прогноза дня + обновление мини-сайта)
-  --mode settle       (00:30 МСК: ночной расчет завершившихся матчей и обновление банка / lessons_hidden.json)
-  --mode all          (полный прогон всех модулей)
+  --mode morning      (09:00 МСК: расчет вчерашних ставок + калибровка learning_engine + утренняя газета + «Сломанная линия»)
+  --mode predictions  (10:30 МСК: мат. отбор Пуассона + «Фактор вне таблицы» + Gemini Thinking + фильтр ошибок + 2 прогноза)
+  --mode clv          (легкая предматчевая проверка за 5-30 мин до старта наших 2 матчей для фиксации odds_close и CLV)
+  --mode settle       (00:30 МСК: ночной расчет завершившихся матчей, обновление банка, CLV/xG-разбор и калибровка весов)
+  --mode all          (полный прогон утреннего и дневного циклов)
 Добавьте --publish для реальной отправки постов в Telegram-канал @pro_sportik_ai.
 """
 import argparse
@@ -30,12 +31,17 @@ log = logging.getLogger("pro_sportik")
 def main() -> None:
     load_env()
     parser = argparse.ArgumentParser(description="PRO-SPORTIK AI Orchestrator")
-    parser.add_argument("--mode", default="all", choices=["morning", "predictions", "settle", "all"])
+    parser.add_argument("--mode", default="all", choices=["morning", "predictions", "clv", "settle", "all"])
     parser.add_argument("--publish", action="store_true", help="Publish generated posts to Telegram channel")
-    parser.add_argument("--force", action="store_true", help="Regenerate today's picks even if already present")
+    parser.add_argument("--force", action="store_true", help="Regenerate today's picks / force immediate CLV snapshot")
     args = parser.parse_args()
 
     site_url = os.environ.get("SITE_URL", "").strip()
+
+    if args.mode == "clv":
+        updated = predictions.run_clv_update(force_now=args.force)
+        log.info("CLV pre-kickoff check finished: %d picks updated.", updated)
+        return
 
     if args.mode in ("morning", "settle", "all"):
         settled, _ = predictions.settle_pending()
