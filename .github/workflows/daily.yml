@@ -71,7 +71,7 @@ jobs:
         run: |
           git config user.name "pro-sportik-bot"
           git config user.email "bot@pro-sportik.local"
-          git add docs/data.json docs/data.js docs/latest_cover.jpg docs/logo.jpg lessons_hidden.json data/
+          git add docs/data.json docs/data.js docs/logo.jpg lessons_hidden.json data/
           if ! git diff --staged --quiet; then
             git commit -m "Auto-update PRO-SPORTIK stats, CLV & learning weights [skip ci]"
             git pull --rebase origin main

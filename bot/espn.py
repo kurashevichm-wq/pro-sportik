@@ -32,11 +32,8 @@ def fetch_news(path: str, limit: int = 8) -> list:
         headline = (art.get("headline") or "").strip()
         if not headline:
             continue
-        urls = [str(im.get("url", "")) for im in art.get("images", []) if str(im.get("url", "")).startswith("http")]
-        real_photos = [u for u in urls if "teamlogos" not in u.lower() and "combiner" not in u.lower() and "default" not in u.lower()]
-        image = real_photos[0] if real_photos else ""
         out.append({"headline": headline, "description": (art.get("description") or "").strip(),
-                    "image": image, "published": art.get("published", "")})
+                    "published": art.get("published", "")})
     return out
 
 

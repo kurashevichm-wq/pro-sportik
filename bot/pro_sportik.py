@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 PRO-SPORTIK — Главный оркестратор автоматической спортивной ИИ-системы с самообучением.
+Все публикации в Telegram выходят строго чистым текстом (sendMessage без картинок и без превью ссылок).
 Режимы запуска:
   --mode morning      (09:00 МСК: расчет вчерашних ставок + калибровка learning_engine + утренняя газета + «Сломанная линия»)
   --mode predictions  (10:30 МСК: мат. отбор Пуассона + «Фактор вне таблицы» + Gemini Thinking + фильтр ошибок + 2 прогноза)
@@ -22,7 +23,7 @@ import broken_line
 import newspaper
 import predictions
 import telegram_client
-from config import load_env
+from config import OUT_DIR, load_env
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s")
 log = logging.getLogger("pro_sportik")
@@ -32,7 +33,7 @@ def main() -> None:
     load_env()
     parser = argparse.ArgumentParser(description="PRO-SPORTIK AI Orchestrator")
     parser.add_argument("--mode", default="all", choices=["morning", "predictions", "clv", "settle", "all"])
-    parser.add_argument("--publish", action="store_true", help="Publish generated posts to Telegram channel")
+    parser.add_argument("--publish", action="store_true", help="Publish generated text posts to Telegram channel")
     parser.add_argument("--force", action="store_true", help="Regenerate today's picks / force immediate CLV snapshot")
     args = parser.parse_args()
 
@@ -48,14 +49,15 @@ def main() -> None:
         log.info("Settled pending picks: %d", len(settled))
 
     if args.mode in ("morning", "all"):
-        cover_path, caption, stories = newspaper.generate()
-        log.info("Morning newspaper ready: %d stories -> %s", len(stories), cover_path)
+        newspaper_html, stories = newspaper.generate()
+        log.info("Morning text newspaper ready: %d stories (%d chars)", len(stories), len(newspaper_html))
         if args.publish:
-            telegram_client.send_photo(cover_path, caption)
+            telegram_client.send_message(newspaper_html)
 
         upset_post, upsets = broken_line.analyze_recent_upsets()
         if upset_post:
-            (cover_path.parent.parent / "output" / "broken_line_post.html").write_text(upset_post, encoding="utf-8")
+            OUT_DIR.mkdir(parents=True, exist_ok=True)
+            (OUT_DIR / "broken_line_post.html").write_text(upset_post, encoding="utf-8")
             log.info("Broken-line rubric triggered: %d upsets", len(upsets))
             if args.publish:
                 telegram_client.send_message(upset_post)
