@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "16.12.2026 09:32 МСК",
+  "updated_at": "16.12.2026 11:21 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -78,6 +78,44 @@ window.PRO_SPORTIK_DATA = {
       "clv_captured_at": "2026-12-16T00:29+00:00",
       "score": "3:0",
       "match_est_xg": 5.96
+    },
+    {
+      "id": "2026-12-16-01",
+      "event_id": "a49a0cb4d2d6fcae0b51bc1552a1bd5b",
+      "sport_key": "icehockey_nhl",
+      "espn_path": "hockey/nhl",
+      "commence_utc": "2026-12-17T02:10:00+00:00",
+      "date": "2026-12-16",
+      "sport": "Хоккей",
+      "league": "НХЛ",
+      "match": "Анахайм Дакс — Ванкувер Кэнакс",
+      "home_en": "Anaheim Ducks",
+      "away_en": "Vancouver Canucks",
+      "kickoff": "17.12 05:10 МСК",
+      "market": "ТБ (6.5)",
+      "market_type": "ТБ",
+      "odds_bucket": "1.60-1.79",
+      "odds": 1.79,
+      "odds_open": 1.79,
+      "fair_odds": 1.56,
+      "math_prob": 0.6419,
+      "math_edge_pct": 14.9,
+      "expected_total": 7.34,
+      "odds_close": null,
+      "clv_pct": null,
+      "triggers": [
+        "poisson_value",
+        "high_pace_over",
+        "weak_goalie_over"
+      ],
+      "key_factors": [
+        "Низкая надежность вратарской линии обеих команд (процент сейвов 85.8% у Анахайма и 86.2% у Ванкувера)",
+        "Высокая результативность хозяев на своем льду (4.07 шайбы за матч) при уязвимой обороне гостей (4.27 пропущенных на выезде)"
+      ],
+      "stake": 20,
+      "status": "PENDING",
+      "reasoning": "Модель Пуассона с учетом поправок на форму и сплиты площадки прогнозирует ожидаемый тотал встречи на уровне 7.34 шайбы, что создает перевес 14.9% над линией букмекера. Нестабильная игра обоих голкиперов и высокий темп домашних матчей Анахайма располагают к открытому хоккею с частым обменом голевыми моментами.",
+      "published": true
     }
   ],
   "clv_summary": {

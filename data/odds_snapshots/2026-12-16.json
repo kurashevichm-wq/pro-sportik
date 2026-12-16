@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-16",
+ "fetched_at": "2026-12-16T11:19+03:00",
+ "markets": "h2h,totals",
+ "region": "eu",
+ "leagues": [
+  "icehockey_nhl"
+ ],
+ "credits_remaining": 495,
+ "events": [
+  {
+   "event_id": "eca1b2343384636713f0f0e21860024e",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Philadelphia Flyers",
+   "away": "New York Rangers",
+   "commence_utc": "2026-12-17T00:40:00+00:00",
+   "kickoff_msk": "17.12 03:40 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.99,
+    "draw": 4.15,
+    "away": 2.85
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 2.1,
+    "ТБ (6.0)": 1.92,
+    "ТМ (6.0)": 1.91
+   }
+  },
+  {
+   "event_id": "a49a0cb4d2d6fcae0b51bc1552a1bd5b",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Anaheim Ducks",
+   "away": "Vancouver Canucks",
+   "commence_utc": "2026-12-17T02:10:00+00:00",
+   "kickoff_msk": "17.12 05:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.52,
+    "draw": 4.75,
+    "away": 4.2
+   },
+   "totals": {
+    "ТБ (7.0)": 2.0,
+    "ТМ (7.0)": 1.83,
+    "ТБ (6.5)": 1.79,
+    "ТМ (6.5)": 1.98
+   }
+  },
+  {
+   "event_id": "7271b9962406c9e10dd72674d962e942",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Colorado Avalanche",
+   "away": "New York Islanders",
+   "commence_utc": "2026-12-17T02:10:00+00:00",
+   "kickoff_msk": "17.12 05:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.6,
+    "draw": 4.6,
+    "away": 4.0
+   },
+   "totals": {
+    "ТБ (5.5)": 1.65,
+    "ТМ (5.5)": 2.25,
+    "ТБ (6.5)": 2.0,
+    "ТМ (6.5)": 1.82
+   }
+  },
+  {
+   "event_id": "8c681e403be2a64a5d683474c05c3487",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Vegas Golden Knights",
+   "away": "San Jose Sharks",
+   "commence_utc": "2026-12-17T03:10:00+00:00",
+   "kickoff_msk": "17.12 06:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.64,
+    "draw": 4.55,
+    "away": 3.6
+   },
+   "totals": {
+    "ТБ (6.5)": 1.86,
+    "ТМ (6.5)": 1.99
+   }
+  }
+ ]
+}
