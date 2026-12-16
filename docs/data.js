@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "15.12.2026 09:10 МСК",
+  "updated_at": "16.12.2026 03:29 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -59,8 +59,8 @@ window.PRO_SPORTIK_DATA = {
       "published": true,
       "sport_key": "icehockey_nhl",
       "odds_open": 1.86,
-      "odds_close": null,
-      "clv_pct": null,
+      "odds_close": 1.95,
+      "clv_pct": -4.62,
       "market_type": "ТМ",
       "odds_bucket": "1.80-1.99",
       "fair_odds": 2.21,
@@ -72,12 +72,13 @@ window.PRO_SPORTIK_DATA = {
       ],
       "key_factors": [
         "poisson_value"
-      ]
+      ],
+      "clv_captured_at": "2026-12-16T00:29+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 0,
-    "avg_clv_pct": null,
+    "tracked_count": 1,
+    "avg_clv_pct": -4.62,
     "positive_clv_count": 0
   }
 };
