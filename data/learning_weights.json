@@ -1,7 +1,58 @@
 {
-  "updated_at": "15.12.2026 09:10 МСК",
+  "updated_at": "16.12.2026 09:32 МСК",
   "min_samples_rule": 15,
-  "segments": {},
+  "segments": {
+    "league::НХЛ": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "roi_pct": -7.0,
+      "avg_clv_pct": -4.62,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "market::ТМ": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "roi_pct": -7.0,
+      "avg_clv_pct": -4.62,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "odds::1.80-1.99": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "roi_pct": -7.0,
+      "avg_clv_pct": -4.62,
+      "status": "PAUSED",
+      "priority_weight": 0.0,
+      "required_edge_pct": 99.0
+    },
+    "combo::НХЛ::ТМ": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "roi_pct": -7.0,
+      "avg_clv_pct": -4.62,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "trigger::poisson_value": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "roi_pct": -7.0,
+      "avg_clv_pct": -4.62,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    }
+  },
   "paused_until": {
     "market::ТБ": "2026-12-22",
     "odds::1.80-1.99": "2026-12-22"
