@@ -1,12 +1,12 @@
 {
-  "updated_at": "16.12.2026 09:32 МСК",
+  "updated_at": "17.12.2026 09:35 МСК",
   "min_samples_rule": 15,
   "segments": {
     "league::НХЛ": {
-      "count": 2,
+      "count": 3,
       "wins": 1,
-      "losses": 1,
-      "roi_pct": -7.0,
+      "losses": 2,
+      "roi_pct": -38.0,
       "avg_clv_pct": -4.62,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
@@ -43,11 +43,61 @@
       "required_edge_pct": 2.0
     },
     "trigger::poisson_value": {
-      "count": 2,
+      "count": 3,
       "wins": 1,
-      "losses": 1,
-      "roi_pct": -7.0,
+      "losses": 2,
+      "roi_pct": -38.0,
       "avg_clv_pct": -4.62,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "market::ТБ": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": null,
+      "status": "PAUSED",
+      "priority_weight": 0.0,
+      "required_edge_pct": 99.0
+    },
+    "odds::1.60-1.79": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": null,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "combo::НХЛ::ТБ": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": null,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "trigger::high_pace_over": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": null,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "trigger::weak_goalie_over": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": null,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
