@@ -1,5 +1,5 @@
 {
-  "updated_at": "18.12.2026 09:28 МСК",
+  "updated_at": "19.12.2026 00:59 МСК",
   "min_samples_rule": 15,
   "segments": {
     "league::НХЛ": {
@@ -13,11 +13,11 @@
       "required_edge_pct": 2.0
     },
     "market::ТМ": {
-      "count": 2,
+      "count": 3,
       "wins": 1,
-      "losses": 1,
-      "roi_pct": -7.0,
-      "avg_clv_pct": -4.62,
+      "losses": 2,
+      "roi_pct": -38.0,
+      "avg_clv_pct": 1.04,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
@@ -43,11 +43,11 @@
       "required_edge_pct": 2.0
     },
     "trigger::poisson_value": {
-      "count": 3,
+      "count": 4,
       "wins": 1,
-      "losses": 2,
-      "roi_pct": -38.0,
-      "avg_clv_pct": -4.62,
+      "losses": 3,
+      "roi_pct": -53.5,
+      "avg_clv_pct": 1.04,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
@@ -63,11 +63,11 @@
       "required_edge_pct": 99.0
     },
     "odds::1.60-1.79": {
-      "count": 1,
+      "count": 2,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "roi_pct": -100.0,
-      "avg_clv_pct": null,
+      "avg_clv_pct": 6.71,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
@@ -98,6 +98,36 @@
       "losses": 1,
       "roi_pct": -100.0,
       "avg_clv_pct": null,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "league::Серия А": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": 6.71,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "combo::Серия А::ТМ": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": 6.71,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "trigger::off_table_factor": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "roi_pct": -100.0,
+      "avg_clv_pct": 6.71,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
