@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "19.12.2026 00:59 МСК",
+  "updated_at": "19.12.2026 02:49 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -182,8 +182,8 @@ window.PRO_SPORTIK_DATA = {
       "math_prob": 0.5083,
       "math_edge_pct": 4.71,
       "expected_total": 5.62,
-      "odds_close": null,
-      "clv_pct": null,
+      "odds_close": 2.06,
+      "clv_pct": 0.0,
       "triggers": [
         "poisson_value",
         "low_tempo_under",
@@ -197,12 +197,13 @@ window.PRO_SPORTIK_DATA = {
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Несмотря на дебют новичка в воротах Детройта, общая атакующая активность обеих команд находится в нижней трети лиги, что подтверждается медианными показателями забитых шайб. Модель Пуассона прогнозирует закрытый сценарий с общим тоталом 5.62, а высокий коэффициент 2.06 полностью перекрывает риски, связанные с вратарской ротацией.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-18T23:49+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 2,
-    "avg_clv_pct": 1.04,
+    "tracked_count": 3,
+    "avg_clv_pct": 0.7,
     "positive_clv_count": 1
   },
   "learning_meta": {
