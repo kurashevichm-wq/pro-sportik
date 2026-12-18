@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "17.12.2026 09:35 МСК",
+  "updated_at": "18.12.2026 11:21 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -118,6 +118,83 @@ window.PRO_SPORTIK_DATA = {
       "published": true,
       "score": "4:2",
       "match_est_xg": 4.98
+    },
+    {
+      "id": "2026-12-18-01",
+      "event_id": "2d1953b6e59e78fc4fa48b33501f0ed4",
+      "sport_key": "soccer_italy_serie_a",
+      "espn_path": "soccer/ita.1",
+      "commence_utc": "2026-12-18T19:45:00+00:00",
+      "date": "2026-12-18",
+      "sport": "Футбол",
+      "league": "Серия А",
+      "match": "Лечче — Интер",
+      "home_en": "Lecce",
+      "away_en": "Inter Milan",
+      "kickoff": "18.12 22:45 МСК",
+      "market": "ТМ (3.5)",
+      "market_type": "ТМ",
+      "odds_bucket": "1.60-1.79",
+      "odds": 1.75,
+      "odds_open": 1.75,
+      "fair_odds": 1.52,
+      "math_prob": 0.6564,
+      "math_edge_pct": 14.87,
+      "expected_total": 2.96,
+      "odds_close": null,
+      "clv_pct": null,
+      "triggers": [
+        "poisson_value",
+        "off_table_factor"
+      ],
+      "key_factors": [
+        "Оборонительный рейтинг Интера (GA 1.0)",
+        "Транспортный коллапс в Лечче",
+        "Низкая домашняя конверсия хозяев"
+      ],
+      "stake": 20,
+      "status": "PENDING",
+      "reasoning": "Интер демонстрирует эталонную игру в защите, пропуская в среднем ровно один гол за матч, в то время как атака Лечче (0.93 гола) редко вскрывает организованные блоки. Внешний фактор в виде забастовок в городе может снизить эмоциональный фон и поддержку трибун, что в совокупности с математическим ожиданием тотала 2.96 делает ставку на ТМ (3.5) максимально валуйной.",
+      "published": true
+    },
+    {
+      "id": "2026-12-18-02",
+      "event_id": "1c55164f2393b8fafa0c786b7a6065c6",
+      "sport_key": "icehockey_nhl",
+      "espn_path": "hockey/nhl",
+      "commence_utc": "2026-12-19T00:10:00+00:00",
+      "date": "2026-12-18",
+      "sport": "Хоккей",
+      "league": "НХЛ",
+      "match": "Филадельфия Флайерз — Детройт Ред Уингз",
+      "home_en": "Philadelphia Flyers",
+      "away_en": "Detroit Red Wings",
+      "kickoff": "19.12 03:10 МСК",
+      "market": "ТМ (5.5)",
+      "market_type": "ТМ",
+      "odds_bucket": "2.00+",
+      "odds": 2.06,
+      "odds_open": 2.06,
+      "fair_odds": 1.97,
+      "math_prob": 0.5083,
+      "math_edge_pct": 4.71,
+      "expected_total": 5.62,
+      "odds_close": null,
+      "clv_pct": null,
+      "triggers": [
+        "poisson_value",
+        "low_tempo_under",
+        "off_table_factor"
+      ],
+      "key_factors": [
+        "Низкая атакующая мощность (2.6 GF/pg)",
+        "Математический перевес 4.71%",
+        "Слабая реализация лишнего у обеих команд"
+      ],
+      "stake": 20,
+      "status": "PENDING",
+      "reasoning": "Несмотря на дебют новичка в воротах Детройта, общая атакующая активность обеих команд находится в нижней трети лиги, что подтверждается медианными показателями забитых шайб. Модель Пуассона прогнозирует закрытый сценарий с общим тоталом 5.62, а высокий коэффициент 2.06 полностью перекрывает риски, связанные с вратарской ротацией.",
+      "published": true
     }
   ],
   "clv_summary": {

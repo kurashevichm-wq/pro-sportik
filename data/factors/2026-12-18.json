@@ -1,0 +1,60 @@
+[
+ {
+  "event_id": "2d1953b6e59e78fc4fa48b33501f0ed4",
+  "category": "тяжелая логистика",
+  "fact_ru": "В Лечче в день матча проходят масштабные забастовки работников железнодорожного транспорта и городских служб.",
+  "impact_ru": "Транспортный коллапс в городе может затруднить логистику команд и снизить поддержку домашних трибун.",
+  "affected_market": "Фора 2 (Интер)",
+  "strength": "MEDIUM",
+  "item_ids": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "sources": [
+   {
+    "publisher": "La Stampa",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORmRLSzF6Z2RFVHpjN0NlN292ejFwR1BJbjUyVU1ISlBPX2lpMGkzaGp4QUc1Nll0emd2M21xd0xjX1JQVkc1b3o4WjBlMnB4SkVOdl9zM2N5cWtBcWRvTFQ5U0xUMnhXWTJjWmNabmxLcC1EbUpfVVRsNjV4ZVVua21LTm1Yb09yYWh4Nm1BUUZLV0dNVGEzNFNadFVURElQUXFORmRhRUw4TXFQaHAzMy1haG9FSkRxR1E?oc=5"
+   },
+   {
+    "publisher": "RaiNews",
+    "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZVItOXVNYVN3bVNxTkg1dWh4V25HQ2ZMdXFUNVhRVW1KX2MyLUt4dG9hWEpvbWJaZ21yUEd2b05QUG1wdmJaWmZGNkUwdU40eEFweUlENXRaX1dRZ0M4bWwyQXZZaFFUb0UzbV9xY1kwem1Rb0tmVDM5ZjNTa09VaU5VOW5HUVJ1UVRSUk53MU9fTC0xYllkNzVZeHJmOUVJN3BPRTdTekRJR3NQVzVGOG43QWtqbWZ1VUpHRU9TRmRiNUNvRUFFc0pkS196ai1ueFBOU1lkWWxjSUZybFI2QTNpQi1vWllQdjF5ONIB8gFBVV95cUxOT3RLWFBlTUM4V1d2Q2pWV3I3S3NKVzJFa2VGUl9qel9RZkY5QXhLWGU0N21YU0Q5RUxQNzVFNU9sOG5JZTZ3S1FvN3BhSF9rLUpfZy1hb25jQVVidWZycVlMSU95bDhRRmZJSXFZc0VxWXhwRmwxeXVrTzg5dFFFcjBCWUprajY4UndNZjkwTnpxeVBBeE1kNmxUR3dEYldZZXNEUzdqTlhCTFFETjJ5am1ZNGRfYzE3VHBaVGE1YVlrdlRlcjhmLU02YTQ1SEJ4ZmlacTFmR3lfbmtKLVdnTXdOeUY4RVlLUFRmV3BTa1lQUQ?oc=5"
+   },
+   {
+    "publisher": "pugliain.net",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9kUThldmlSczFUUTliRUUxNXZUbFUxOXdIVWQtRnYxc21WWl80eFRoU3UwNjlyZFBxSXpIZ00wVGpMdGZkdmUyTUNrZ09zSnpOZklkdTVjUExyMU9VeGxod0pjYUJYZXZUMkh6TmNjZUh4QQ?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "1c55164f2393b8fafa0c786b7a6065c6",
+  "category": "ротация/прямые слова тренера",
+  "fact_ru": "«Детройт» сделал ставку на вратаря-новичка Михала Поставу, отправив основного голкипера Монтембо в АХЛ.",
+  "impact_ru": "Выход неопытного голкипера в выездном матче может привести к снижению надежности обороны и высокой результативности.",
+  "affected_market": "Тотал больше (ТБ)",
+  "strength": "MEDIUM",
+  "item_ids": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "sources": [
+   {
+    "publisher": "Instagram",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1BTHFFakpMRzZpQWE4WGc2a29Tc0NVaTBkbmhDMWVMUWV5djhwLVJMc2tLMF8xLUpCZDlCRDRfZ3FIRU5kLU9pWXdzeS1mX0hkdnc?oc=5"
+   },
+   {
+    "publisher": "RMNB",
+    "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPNnFqV2lQXzRUR1dRU1Y5bVI3V05WMnpGQzlxRUNFaGc5Q0lMMkZlWThzSFc3eDFvWVhyczdkRWxsQWtZRWdRVlE0MzNKMi1xTWJxTXlkd1U3c3g2dVFfUFVxbUtBY1B6OWp2bEFzMnlCeXRlVDdZZ0M1Y1h1b05kOFBwSkVROEJtQWZjMElvV1pYWHNEcEZRVzh4bmxPRklhN05MS04xSXVVc1BKbVFFOExlUjhRZEZDbGUycUFwUDY5WkhsZTlzek9nYUpGRjFtQU55Tk1VbU8tQnQtU0pxcE9sdUg?oc=5"
+   },
+   {
+    "publisher": "The Hockey News",
+    "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZXZYRXota3V1MTk1UmVycGplZHF5anpWUzRtRXgyS0pVSnQzZ2U3MjZIX1VOaU03c3Mxc2k1WFZkY0pBRVVybVBaY0MyYVFkaEFlaVN0NzVhNkpBcXpsU1Bnbng4TnZHbDRld2p6RFI0ajdiRmNrTFlGX01tVnJib0ZOOHJRODFPM1BqWVZnTVY3TVB5eFo5RTU5dVRaYXFBbjNYZDBYa2Job2pMbDFidjd2eDNCdi1wZU5nSWNLV3dLcmd1c2ItcXA3Ty04YVU?oc=5"
+   }
+  ],
+  "verified": true
+ }
+]
