@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "18.12.2026 11:21 МСК",
+  "updated_at": "18.12.2026 22:10 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -141,8 +141,8 @@ window.PRO_SPORTIK_DATA = {
       "math_prob": 0.6564,
       "math_edge_pct": 14.87,
       "expected_total": 2.96,
-      "odds_close": null,
-      "clv_pct": null,
+      "odds_close": 1.64,
+      "clv_pct": 6.71,
       "triggers": [
         "poisson_value",
         "off_table_factor"
@@ -155,7 +155,8 @@ window.PRO_SPORTIK_DATA = {
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Интер демонстрирует эталонную игру в защите, пропуская в среднем ровно один гол за матч, в то время как атака Лечче (0.93 гола) редко вскрывает организованные блоки. Внешний фактор в виде забастовок в городе может снизить эмоциональный фон и поддержку трибун, что в совокупности с математическим ожиданием тотала 2.96 делает ставку на ТМ (3.5) максимально валуйной.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-18T19:10+00:00"
     },
     {
       "id": "2026-12-18-02",
@@ -198,9 +199,9 @@ window.PRO_SPORTIK_DATA = {
     }
   ],
   "clv_summary": {
-    "tracked_count": 1,
-    "avg_clv_pct": -4.62,
-    "positive_clv_count": 0
+    "tracked_count": 2,
+    "avg_clv_pct": 1.04,
+    "positive_clv_count": 1
   },
   "learning_meta": {
     "updated_at": "17.12.2026 09:35 МСК",
