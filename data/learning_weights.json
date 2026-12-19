@@ -1,5 +1,5 @@
 {
-  "updated_at": "19.12.2026 09:24 МСК",
+  "updated_at": "20.12.2026 00:55 МСК",
   "min_samples_rule": 15,
   "segments": {
     "league::НХЛ": {
@@ -13,11 +13,11 @@
       "required_edge_pct": 2.0
     },
     "market::ТМ": {
-      "count": 4,
-      "wins": 1,
-      "losses": 3,
-      "roi_pct": -53.5,
-      "avg_clv_pct": 0.7,
+      "count": 6,
+      "wins": 2,
+      "losses": 4,
+      "roi_pct": -39.5,
+      "avg_clv_pct": 1.61,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
@@ -43,11 +43,11 @@
       "required_edge_pct": 2.0
     },
     "trigger::poisson_value": {
-      "count": 5,
-      "wins": 1,
-      "losses": 4,
-      "roi_pct": -62.8,
-      "avg_clv_pct": 0.7,
+      "count": 7,
+      "wins": 2,
+      "losses": 5,
+      "roi_pct": -48.14,
+      "avg_clv_pct": 1.61,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
@@ -63,11 +63,11 @@
       "required_edge_pct": 99.0
     },
     "odds::1.60-1.79": {
-      "count": 2,
-      "wins": 0,
-      "losses": 2,
-      "roi_pct": -100.0,
-      "avg_clv_pct": 6.71,
+      "count": 4,
+      "wins": 1,
+      "losses": 3,
+      "roi_pct": -55.75,
+      "avg_clv_pct": 4.23,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
@@ -143,11 +143,31 @@
       "required_edge_pct": 2.0
     },
     "trigger::low_tempo_under": {
-      "count": 1,
+      "count": 2,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "roi_pct": -100.0,
-      "avg_clv_pct": 0.0,
+      "avg_clv_pct": 5.66,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "league::Английская Премьер-лига": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "roi_pct": -11.5,
+      "avg_clv_pct": 2.99,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
+    },
+    "combo::Английская Премьер-лига::ТМ": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "roi_pct": -11.5,
+      "avg_clv_pct": 2.99,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 2.0
