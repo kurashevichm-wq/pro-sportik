@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "19.12.2026 11:09 МСК",
+  "updated_at": "19.12.2026 17:52 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -224,8 +224,8 @@ window.PRO_SPORTIK_DATA = {
       "math_prob": 0.6653,
       "math_edge_pct": 17.76,
       "expected_total": 2.04,
-      "odds_close": null,
-      "clv_pct": null,
+      "odds_close": 1.59,
+      "clv_pct": 11.32,
       "triggers": [
         "poisson_value",
         "low_tempo_under"
@@ -237,7 +237,8 @@ window.PRO_SPORTIK_DATA = {
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Математическая модель оценивает ожидаемый тотал встречи на уровне 2.04 мяча, давая справедливый коэффициент 1.50 против рыночных 1.77 (перевес 17.8%). Лидс на своем поле выстраивает плотную позиционную структуру, а гостевой Фулхэм стабильно испытывает проблемы с продвижением мяча против организованного прессинга.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-19T14:52+00:00"
     },
     {
       "id": "2026-12-19-02",
@@ -261,8 +262,8 @@ window.PRO_SPORTIK_DATA = {
       "math_prob": 0.6627,
       "math_edge_pct": 17.3,
       "expected_total": 2.93,
-      "odds_close": null,
-      "clv_pct": null,
+      "odds_close": 1.87,
+      "clv_pct": -5.35,
       "triggers": [
         "poisson_value"
       ],
@@ -273,13 +274,14 @@ window.PRO_SPORTIK_DATA = {
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Букмекер завышает вероятность голевой феерии из-за статуса фаворита, однако реальный перевес по модели составляет 17.3% (fair odds 1.51 против рыночных 1.77). Халл Сити играет глубоким низким блоком и редко допускает открытый размен, что сдержит общий темп матча в пределах трех мячей.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-19T14:52+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 3,
-    "avg_clv_pct": 0.7,
-    "positive_clv_count": 1
+    "tracked_count": 5,
+    "avg_clv_pct": 1.61,
+    "positive_clv_count": 2
   },
   "learning_meta": {
     "updated_at": "19.12.2026 09:24 МСК",
