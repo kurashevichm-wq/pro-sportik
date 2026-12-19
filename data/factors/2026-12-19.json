@@ -1,0 +1,72 @@
+[
+ {
+  "event_id": "6a21bda9a4928a268d1cf1c325cc4c2e",
+  "category": "ротация/прямые слова тренера",
+  "fact_ru": "Главный тренер подтвердил применение политики активной ротации состава и поиск новых опций в полузащите.",
+  "impact_ru": "Выход менее сыгранного состава может привести к снижению стабильности игры в обороне и центре поля.",
+  "affected_market": "Форы / Тоталы",
+  "strength": "MEDIUM",
+  "item_ids": [
+   0,
+   2,
+   5,
+   8
+  ],
+  "sources": [
+   {
+    "publisher": "Liverpool FC",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVlpsaUhaZTJieGRUOFYwMG91bVluWnFaV3ZYRVdIbnVXN19va202YkNfUUlvTjM5TFBmbVY2YmZ3aXZBbHFCTG9JSWpGRWlRV0hGMGV1dUE1SjE5Y3lMM1ptZVJVMUIwejlGTlU4UFFpZ0dGU1lqakVnMEh0TmpaMVhiNG9wQk5NLW4yR0FFU0hTcnZSLV9QNFNnMUJKbWlGdFVWMFNLVlBLRldHM3NCWkgxZjY4QmlPdEE?oc=5"
+   },
+   {
+    "publisher": "Liverpool Echo",
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUk5ucjE1NFc4Y3NSNU9WbTNZaXB1c1R4a0hCNVhvYmR2LTZtaDZydTZDSDRmVTIwYmhDTUpGY0FnaW1nU3h0bFFWUG1yNjZGLUpMOV96VFkxZVJ3dnNwd0dQS1hlUWs2clh6am5qZzJYaWd2ZlBZT0s2aDNab01uVG5nOHpGVktrdUpnWjloQlV3X19fZGUza25oSmFBdk9Ba0o3MjBB?oc=5"
+   },
+   {
+    "publisher": "Goal.com",
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeFFUMGwwaHlZYlR6Q1FPbTBGZ0lHaThnOW1sbDRpMElCRHpKYkFENXZKemJuN0FCQ3RCdkdMOG1Belk1QTNFSmJYa0dBanVvM2dadUpIaDFBOUtmbWNaaGRHX3BKcXNyT2d4N09nbGU1QndrNDFvbWEtNFE4eFhYV1hJcUY3elBzQXlJaVFleUtZVGZEclVzLXEzMlRFVXFP?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "28bfbdee12aebdbb2d7447d3b355f1ef",
+  "category": "тяжелая логистика",
+  "fact_ru": "Сильный ветер привел к сбоям в работе аэропорта Малаги и массовому перенаправлению авиарейсов.",
+  "impact_ru": "Проблемы с авиасообщением могут нарушить график перелета команды и привести к физической усталости игроков.",
+  "affected_market": "Индивидуальный тотал Малаги / Фора",
+  "strength": "LOW",
+  "item_ids": [
+   57,
+   58
+  ],
+  "sources": [
+   {
+    "publisher": "todoalicante.es",
+    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOck5weXJMVWFpSDhlV2pCb1pGcFZMTEJrTkxFVmFvMWhYTUozTXkzbUJlbHFDaGc4UkI5VFRkY3F4NFlDd0VKYUpac0N1bVhkV3hBMGd4d2RUQXBIRUZnalBoRGdHNDM3R2RjUGJJUXZnbF9xWGktaHZCcWlMZnoyR1ZrMmQzaE43V1hMWGp5T2N5cW9TcUh5Ui1ybElhc3ZsMkswWDYtM0hnWmvSAbABQVVfeXFMTnB3ajkydHUtenZwcFBoWFI0ZUZKQzVUQ0VjUlFBUEVBbk5MdkJVeWZabXFWTmlXSUsybGF5cGZLWkp5Q1l3dGx1b25LemR3N1VBSnp1MFhLUFJJR3JSSHB3Ti1BY1g5azRlX0UwbTN6SS1KNWppMlJ4VDhmVjZkYkZzbmxRTWlMR2Rvb1VqZk9ZYVRsMEh1Wm4wWE4zZUNYek9jUl9vdTVFa21IYTZ4dWY?oc=5"
+   },
+   {
+    "publisher": "Diario Área Campo de Gibraltar",
+    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNamlvR09hSGRlVlhxMUgwVWt1eW9NYlgyd2E1d2lkVDhHTEM0N1BjR3RLX0w2NWUzRWkybVBXSkNJSVB2Z1FLWnhTQmNvcmdRRFRwUi1RdE01QVFNZFFrRVJwZW1fNlRXUXhOUmpTSUdyX1p3TEd4SjNydkRULU1WazJ4bUVOaGtwOWc?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "4f187b95a94aa710c1110225c05a7313",
+  "category": "отставка тренера накануне",
+  "fact_ru": "Главный тренер Шон Дайч был официально освобожден от своих обязанностей перед матчем.",
+  "impact_ru": "Отставка тренера обычно вызывает краткосрочный эмоциональный подъем, но дестабилизирует тактическую подготовку.",
+  "affected_market": "Результат матча (1X2) / ИТБ",
+  "strength": "HIGH",
+  "item_ids": [
+   80
+  ],
+  "sources": [
+   {
+    "publisher": "Premier League",
+    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUUhtX1pWcDZvd2hsOFlsZDhSSE5KOExtQ2o2UWM4aEFfV2ROQjVmSDhxYzVwVkV3X2xrVVdyaXdYMWJqNXFjU1pjUWs3QVR0ZG9fQVZwbFBFNmRDTDJBV1VnVmhoN1ZReUMta3pCNDNyc0xOeFhfRjlTcTVFX3R2eVEtSWZxUVRfVHJvcWtKYw?oc=5"
+   }
+  ],
+  "verified": true
+ }
+]

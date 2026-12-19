@@ -1,0 +1,625 @@
+{
+ "date": "2026-12-19",
+ "fetched_at": "2026-12-19T11:04+03:00",
+ "markets": "h2h,totals",
+ "region": "eu",
+ "leagues": [
+  "icehockey_nhl",
+  "soccer_epl",
+  "soccer_italy_serie_a",
+  "soccer_spain_la_liga"
+ ],
+ "credits_remaining": 475,
+ "events": [
+  {
+   "event_id": "36f0ad5c84d6bfd5e5d882cdab878c43",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "New Jersey Devils",
+   "away": "Boston Bruins",
+   "commence_utc": "2026-12-19T17:10:00+00:00",
+   "kickoff_msk": "19.12 20:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.74,
+    "draw": 4.45,
+    "away": 3.35
+   },
+   "totals": {
+    "ТБ (6.5)": 1.99,
+    "ТМ (6.5)": 1.86,
+    "ТБ (5.5)": 1.66,
+    "ТМ (5.5)": 2.25
+   }
+  },
+  {
+   "event_id": "a4a55417717b7089683e992491c27877",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Florida Panthers",
+   "away": "Calgary Flames",
+   "commence_utc": "2026-12-19T18:10:00+00:00",
+   "kickoff_msk": "19.12 21:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.66,
+    "draw": 4.4,
+    "away": 3.8
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 2.1,
+    "ТБ (6.0)": 1.92,
+    "ТМ (6.0)": 1.91
+   }
+  },
+  {
+   "event_id": "0610068b49061396b19528ef8d03a7f7",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Edmonton Oilers",
+   "away": "Utah Mammoth",
+   "commence_utc": "2026-12-19T20:40:00+00:00",
+   "kickoff_msk": "19.12 23:40 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.25,
+    "draw": 4.15,
+    "away": 2.48
+   },
+   "totals": {
+    "ТБ (5.5)": 1.67,
+    "ТМ (5.5)": 2.2,
+    "ТБ (6.0)": 1.8,
+    "ТМ (6.0)": 2.05,
+    "ТБ (6.5)": 2.18,
+    "ТМ (6.5)": 1.71
+   }
+  },
+  {
+   "event_id": "2a96bfba1ace40135964bb5556365fd4",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Minnesota Wild",
+   "away": "Montréal Canadiens",
+   "commence_utc": "2026-12-20T00:00:00+00:00",
+   "kickoff_msk": "20.12 03:00 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.01,
+    "draw": 4.15,
+    "away": 2.75
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 2.1,
+    "ТБ (6.0)": 1.95,
+    "ТМ (6.0)": 1.88
+   }
+  },
+  {
+   "event_id": "8b5e0f0f038018d3a7fa55c2e4ec1227",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Columbus Blue Jackets",
+   "away": "Los Angeles Kings",
+   "commence_utc": "2026-12-20T00:10:00+00:00",
+   "kickoff_msk": "20.12 03:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.3,
+    "draw": 4.03,
+    "away": 2.33
+   },
+   "totals": {
+    "ТБ (5.5)": 1.8,
+    "ТМ (5.5)": 2.02
+   }
+  },
+  {
+   "event_id": "2718c7abe48af87a32158f117d72fc5f",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Winnipeg Jets",
+   "away": "Dallas Stars",
+   "commence_utc": "2026-12-20T00:10:00+00:00",
+   "kickoff_msk": "20.12 03:10 МСК",
+   "bookmakers": 19,
+   "h2h": {
+    "home": 2.29,
+    "draw": 4.0,
+    "away": 1.74
+   },
+   "totals": {
+    "ТБ (5.5)": 1.88,
+    "ТМ (5.5)": 1.95
+   }
+  },
+  {
+   "event_id": "8cd25497e7db938f5eb7557c5a4bcb10",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Washington Capitals",
+   "away": "St Louis Blues",
+   "commence_utc": "2026-12-20T00:10:00+00:00",
+   "kickoff_msk": "20.12 03:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.88,
+    "draw": 4.25,
+    "away": 2.92
+   },
+   "totals": {
+    "ТБ (6.5)": 1.93,
+    "ТМ (6.5)": 1.91
+   }
+  },
+  {
+   "event_id": "ba7995c240b676a7ac8ac4db60d3b397",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Toronto Maple Leafs",
+   "away": "Tampa Bay Lightning",
+   "commence_utc": "2026-12-20T00:10:00+00:00",
+   "kickoff_msk": "20.12 03:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.65,
+    "draw": 4.15,
+    "away": 2.02
+   },
+   "totals": {
+    "ТБ (5.5)": 1.66,
+    "ТМ (5.5)": 2.2,
+    "ТБ (6.0)": 1.87,
+    "ТМ (6.0)": 1.95,
+    "ТБ (6.5)": 2.1,
+    "ТМ (6.5)": 1.73
+   }
+  },
+  {
+   "event_id": "f804559f7a84c9dfcf69df29367704eb",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Vancouver Canucks",
+   "away": "San Jose Sharks",
+   "commence_utc": "2026-12-20T03:10:00+00:00",
+   "kickoff_msk": "20.12 06:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.85,
+    "draw": 4.4,
+    "away": 1.9
+   },
+   "totals": {
+    "ТБ (6.5)": 1.78,
+    "ТМ (6.5)": 2.1
+   }
+  },
+  {
+   "event_id": "fc73f0c76cc7c7d2a4c371486578dddd",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Brentford",
+   "away": "Newcastle United",
+   "commence_utc": "2026-12-19T12:30:00+00:00",
+   "kickoff_msk": "19.12 15:30 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.0,
+    "draw": 3.75,
+    "away": 3.6
+   },
+   "totals": {
+    "ТБ (2.5)": 1.6,
+    "ТМ (2.5)": 2.3,
+    "ТБ (3.0)": 2.0,
+    "ТМ (3.0)": 1.86
+   }
+  },
+  {
+   "event_id": "f5e520d67f4c776f3b24ba967e835d4c",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Bournemouth",
+   "away": "Coventry City",
+   "commence_utc": "2026-12-19T15:00:00+00:00",
+   "kickoff_msk": "19.12 18:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 1.4,
+    "draw": 4.91,
+    "away": 7.55
+   },
+   "totals": {
+    "ТБ (3.5)": 2.38,
+    "ТМ (3.5)": 1.56,
+    "ТБ (3.0)": 1.87,
+    "ТМ (3.0)": 1.98
+   }
+  },
+  {
+   "event_id": "66284619d2539becc21eabc92bcfdc67",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Leeds United",
+   "away": "Fulham",
+   "commence_utc": "2026-12-19T15:00:00+00:00",
+   "kickoff_msk": "19.12 18:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 1.86,
+    "draw": 3.53,
+    "away": 4.4
+   },
+   "totals": {
+    "ТБ (2.5)": 2.04,
+    "ТМ (2.5)": 1.77
+   }
+  },
+  {
+   "event_id": "071f9e0e91b0a046d4ea64ceb0634310",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Manchester City",
+   "away": "Hull City",
+   "commence_utc": "2026-12-19T15:00:00+00:00",
+   "kickoff_msk": "19.12 18:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 1.21,
+    "draw": 7.25,
+    "away": 12.0
+   },
+   "totals": {
+    "ТБ (3.5)": 2.03,
+    "ТМ (3.5)": 1.77
+   }
+  },
+  {
+   "event_id": "6a21bda9a4928a268d1cf1c325cc4c2e",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Liverpool",
+   "away": "Tottenham Hotspur",
+   "commence_utc": "2026-12-19T17:30:00+00:00",
+   "kickoff_msk": "19.12 20:30 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 1.9,
+    "draw": 3.9,
+    "away": 3.9
+   },
+   "totals": {
+    "ТБ (3.5)": 2.23,
+    "ТМ (3.5)": 1.64,
+    "ТБ (2.5)": 1.52,
+    "ТМ (2.5)": 2.45
+   }
+  },
+  {
+   "event_id": "e659a79df5633ddadf312a6330fbc67b",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Brighton and Hove Albion",
+   "away": "Ipswich Town",
+   "commence_utc": "2026-12-20T14:00:00+00:00",
+   "kickoff_msk": "20.12 17:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 1.31,
+    "draw": 5.55,
+    "away": 9.12
+   },
+   "totals": {
+    "ТБ (3.0)": 1.85,
+    "ТМ (3.0)": 2.0,
+    "ТБ (3.5)": 2.32,
+    "ТМ (3.5)": 1.6
+   }
+  },
+  {
+   "event_id": "d77966ec6ba0c8de6c15541c939b1485",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "commence_utc": "2026-12-20T14:00:00+00:00",
+   "kickoff_msk": "20.12 17:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.31,
+    "draw": 3.3,
+    "away": 3.15
+   },
+   "totals": {
+    "ТБ (2.5)": 1.98,
+    "ТМ (2.5)": 1.83
+   }
+  },
+  {
+   "event_id": "4f187b95a94aa710c1110225c05a7313",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "home": "Nottingham Forest",
+   "away": "Everton",
+   "commence_utc": "2026-12-20T14:00:00+00:00",
+   "kickoff_msk": "20.12 17:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.13,
+    "draw": 3.35,
+    "away": 3.55
+   },
+   "totals": {
+    "ТБ (2.5)": 2.04,
+    "ТМ (2.5)": 1.76
+   }
+  },
+  {
+   "event_id": "b857ec611e5bcede079ed808e01ddc22",
+   "sport": "Футбол",
+   "league": "Серия А",
+   "espn_path": "soccer/ita.1",
+   "sport_key": "soccer_italy_serie_a",
+   "home": "Sassuolo",
+   "away": "Parma",
+   "commence_utc": "2026-12-19T14:00:00+00:00",
+   "kickoff_msk": "19.12 17:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 1.82,
+    "draw": 3.63,
+    "away": 4.36
+   },
+   "totals": {
+    "ТБ (2.5)": 1.83,
+    "ТМ (2.5)": 1.98
+   }
+  },
+  {
+   "event_id": "63ec986b44f57f7b3ac8236fcb1f5436",
+   "sport": "Футбол",
+   "league": "Серия А",
+   "espn_path": "soccer/ita.1",
+   "sport_key": "soccer_italy_serie_a",
+   "home": "AC Milan",
+   "away": "Como",
+   "commence_utc": "2026-12-19T17:00:00+00:00",
+   "kickoff_msk": "19.12 20:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.62,
+    "draw": 3.45,
+    "away": 2.64
+   },
+   "totals": {
+    "ТБ (2.5)": 1.76,
+    "ТМ (2.5)": 2.05
+   }
+  },
+  {
+   "event_id": "609b2e14389497dc5d19d823b8afba64",
+   "sport": "Футбол",
+   "league": "Серия А",
+   "espn_path": "soccer/ita.1",
+   "sport_key": "soccer_italy_serie_a",
+   "home": "AS Roma",
+   "away": "Juventus",
+   "commence_utc": "2026-12-19T19:45:00+00:00",
+   "kickoff_msk": "19.12 22:45 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.0,
+    "draw": 3.6,
+    "away": 3.7
+   },
+   "totals": {
+    "ТБ (2.5)": 1.68,
+    "ТМ (2.5)": 2.16
+   }
+  },
+  {
+   "event_id": "14c4687a6704cdfd2e1fbec6e1830d9d",
+   "sport": "Футбол",
+   "league": "Серия А",
+   "espn_path": "soccer/ita.1",
+   "sport_key": "soccer_italy_serie_a",
+   "home": "Fiorentina",
+   "away": "Bologna",
+   "commence_utc": "2026-12-20T11:30:00+00:00",
+   "kickoff_msk": "20.12 14:30 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.24,
+    "draw": 3.3,
+    "away": 3.2
+   },
+   "totals": {
+    "ТБ (2.5)": 1.92,
+    "ТМ (2.5)": 1.87
+   }
+  },
+  {
+   "event_id": "e00b62b544ba4129ded230c9b0070d16",
+   "sport": "Футбол",
+   "league": "Серия А",
+   "espn_path": "soccer/ita.1",
+   "sport_key": "soccer_italy_serie_a",
+   "home": "Torino",
+   "away": "Cagliari",
+   "commence_utc": "2026-12-20T14:00:00+00:00",
+   "kickoff_msk": "20.12 17:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.02,
+    "draw": 3.25,
+    "away": 3.95
+   },
+   "totals": {
+    "ТБ (2.5)": 2.08,
+    "ТМ (2.5)": 1.73
+   }
+  },
+  {
+   "event_id": "3696f180e157affafd42bcf81e2e1f5f",
+   "sport": "Футбол",
+   "league": "Серия А",
+   "espn_path": "soccer/ita.1",
+   "sport_key": "soccer_italy_serie_a",
+   "home": "Venezia",
+   "away": "Monza",
+   "commence_utc": "2026-12-20T14:00:00+00:00",
+   "kickoff_msk": "20.12 17:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.3,
+    "draw": 3.35,
+    "away": 3.05
+   },
+   "totals": {
+    "ТБ (2.5)": 1.83,
+    "ТМ (2.5)": 1.95
+   }
+  },
+  {
+   "event_id": "4e063d889e9d5d8bc623315204500961",
+   "sport": "Футбол",
+   "league": "Ла Лига",
+   "espn_path": "soccer/esp.1",
+   "sport_key": "soccer_spain_la_liga",
+   "home": "Sevilla",
+   "away": "Real Racing Club de Santander",
+   "commence_utc": "2026-12-19T13:00:00+00:00",
+   "kickoff_msk": "19.12 16:00 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 1.44,
+    "draw": 5.0,
+    "away": 6.4
+   },
+   "totals": {
+    "ТБ (3.5)": 2.05,
+    "ТМ (3.5)": 1.8
+   }
+  },
+  {
+   "event_id": "3e1b08cd98612c721defb58a375b1920",
+   "sport": "Футбол",
+   "league": "Ла Лига",
+   "espn_path": "soccer/esp.1",
+   "sport_key": "soccer_spain_la_liga",
+   "home": "Valencia",
+   "away": "Espanyol",
+   "commence_utc": "2026-12-19T15:15:00+00:00",
+   "kickoff_msk": "19.12 18:15 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 2.18,
+    "draw": 3.3,
+    "away": 3.4
+   },
+   "totals": {
+    "ТБ (2.5)": 2.1,
+    "ТМ (2.5)": 1.73
+   }
+  },
+  {
+   "event_id": "031ed5df797e224f00ff459e454c7013",
+   "sport": "Футбол",
+   "league": "Ла Лига",
+   "espn_path": "soccer/esp.1",
+   "sport_key": "soccer_spain_la_liga",
+   "home": "CA Osasuna",
+   "away": "Villarreal",
+   "commence_utc": "2026-12-19T17:30:00+00:00",
+   "kickoff_msk": "19.12 20:30 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 3.22,
+    "draw": 3.6,
+    "away": 2.2
+   },
+   "totals": {
+    "ТБ (2.5)": 1.67,
+    "ТМ (2.5)": 2.18
+   }
+  },
+  {
+   "event_id": "c12d606772a0fb6a8391f1fb99b89f91",
+   "sport": "Футбол",
+   "league": "Ла Лига",
+   "espn_path": "soccer/esp.1",
+   "sport_key": "soccer_spain_la_liga",
+   "home": "Barcelona",
+   "away": "Real Sociedad",
+   "commence_utc": "2026-12-19T20:00:00+00:00",
+   "kickoff_msk": "19.12 23:00 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 1.14,
+    "draw": 9.75,
+    "away": 14.5
+   },
+   "totals": {
+    "ТБ (4.5)": 2.0,
+    "ТМ (4.5)": 1.81
+   }
+  },
+  {
+   "event_id": "28bfbdee12aebdbb2d7447d3b355f1ef",
+   "sport": "Футбол",
+   "league": "Ла Лига",
+   "espn_path": "soccer/esp.1",
+   "sport_key": "soccer_spain_la_liga",
+   "home": "Rayo Vallecano",
+   "away": "Málaga",
+   "commence_utc": "2026-12-20T13:00:00+00:00",
+   "kickoff_msk": "20.12 16:00 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 1.59,
+    "draw": 4.25,
+    "away": 5.4
+   },
+   "totals": {
+    "ТБ (2.5)": 1.69,
+    "ТМ (2.5)": 2.2
+   }
+  }
+ ]
+}
