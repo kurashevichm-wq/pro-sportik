@@ -2,7 +2,7 @@
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "20.12.2026 00:55 МСК",
+  "updated_at": "21.12.2026 11:35 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -280,6 +280,84 @@
       "clv_captured_at": "2026-12-19T14:52+00:00",
       "score": "2:1",
       "match_est_xg": 3.67
+    },
+    {
+      "id": "2026-12-21-01",
+      "event_id": "757d17128db67ba3b3eb351149229ff8",
+      "sport_key": "soccer_spain_la_liga",
+      "espn_path": "soccer/esp.1",
+      "commence_utc": "2026-12-21T20:00:00+00:00",
+      "date": "2026-12-21",
+      "sport": "Футбол",
+      "league": "Ла Лига",
+      "match": "Атлетик Бильбао — Реал Бетис",
+      "home_en": "Athletic Bilbao",
+      "away_en": "Real Betis",
+      "kickoff": "21.12 23:00 МСК",
+      "market": "ТМ (2.5)",
+      "market_type": "ТМ",
+      "odds_bucket": "2.00+",
+      "odds": 2.23,
+      "odds_open": 2.23,
+      "fair_odds": 1.99,
+      "math_prob": 0.5037,
+      "math_edge_pct": 12.33,
+      "expected_total": 2.66,
+      "odds_close": null,
+      "clv_pct": null,
+      "triggers": [
+        "poisson_value",
+        "low_tempo_under",
+        "off_table_factor"
+      ],
+      "key_factors": [
+        "Отсутствие Пабло Форнальса у гостей",
+        "Математический перевес (edge) 12.33%",
+        "Низкий показатель GA дома у Атлетика (0.92)"
+      ],
+      "stake": 20,
+      "status": "PENDING",
+      "reasoning": "Кадровые потери «Бетиса», включая ключевого креативного игрока Пабло Форнальса, серьезно ограничивают атакующий потенциал гостей. «Атлетик» традиционно надежен в обороне на домашней арене, а математическая модель Пуассона прогнозирует тотал матча на уровне 2.66, что при коэффициенте 2.23 создает значительный валуйный перевес.",
+      "published": true
+    },
+    {
+      "id": "2026-12-21-02",
+      "event_id": "6c5e8b60a463205d64e3a5db96319c13",
+      "sport_key": "icehockey_nhl",
+      "espn_path": "hockey/nhl",
+      "commence_utc": "2026-12-22T00:10:00+00:00",
+      "date": "2026-12-21",
+      "sport": "Хоккей",
+      "league": "НХЛ",
+      "match": "Филадельфия Флайерз — Коламбус Блю Джекетс",
+      "home_en": "Philadelphia Flyers",
+      "away_en": "Columbus Blue Jackets",
+      "kickoff": "22.12 03:10 МСК",
+      "market": "ТМ (5.5)",
+      "market_type": "ТМ",
+      "odds_bucket": "2.00+",
+      "odds": 2.1,
+      "odds_open": 2.1,
+      "fair_odds": 2.04,
+      "math_prob": 0.49,
+      "math_edge_pct": 2.89,
+      "expected_total": 5.73,
+      "odds_close": null,
+      "clv_pct": null,
+      "triggers": [
+        "poisson_value",
+        "low_tempo_under",
+        "off_table_factor"
+      ],
+      "key_factors": [
+        "Отсутствие главного тренера Коламбуса",
+        "Усеченное среднее GA Филадельфии (2.17)",
+        "Коэффициент выше порога 1.70"
+      ],
+      "stake": 20,
+      "status": "PENDING",
+      "reasoning": "Длительное отсутствие Рика Боунесса на скамейке «Коламбуса» ослабляет управление игрой, что часто ведет к упрощению атакующих схем. Статистика «Филадельфии» в последних матчах (trimmed GA 2.17) указывает на стабилизацию обороны, а расчетный ожидаемый тотал 5.73 делает ставку на ТМ (5.5) математически обоснованной при текущих котировках.",
+      "published": true
     }
   ],
   "clv_summary": {

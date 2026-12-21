@@ -1,0 +1,48 @@
+[
+ {
+  "event_id": "757d17128db67ba3b3eb351149229ff8",
+  "category": "rotation",
+  "fact_ru": "«Реал Бетис» отправится на выезд с пятью кадровыми потерями, включая ключевого игрока Пабло Форнальса.",
+  "impact_ru": "Значительное сокращение глубины состава и атакующего потенциала гостей может снизить их результативность.",
+  "affected_market": "Away Team Total Goals / Handicap",
+  "strength": "HIGH",
+  "item_ids": [
+   4,
+   5
+  ],
+  "sources": [
+   {
+    "publisher": "Estadio Deportivo",
+    "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPdlAxckdRRUF3NzhXNkYweVNUeGhYYnFiMjREZ3kxUHBsQVQ0V0ZuQ3doTDhENWlxbWFSVEhYcTU3VXZyeGgzcEVXWTZveTFJSVpqbXdRTzdTc1VZSk9MYUE2X1lfWko0YWdkbTZjd3dqbDdVTzdzaWhMdmhscm4zM2pTUV9SWUtWNmdGY3dlSnNGSUFIVVp6TDVQUnVtUmlTS3pxTGJmaHlkOUdNODN6bXhNV0FMajZ3VDY3dERSOV96LWFZZmFMa0VKMlpaMktURXc3ekVB?oc=5"
+   },
+   {
+    "publisher": "MundoBetis",
+    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5YUVZwcmVxVUlydjlPV3NNd2k2LTJHb3JvVFJEN2VzdlB2cnRaZU1Lc09DY1VHMTVnTkVWSm4tclI3dklqRUhEemtfemxQaWdabTB4Z2Nyb09XcDhOTll0bEFzTHVNMU9SQW1RQ3pWWEd4bk9vR2c?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "6c5e8b60a463205d64e3a5db96319c13",
+  "category": "illness",
+  "fact_ru": "Главный тренер «Коламбуса» Рик Боунесс пропускает 10-й матч подряд из-за болезни.",
+  "impact_ru": "Длительное отсутствие главного тренера на скамейке ослабляет оперативное управление командой во время игры.",
+  "affected_market": "Match Result / Home Win",
+  "strength": "MEDIUM",
+  "item_ids": [
+   17,
+   22
+  ],
+  "sources": [
+   {
+    "publisher": "Yardbarker",
+    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOTG9SZkFab3RSWDZtRmx4dEJ1TVVnUUl0bWtJUjJmVk1VRjRGV0MyQkdQeG5sVVllZnJybFE4MHluU1h5ZHdOSUp6RWVvYmh4dnpWYWh2dlhMdnhfdXZvcThKR2pXVUg2Qm9xOHdPZ2VzRFBfV1h3YUQ1bWFwdk1jcmszRHdUdTBoQW9Ic1pya25IWC1iVXJjcjA2eGNXRUFteVR3NzJ0M0tXa3o1SkpJWmNpZkFCN0EzNTV3?oc=5"
+   },
+   {
+    "publisher": "Heavy.com",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYS1ISV9NRmZmLXZ6RHh5N29fQzJ1Vk1sZEtZeVNpcEFOa3J4TlA2X0ZPTzh2RVNyYTRfSUlzRTFEZjdLWFRUQjJSMzNfcnRuc2JTb0F3QVZBZkFrbkhha1YtS3ZudGN2Z250dkpMLTRZVjBlaUw2Y0Z6eDhjQ0xacVduTEhPd25tQmdfX3R5eW9BeGRo?oc=5"
+   }
+  ],
+  "verified": true
+ }
+]
