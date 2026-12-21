@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "21.12.2026 11:35 МСК",
+  "updated_at": "21.12.2026 22:30 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -303,8 +303,8 @@ window.PRO_SPORTIK_DATA = {
       "math_prob": 0.5037,
       "math_edge_pct": 12.33,
       "expected_total": 2.66,
-      "odds_close": null,
-      "clv_pct": null,
+      "odds_close": 2.42,
+      "clv_pct": -7.85,
       "triggers": [
         "poisson_value",
         "low_tempo_under",
@@ -318,7 +318,8 @@ window.PRO_SPORTIK_DATA = {
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Кадровые потери «Бетиса», включая ключевого креативного игрока Пабло Форнальса, серьезно ограничивают атакующий потенциал гостей. «Атлетик» традиционно надежен в обороне на домашней арене, а математическая модель Пуассона прогнозирует тотал матча на уровне 2.66, что при коэффициенте 2.23 создает значительный валуйный перевес.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-21T19:30+00:00"
     },
     {
       "id": "2026-12-21-02",
@@ -361,8 +362,8 @@ window.PRO_SPORTIK_DATA = {
     }
   ],
   "clv_summary": {
-    "tracked_count": 5,
-    "avg_clv_pct": 1.61,
+    "tracked_count": 6,
+    "avg_clv_pct": 0.04,
     "positive_clv_count": 2
   },
   "learning_meta": {
