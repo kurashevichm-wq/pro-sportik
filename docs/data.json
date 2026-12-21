@@ -2,7 +2,7 @@
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "22.12.2026 01:03 МСК",
+  "updated_at": "22.12.2026 02:55 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -345,8 +345,8 @@
       "math_prob": 0.49,
       "math_edge_pct": 2.89,
       "expected_total": 5.73,
-      "odds_close": null,
-      "clv_pct": null,
+      "odds_close": 2.01,
+      "clv_pct": 4.48,
       "triggers": [
         "poisson_value",
         "low_tempo_under",
@@ -360,13 +360,14 @@
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Длительное отсутствие Рика Боунесса на скамейке «Коламбуса» ослабляет управление игрой, что часто ведет к упрощению атакующих схем. Статистика «Филадельфии» в последних матчах (trimmed GA 2.17) указывает на стабилизацию обороны, а расчетный ожидаемый тотал 5.73 делает ставку на ТМ (5.5) математически обоснованной при текущих котировках.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-21T23:55+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 6,
-    "avg_clv_pct": 0.04,
-    "positive_clv_count": 2
+    "tracked_count": 7,
+    "avg_clv_pct": 0.67,
+    "positive_clv_count": 3
   },
   "learning_meta": {
     "updated_at": "22.12.2026 01:03 МСК",
