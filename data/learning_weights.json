@@ -1,5 +1,5 @@
 {
-  "updated_at": "22.12.2026 09:37 МСК",
+  "updated_at": "23.12.2026 01:03 МСК",
   "min_samples_rule": 15,
   "segments": {
     "league::НХЛ": {
@@ -28,9 +28,9 @@
       "losses": 1,
       "roi_pct": -7.0,
       "avg_clv_pct": -4.62,
-      "status": "PAUSED",
-      "priority_weight": 0.0,
-      "required_edge_pct": 99.0
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
     },
     "combo::НХЛ::ТМ": {
       "count": 4,
@@ -58,9 +58,9 @@
       "losses": 1,
       "roi_pct": -100.0,
       "avg_clv_pct": null,
-      "status": "PAUSED",
-      "priority_weight": 0.0,
-      "required_edge_pct": 99.0
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 2.0
     },
     "odds::1.60-1.79": {
       "count": 4,
@@ -193,8 +193,5 @@
       "required_edge_pct": 2.0
     }
   },
-  "paused_until": {
-    "market::ТБ": "2026-12-22",
-    "odds::1.80-1.99": "2026-12-22"
-  }
+  "paused_until": {}
 }
