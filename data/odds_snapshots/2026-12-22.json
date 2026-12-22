@@ -1,0 +1,257 @@
+{
+ "date": "2026-12-22",
+ "fetched_at": "2026-12-22T11:24+03:00",
+ "markets": "h2h,totals",
+ "region": "eu",
+ "leagues": [
+  "icehockey_nhl"
+ ],
+ "credits_remaining": 456,
+ "events": [
+  {
+   "event_id": "1a16a5553f43a8db58b0709871d52d6b",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "New York Rangers",
+   "away": "New Jersey Devils",
+   "commence_utc": "2026-12-23T00:07:00+00:00",
+   "kickoff_msk": "23.12 03:07 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.75,
+    "draw": 4.25,
+    "away": 1.92
+   },
+   "totals": {
+    "ТБ (6.5)": 1.92,
+    "ТМ (6.5)": 1.91
+   }
+  },
+  {
+   "event_id": "61b08628b7c2ab5ac507beb7b2991ff8",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "New York Islanders",
+   "away": "Boston Bruins",
+   "commence_utc": "2026-12-23T00:08:00+00:00",
+   "kickoff_msk": "23.12 03:08 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.3,
+    "draw": 4.15,
+    "away": 2.25
+   },
+   "totals": {
+    "ТБ (6.0)": 1.83,
+    "ТМ (6.0)": 2.02,
+    "ТБ (5.5)": 1.67,
+    "ТМ (5.5)": 2.21,
+    "ТБ (6.5)": 2.15,
+    "ТМ (6.5)": 1.73
+   }
+  },
+  {
+   "event_id": "0c2638b54e1604842923cc6c8940997a",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Detroit Red Wings",
+   "away": "Toronto Maple Leafs",
+   "commence_utc": "2026-12-23T00:09:00+00:00",
+   "kickoff_msk": "23.12 03:09 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.0,
+    "draw": 4.05,
+    "away": 2.7
+   },
+   "totals": {
+    "ТБ (5.5)": 1.74,
+    "ТМ (5.5)": 2.1,
+    "ТБ (6.0)": 2.0,
+    "ТМ (6.0)": 1.85
+   }
+  },
+  {
+   "event_id": "afc1846227e47a2697530a805bc28b0f",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Pittsburgh Penguins",
+   "away": "Buffalo Sabres",
+   "commence_utc": "2026-12-23T00:10:00+00:00",
+   "kickoff_msk": "23.12 03:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.3,
+    "draw": 4.2,
+    "away": 2.2
+   },
+   "totals": {
+    "ТБ (6.5)": 1.83,
+    "ТМ (6.5)": 2.0
+   }
+  },
+  {
+   "event_id": "ef50e8971b9ce8ebd505fdb998876cb6",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Columbus Blue Jackets",
+   "away": "Montréal Canadiens",
+   "commence_utc": "2026-12-23T00:11:00+00:00",
+   "kickoff_msk": "23.12 03:11 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.88,
+    "draw": 4.2,
+    "away": 1.92
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 2.12,
+    "ТБ (6.0)": 1.91,
+    "ТМ (6.0)": 1.93
+   }
+  },
+  {
+   "event_id": "a535413087830f38978dedf89f43dde3",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Tampa Bay Lightning",
+   "away": "St Louis Blues",
+   "commence_utc": "2026-12-23T00:12:00+00:00",
+   "kickoff_msk": "23.12 03:12 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.62,
+    "draw": 4.5,
+    "away": 3.75
+   },
+   "totals": {
+    "ТБ (5.5)": 1.68,
+    "ТМ (5.5)": 2.2,
+    "ТБ (6.5)": 2.12,
+    "ТМ (6.5)": 1.75
+   }
+  },
+  {
+   "event_id": "9fb25b074fb99a8d35adca47db348e82",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Minnesota Wild",
+   "away": "Los Angeles Kings",
+   "commence_utc": "2026-12-23T01:08:00+00:00",
+   "kickoff_msk": "23.12 04:08 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.78,
+    "draw": 4.3,
+    "away": 3.1
+   },
+   "totals": {
+    "ТБ (6.0)": 1.95,
+    "ТМ (6.0)": 1.88,
+    "ТБ (5.5)": 1.75,
+    "ТМ (5.5)": 2.09
+   }
+  },
+  {
+   "event_id": "9466429ee2930e9a47c2b80f1f65f44f",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Nashville Predators",
+   "away": "Winnipeg Jets",
+   "commence_utc": "2026-12-23T01:09:00+00:00",
+   "kickoff_msk": "23.12 04:09 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.94,
+    "draw": 4.15,
+    "away": 2.75
+   },
+   "totals": {
+    "ТБ (5.5)": 1.7,
+    "ТМ (5.5)": 2.15,
+    "ТБ (6.0)": 1.91,
+    "ТМ (6.0)": 1.91
+   }
+  },
+  {
+   "event_id": "e9ce4a9543be82d7b4c60684864c9133",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Dallas Stars",
+   "away": "Calgary Flames",
+   "commence_utc": "2026-12-23T01:10:00+00:00",
+   "kickoff_msk": "23.12 04:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.64,
+    "draw": 4.38,
+    "away": 3.55
+   },
+   "totals": {
+    "ТБ (5.5)": 1.87,
+    "ТМ (5.5)": 1.95
+   }
+  },
+  {
+   "event_id": "939276de7f765940ea4224460b6b93d8",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Anaheim Ducks",
+   "away": "Vegas Golden Knights",
+   "commence_utc": "2026-12-23T02:39:20+00:00",
+   "kickoff_msk": "23.12 05:39 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.42,
+    "draw": 4.2,
+    "away": 2.17
+   },
+   "totals": {
+    "ТБ (6.5)": 1.84,
+    "ТМ (6.5)": 1.94
+   }
+  },
+  {
+   "event_id": "98ab16981c6f18cf5ff529680ce03413",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "home": "Seattle Kraken",
+   "away": "San Jose Sharks",
+   "commence_utc": "2026-12-23T02:40:00+00:00",
+   "kickoff_msk": "23.12 05:40 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.4,
+    "draw": 4.2,
+    "away": 2.1
+   },
+   "totals": {
+    "ТБ (6.5)": 1.8,
+    "ТМ (6.5)": 2.06
+   }
+  }
+ ]
+}
