@@ -19,18 +19,20 @@ log = logging.getLogger("learning")
 
 
 def classify_market_type(market: str) -> str:
-    m = (market or "").upper()
-    if m.startswith("ИТБ"):
-        return "ИТБ"
-    if m.startswith("ИТМ"):
-        return "ИТМ"
-    if m.startswith("ТБ"):
-        return "ТБ"
-    if m.startswith("ТМ"):
-        return "ТМ"
-    if "ОЗ" in m or "ОБЕ" in m:
-        return "ОЗ"
-    return "СТАТ"
+    m = (market or "").upper().strip()
+    if "ИТБ" in m or "ИТМ" in m:
+        return "Инд. тотал"
+    if "ОБЕ ЗАБЬЮТ" in m or m.startswith("ОЗ"):
+        return "Обе забьют"
+    if "ФОРА" in m or re.match(r"^Ф[12]\b", m):
+        return "Фора"
+    if re.search(r"\b(1Х|1X|Х2|X2|12)\b", m):
+        return "Двойной шанс"
+    if re.search(r"\b(П1|П2|НИЧЬЯ)\b", m) or m in ("Х", "X"):
+        return "Исход"
+    if "ТБ" in m or "ТМ" in m:
+        return "Тотал"
+    return "Тотал"
 
 
 def classify_odds_bucket(odds: float) -> str:
@@ -89,8 +91,14 @@ def _aggregate_group(records: list) -> dict:
         if p.get("status") == "WIN":
             pnl_sum += st * (odds - 1.0)
             wins += 1
+        elif p.get("status") == "HALF_WIN":
+            pnl_sum += 0.5 * st * (odds - 1.0)
+            wins += 1
         elif p.get("status") == "LOSS":
             pnl_sum -= st
+            losses += 1
+        elif p.get("status") == "HALF_LOSS":
+            pnl_sum -= 0.5 * st
             losses += 1
         if p.get("clv_pct") is not None:
             clv_vals.append(float(p["clv_pct"]))

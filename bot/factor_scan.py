@@ -12,7 +12,7 @@ import requests
 
 import espn
 from config import (
-    FACTOR_KEYWORDS, FACTORS_DIR, HTTP_UA, LEAGUES, MSK, OFFICIAL_DOMAINS, WEATHER_FROST_C, WEATHER_GUST_KMH,
+    FACTOR_KEYWORDS, FACTORS_DIR, HTTP_UA, LEAGUE_META, MSK, OFFICIAL_DOMAINS, WEATHER_FROST_C, WEATHER_GUST_KMH,
     WEATHER_PRECIP_MM_H,
 )
 from gemini_client import GeminiError, call_json
@@ -24,10 +24,10 @@ MAX_ITEMS_PER_TEAM = 8
 MAX_AGE_HOURS = 72
 
 
-def _locale_for(espn_path: str):
-    for league in LEAGUES:
-        if league[2] == espn_path:
-            return league[4]
+def _locale_for(ev: dict):
+    meta = LEAGUE_META.get(ev.get("sport_key", ""))
+    if meta:
+        return meta[2]
     return ("en-GB", "GB", "GB:en", "en")
 
 
@@ -71,7 +71,7 @@ def _fetch_rss(team: str, locale) -> list:
 
 def _weather_fact(event: dict):
     """Football only: Open-Meteo forecast at kickoff for the venue city (primary data source)."""
-    if event["sport"] != "Футбол":
+    if event["sport"] != "Футбол" or not event.get("espn_path"):
         return None
     start = datetime.fromisoformat(event["commence_utc"])
     espn_events = espn.events_around(event["espn_path"], start, 0, 0)
@@ -118,11 +118,11 @@ def _weather_fact(event: dict):
     }
 
 
-def scan(shortlist: list) -> list:
+def scan(shortlist: list, dry_run: bool = False) -> list:
     """Returns verified facts for shortlisted events. Unverified rumours are dropped in code, not only by AI."""
     news_items = []
     for ev in shortlist:
-        locale = _locale_for(ev["espn_path"])
+        locale = _locale_for(ev)
         for team in (ev["home"], ev["away"]):
             for item in _fetch_rss(team, locale):
                 item["id"] = len(news_items)
@@ -174,9 +174,10 @@ def scan(shortlist: list) -> list:
         if weather:
             verified.append(weather)
 
-    FACTORS_DIR.mkdir(parents=True, exist_ok=True)
-    day = datetime.now(MSK).date().isoformat()
-    (FACTORS_DIR / f"{day}.json").write_text(json.dumps(verified, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not dry_run:
+        FACTORS_DIR.mkdir(parents=True, exist_ok=True)
+        day = datetime.now(MSK).date().isoformat()
+        (FACTORS_DIR / f"{day}.json").write_text(json.dumps(verified, ensure_ascii=False, indent=1), encoding="utf-8")
     return verified
 
 

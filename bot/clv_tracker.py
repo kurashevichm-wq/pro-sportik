@@ -1,127 +1,122 @@
 # -*- coding: utf-8 -*-
 """
-Closing Line Value (CLV) Tracker (Requirement #2):
-Captures closing odds 5-10 minutes before kickoff (window [kickoff - 35m, kickoff + 2m] to handle GitHub cron jitter)
-with MAXIMUM API economy:
-  - 0 credits when no PENDING pick is inside the pre-kickoff window.
-  - Batches picks by sport_key with eventIds=... & regions=eu & markets=totals (1 single credit!).
+Closing Line Value (CLV) Tracker:
+Captures pre-kickoff closing odds across ALL supported markets (totals, spreads, h2h, btts, team_totals, double_chance)
+within the strict daily credit budget (0 credits outside pre-kickoff window).
 """
 import logging
 import os
-import statistics
 from datetime import datetime, timezone
 
 import requests
 
-from config import CLV_CREDIT_FLOOR, CLV_WINDOW_MIN_AFTER, CLV_WINDOW_MIN_BEFORE, LEAGUES, MIN_BOOKMAKERS, ODDS_REGION
+import odds_snapshot
+from config import CLV_WINDOW_MIN_AFTER, CLV_WINDOW_MIN_BEFORE, ODDS_REGION
 
 log = logging.getLogger("clv")
-SPORTS_URL = "https://api.the-odds-api.com/v4/sports/"
-ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport_key}/odds"
+EVENT_ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport_key}/events/{event_id}/odds"
 
 
 def compute_clv_pct(odds_open: float, odds_close: float) -> float:
-    """
-    Standard decimal CLV %: ((odds_open / odds_close) - 1) * 100.
-    Example: opened 1.86, closed 1.74 -> +6.90% (we beat the closing line!).
-    """
     if not odds_open or not odds_close or odds_close <= 1.0:
         return 0.0
     return round(((float(odds_open) / float(odds_close)) - 1.0) * 100.0, 2)
 
 
-def _credits_left() -> int:
-    try:
-        r = requests.get(SPORTS_URL, params={"apiKey": os.environ["ODDS_API_KEY"]}, timeout=12)
-        val = r.headers.get("x-requests-remaining")
-        return int(float(val)) if val is not None else 500
-    except (requests.RequestException, ValueError):
-        return 500
+def _market_key_for_pick(pick: dict) -> str:
+    if pick.get("market_key"):
+        return pick["market_key"]
+    mt = (pick.get("market_type") or "").lower()
+    if "инд" in mt:
+        return "team_totals"
+    if "обе" in mt or "оз" in mt:
+        return "btts"
+    if "фор" in mt:
+        return "spreads"
+    if "двойн" in mt:
+        return "double_chance"
+    if "исход" in mt:
+        return "h2h"
+    return "totals"
 
 
-def _sport_key_for_pick(pick: dict) -> str:
-    if pick.get("sport_key"):
-        return pick["sport_key"]
-    for lg in LEAGUES:
-        if lg[2] == pick.get("espn_path") or lg[1] == pick.get("league"):
-            return lg[3]
-    return ""
-
-
-def capture_closing_lines(site_data: dict, force_now: bool = False) -> int:
+def capture_closing_lines(site_data: dict, force_now: bool = False, dry_run: bool = False) -> int:
     """
-    Checks PENDING picks without odds_close.
-    Only calls The Odds API if at least one pick starts within [now - 2m, now + 35m] (or force_now=True).
-    Returns number of picks updated with closing odds.
+    Checks PENDING picks without close_odds.
+    Only calls The Odds API when a pick starts within [now - 2m, now + 35m] (or force_now=True).
     """
     now_utc = datetime.now(timezone.utc)
-    due_by_sport = {}
-
+    due = []
     for p in site_data.get("picks", []):
-        if p.get("status") != "PENDING" or p.get("odds_close") is not None:
+        if p.get("status") != "PENDING":
             continue
-        if not p.get("commence_utc") or not p.get("event_id"):
+        if p.get("close_odds") is not None or p.get("odds_close") is not None:
+            continue
+        if not p.get("commence_utc") or not p.get("event_id") or not p.get("sport_key"):
             continue
         start_utc = datetime.fromisoformat(p["commence_utc"].replace("Z", "+00:00")).astimezone(timezone.utc)
         mins_to_start = (start_utc - now_utc).total_seconds() / 60.0
         if force_now or (-CLV_WINDOW_MIN_AFTER <= mins_to_start <= CLV_WINDOW_MIN_BEFORE):
-            sp_key = _sport_key_for_pick(p)
-            if sp_key:
-                due_by_sport.setdefault(sp_key, []).append(p)
+            due.append(p)
 
-    if not due_by_sport:
+    if not due:
         log.info("CLV check: 0 picks in pre-kickoff window (0 API credits spent).")
         return 0
 
-    rem = _credits_left()
-    if rem < CLV_CREDIT_FLOOR:
-        log.warning("CLV check skipped to preserve low Odds API credit reserve (%d left).", rem)
-        return 0
-
+    budget = odds_snapshot._load_budget()
     updated = 0
-    for sp_key, picks_group in due_by_sport.items():
-        event_ids = ",".join(sorted({p["event_id"] for p in picks_group}))
+    for p in due:
+        mkey = _market_key_for_pick(p)
+        if not odds_snapshot.can_spend(1, budget):
+            log.warning("CLV check paused: daily credit budget reached (%d).", budget["spent_today"])
+            break
         try:
             resp = requests.get(
-                ODDS_URL.format(sport_key=sp_key),
+                EVENT_ODDS_URL.format(sport_key=p["sport_key"], event_id=p["event_id"]),
                 params={
                     "apiKey": os.environ["ODDS_API_KEY"],
                     "regions": ODDS_REGION,
-                    "markets": "totals",
+                    "markets": mkey,
                     "oddsFormat": "decimal",
-                    "eventIds": event_ids,
                 },
                 timeout=15,
             )
-            if resp.status_code != 200:
-                log.warning("CLV fetch %s returned HTTP %s", sp_key, resp.status_code)
-                continue
-            events_map = {ev.get("id"): ev for ev in resp.json()}
-        except (requests.RequestException, ValueError) as exc:
-            log.warning("CLV fetch failed for %s: %s", sp_key, exc)
+        except requests.RequestException as exc:
+            log.warning("CLV request failed for %s: %s", p["match"], exc)
             continue
 
-        for p in picks_group:
-            ev = events_map.get(p["event_id"])
-            if not ev:
-                continue
-            prices = []
-            for bm in ev.get("bookmakers", []):
-                for mk in bm.get("markets", []):
-                    if mk.get("key") == "totals":
-                        for oc in mk.get("outcomes", []):
-                            lbl = f"{'ТБ' if oc.get('name') == 'Over' else 'ТМ'} ({oc.get('point')})"
-                            if lbl == p.get("market"):
-                                prices.append(float(oc.get("price", 0)))
-            if len(prices) >= max(1, MIN_BOOKMAKERS - 1):
-                close_val = round(statistics.median(prices), 2)
-                open_val = float(p.get("odds_open") or p.get("odds") or close_val)
-                p["odds_open"] = round(open_val, 2)
-                p["odds_close"] = close_val
-                p["clv_pct"] = compute_clv_pct(open_val, close_val)
-                p["clv_captured_at"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
-                updated += 1
-                log.info("Captured CLV for %s (%s): open=%.2f -> close=%.2f (CLV %+.2f%%)",
-                         p["match"], p["market"], open_val, close_val, p["clv_pct"])
+        odds_snapshot.record_spend(budget, 1, resp.headers, dry_run=dry_run)
+        if resp.status_code != 200:
+            continue
+
+        data = resp.json()
+        groups = odds_snapshot._extract_market_groups(
+            data.get("bookmakers", []), p.get("home_en", ""), p.get("away_en", "")
+        )
+        target_label = p.get("market", "")
+        close_val = None
+        for grp in groups.values():
+            # Prefer Pinnacle closing line if available, else EU market median
+            pin = grp.get("pinnacle") or {}
+            med = grp.get("soft_median") or {}
+            if target_label in pin:
+                close_val = round(float(pin[target_label]), 2)
+                break
+            if target_label in med:
+                close_val = round(float(med[target_label]), 2)
+                break
+
+        if close_val and close_val > 1.01:
+            open_val = float(p.get("open_odds") or p.get("odds_open") or p.get("odds") or close_val)
+            clv = compute_clv_pct(open_val, close_val)
+            p["open_odds"] = round(open_val, 2)
+            p["odds_open"] = round(open_val, 2)
+            p["close_odds"] = close_val
+            p["odds_close"] = close_val
+            p["clv_pct"] = clv
+            p["clv_captured_at"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
+            updated += 1
+            log.info("Captured CLV for %s (%s): open=%.2f -> close=%.2f (CLV %+.2f%%)",
+                     p["match"], target_label, open_val, close_val, clv)
 
     return updated

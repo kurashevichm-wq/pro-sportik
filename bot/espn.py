@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Free ESPN public JSON endpoints: news, scoreboards, match stats + team-name matching."""
+"""
+Free ESPN public JSON endpoints (technical data ONLY: schedules, standings, goalie stats, boxscore & scores).
+General news gathering is removed per owner policy.
+Properly separates regulation score (2 halves for football / 3 periods for hockey) from final score (incl. OT/SO).
+"""
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -10,14 +14,22 @@ from config import HTTP_UA
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/{path}/{endpoint}"
 STANDINGS_URL = "https://site.api.espn.com/apis/v2/sports/{path}/standings"
-STOP_TOKENS = {"fc", "cf", "sc", "ac", "afc", "ssc", "as", "rc", "cd", "ud", "sv", "vfb", "vfl", "tsg", "1", "fk",
-               "de", "la", "le", "real", "club", "city", "united", "the", "of", "and", "calcio", "olympique", "stade"}
+STOP_TOKENS = {
+    "fc", "cf", "sc", "ac", "afc", "ssc", "as", "rc", "cd", "ud", "sv", "vfb", "vfl", "tsg", "1", "fk",
+    "de", "la", "le", "real", "club", "city", "united", "the", "of", "and", "calcio", "olympique", "stade",
+}
 
 
 def _get(path: str, endpoint: str, params=None):
+    if not path:
+        return None
     try:
-        resp = requests.get(BASE.format(path=path, endpoint=endpoint), params=params or {},
-                            headers={"User-Agent": HTTP_UA}, timeout=15)
+        resp = requests.get(
+            BASE.format(path=path, endpoint=endpoint),
+            params=params or {},
+            headers={"User-Agent": HTTP_UA},
+            timeout=15,
+        )
         if resp.status_code == 200:
             return resp.json()
     except (requests.RequestException, ValueError):
@@ -25,24 +37,20 @@ def _get(path: str, endpoint: str, params=None):
     return None
 
 
-def fetch_news(path: str, limit: int = 8) -> list:
-    data = _get(path, "news", {"limit": limit}) or {}
-    out = []
-    for art in data.get("articles", []):
-        headline = (art.get("headline") or "").strip()
-        if not headline:
-            continue
-        out.append({"headline": headline, "description": (art.get("description") or "").strip(),
-                    "published": art.get("published", "")})
-    return out
-
-
 def _parse_iso(value: str):
     return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
 def scoreboard(path: str, day=None) -> list:
-    """Normalised events for a date (YYYYMMDD) or for the current ESPN window."""
+    """
+    Normalised events for a date (YYYYMMDD) or current ESPN window.
+    Separately computes:
+      - home_score / away_score (final_score, including OT/SO)
+      - home_reg / away_reg (reg_score: 2 halves for football, strictly 3 periods for hockey!)
+    """
+    if not path:
+        return []
+    is_hockey = "hockey" in path.lower()
     params = {"dates": day} if day else {}
     data = _get(path, "scoreboard", params) or {}
     events = []
@@ -54,24 +62,40 @@ def scoreboard(path: str, day=None) -> list:
         if not home or not away or not ev.get("date"):
             continue
         status = comp.get("status", {}).get("type", {})
+        status_detail = status.get("shortDetail", "") or status.get("detail", "")
         venue = comp.get("venue", {}) or {}
         address = venue.get("address", {}) or {}
 
-        def score(t):
+        def _score(t):
             try:
                 return int(float(t.get("score", 0)))
             except (TypeError, ValueError):
                 return None
 
-        def regulation(t):
+        def _regulation(t, final_val):
             lines = t.get("linescores") or []
-            vals = []
-            for item in lines[:2]:
-                try:
-                    vals.append(int(float(item.get("value", 0))))
-                except (TypeError, ValueError):
-                    return None
-            return sum(vals) if len(vals) == 2 else None
+            req_periods = 3 if is_hockey else 2
+            if len(lines) >= req_periods:
+                vals = []
+                for item in lines[:req_periods]:
+                    try:
+                        vals.append(int(float(item.get("value", 0))))
+                    except (TypeError, ValueError):
+                        return final_val
+                return sum(vals)
+            # If football match finished in regular 90 minutes (no AET/Pen) or hockey finished in 60 min (no OT/SO)
+            detail_up = status_detail.upper()
+            went_extra = any(tag in detail_up for tag in ("OT", "SO", "AET", "PEN", "ET"))
+            if not went_extra:
+                return final_val
+            return None
+
+        hs, as_ = _score(home), _score(away)
+        h_reg, a_reg = _regulation(home, hs), _regulation(away, as_)
+        # Guard: if hockey went to OT/SO and linescores missing, reg goals for both equal min(hs, as_)
+        if is_hockey and (h_reg is None or a_reg is None) and hs is not None and as_ is not None:
+            tied = min(hs, as_)
+            h_reg, a_reg = tied, tied
 
         events.append({
             "espn_id": ev.get("id"),
@@ -79,12 +103,15 @@ def scoreboard(path: str, day=None) -> list:
             "start_utc": _parse_iso(ev["date"]),
             "home": home.get("team", {}).get("displayName", ""),
             "away": away.get("team", {}).get("displayName", ""),
-            "home_score": score(home),
-            "away_score": score(away),
-            "home_reg": regulation(home),
-            "away_reg": regulation(away),
+            "home_score": hs,
+            "away_score": as_,
+            "home_reg": h_reg,
+            "away_reg": a_reg,
+            "reg_score": f"{h_reg}:{a_reg}" if (h_reg is not None and a_reg is not None) else None,
+            "final_score": f"{hs}:{as_}" if (hs is not None and as_ is not None) else None,
             "completed": bool(status.get("completed")),
-            "status_detail": status.get("shortDetail", "") or status.get("detail", ""),
+            "postponed": "POSTPONED" in status_detail.upper() or "CANCEL" in status_detail.upper(),
+            "status_detail": status_detail,
             "venue_city": address.get("city", ""),
             "venue_country": address.get("country", ""),
             "home_record": ((home.get("records") or [{}])[0]).get("summary", ""),
@@ -96,6 +123,8 @@ def scoreboard(path: str, day=None) -> list:
 
 
 def events_around(path: str, center_utc: datetime, days_back: int = 1, days_fwd: int = 1) -> list:
+    if not path:
+        return []
     seen, out = set(), []
     for delta in range(-days_back, days_fwd + 1):
         day = (center_utc + timedelta(days=delta)).strftime("%Y%m%d")
@@ -107,10 +136,14 @@ def events_around(path: str, center_utc: datetime, days_back: int = 1, days_fwd:
 
 
 def summary_stats(path: str, espn_id: str) -> dict:
+    if not path or not espn_id:
+        return {}
     data = _get(path, "summary", {"event": espn_id}) or {}
-    wanted = {"totalShots", "shotsOnTarget", "saves", "redCards", "yellowCards", "possessionPct", "wonCorners",
-              "shots", "shotsTotal", "powerPlayGoals", "powerPlayOpportunities", "penaltyMinutes", "hits",
-              "blockedShots", "takeaways", "giveaways", "faceoffPercent"}
+    wanted = {
+        "totalShots", "shotsOnTarget", "saves", "redCards", "yellowCards", "possessionPct", "wonCorners",
+        "shots", "shotsTotal", "powerPlayGoals", "powerPlayOpportunities", "penaltyMinutes", "hits",
+        "blockedShots", "takeaways", "giveaways", "faceoffPercent",
+    }
     out = {}
     for team in (data.get("boxscore") or {}).get("teams", []):
         name = team.get("team", {}).get("displayName", "")
@@ -133,7 +166,6 @@ def same_team(a: str, b: str) -> bool:
 
 
 def find_event(events: list, home: str, away: str, start_utc: datetime, max_hours: float = 4.0):
-    """Matches an Odds API event to an ESPN event: kickoff within max_hours and both teams recognisable."""
     best = None
     for ev in events:
         if abs((ev["start_utc"] - start_utc).total_seconds()) > max_hours * 3600:
@@ -147,7 +179,8 @@ def find_event(events: list, home: str, away: str, start_utc: datetime, max_hour
 
 
 def league_standings(path: str) -> list:
-    """Returns per-team season totals (games, goals_for, goals_against, team_id) from ESPN v2 standings (0 credits)."""
+    if not path:
+        return []
     try:
         resp = requests.get(STANDINGS_URL.format(path=path), headers={"User-Agent": HTTP_UA}, timeout=15)
         if resp.status_code != 200:
@@ -173,18 +206,13 @@ def league_standings(path: str) -> list:
                 gf = float(smap.get("pointsFor") or smap.get("goalsFor") or 0)
                 ga = float(smap.get("pointsAgainst") or smap.get("goalsAgainst") or 0)
                 if gp > 0:
-                    rows.append({
-                        "team_id": tid,
-                        "name": team.get("displayName", ""),
-                        "gp": gp,
-                        "gf": gf,
-                        "ga": ga,
-                    })
+                    rows.append({"team_id": tid, "name": team.get("displayName", ""), "gp": gp, "gf": gf, "ga": ga})
     return rows
 
 
 def team_recent_schedule(path: str, team_id: str) -> dict:
-    """Fetches completed season games for a team to compute real Home/Away splits, trimmed form & shot-xG proxy."""
+    if not path or not team_id:
+        return {"home_gf": [], "home_ga": [], "away_gf": [], "away_ga": [], "recent_gf": [], "recent_ga": [], "recent_event_ids": []}
     data = _get(path, f"teams/{team_id}/schedule") or {}
     home_gf, home_ga, away_gf, away_ga = [], [], [], []
     recent_gf, recent_ga, recent_event_ids = [], [], []
@@ -220,14 +248,13 @@ def team_recent_schedule(path: str, team_id: str) -> dict:
         "home_ga": home_ga,
         "away_gf": away_gf,
         "away_ga": away_ga,
-        "recent_gf": recent_gf[-8:],
-        "recent_ga": recent_ga[-8:],
+        "recent_gf": recent_gf[-10:],
+        "recent_ga": recent_ga[-10:],
         "recent_event_ids": recent_event_ids[-3:],
     }
 
 
 def nhl_team_advanced(team_id: str) -> dict:
-    """Fetches NHL team goalie savePct, shots per game, and penalty discipline (0 credits)."""
     data = _get("hockey/nhl", f"teams/{team_id}/statistics") or {}
     cats = ((data.get("results") or {}).get("stats") or {}).get("categories", [])
     flat = {}

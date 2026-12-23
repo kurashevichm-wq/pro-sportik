@@ -2,12 +2,11 @@ name: PRO-SPORTIK Daily AI Automation
 
 on:
   schedule:
-    # 06:00 UTC = 09:00 МСК (Расчет ставок + обучение learning_engine + Утренняя газета + «Сломанная линия»)
+    # 06:00 UTC = 09:00 МСК (Расчет ставок + обучение learning_engine + «Сломанная линия», БЕЗ общих новостей)
     - cron: '0 6 * * *'
-    # 07:30 UTC = 10:30 МСК (Мат. отбор Пуассона + «Фактор вне таблицы» + 2 прогноза дня)
+    # 07:30 UTC = 10:30 МСК (Все лиги + Pinnacle/EWMA + «Фактор вне таблицы» + Gemini VETO + 0-2 прогноза)
     - cron: '30 7 * * *'
-    # Легкая проверка линии закрытия (CLV) перед стартом вечерних футбольных и ночных хоккейных матчей
-    # Тратит 0 кредитов API, если до старта наших 2 матчей больше 35 минут!
+    # Легкая проверка линии закрытия (CLV) перед стартом матчей (0 кредитов вне предматчевого окна)
     - cron: '20,50 11-23,0-3 * * *'
     # 21:30 UTC = 00:30 МСК (Ночной расчет завершившихся матчей и калибровка весов)
     - cron: '30 21 * * *'
@@ -16,14 +15,14 @@ on:
       mode:
         description: 'Что запустить прямо сейчас?'
         required: true
-        default: 'all'
+        default: 'predictions'
         type: choice
         options:
-          - all
-          - morning
           - predictions
+          - morning
           - clv
           - settle
+          - all
 
 permissions:
   contents: write
@@ -67,7 +66,7 @@ jobs:
           fi
           python bot/pro_sportik.py --mode "$MODE" --publish
 
-      - name: Save updated statistics, CLV, weights & hidden lessons
+      - name: Save updated statistics, CLV, weights, budget & hidden lessons
         run: |
           git config user.name "pro-sportik-bot"
           git config user.email "bot@pro-sportik.local"

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Central configuration for PRO-SPORTIK: paths, leagues, models and thresholds."""
+"""Central configuration for PRO-SPORTIK: paths, dynamic leagues, credit budget, models & thresholds."""
 import os
 from datetime import timedelta, timezone
 from pathlib import Path
@@ -17,43 +17,89 @@ SITE_DATA_FILE = DOCS_DIR / "data.json"
 BROKEN_LINE_LOG = DATA_DIR / "broken_line_reported.json"
 LEARNING_WEIGHTS_FILE = DATA_DIR / "learning_weights.json"
 STATS_CACHE_DIR = DATA_DIR / "stats_cache"
+CREDIT_BUDGET_FILE = DATA_DIR / "credit_budget.json"
+LEAGUE_ROTATION_FILE = DATA_DIR / "league_rotation.json"
 LOGO_CANDIDATES = [ROOT / "logo.jpg.JPG", ROOT / "logo.jpg", DOCS_DIR / "logo.jpg"]
 
 MSK = timezone(timedelta(hours=3))
 
 # ---------------------------------------------------------------------------
-# Leagues: (sport_ru, league_ru, espn_path, odds_api_key, news_locale)
-# news_locale = (hl, gl, ceid, keyword_set) for Google News RSS in the local language.
+# Optional enrichment map for The Odds API sport_key -> (ru_title, espn_path_or_None, news_locale, tier)
+# tier: "top" or "lower". ANY active soccer_* / icehockey_* league from /v4/sports is supported dynamically
+# even if it is NOT listed here!
 # ---------------------------------------------------------------------------
-LEAGUES = [
-    ("Футбол", "Лига чемпионов", "soccer/uefa.champions", "soccer_uefa_champs_league", ("en-GB", "GB", "GB:en", "en")),
-    ("Футбол", "Лига Европы", "soccer/uefa.europa", "soccer_uefa_europa_league", ("en-GB", "GB", "GB:en", "en")),
-    ("Футбол", "АПЛ", "soccer/eng.1", "soccer_epl", ("en-GB", "GB", "GB:en", "en")),
-    ("Футбол", "Ла Лига", "soccer/esp.1", "soccer_spain_la_liga", ("es", "ES", "ES:es", "es")),
-    ("Футбол", "Серия А", "soccer/ita.1", "soccer_italy_serie_a", ("it", "IT", "IT:it", "it")),
-    ("Футбол", "Бундеслига", "soccer/ger.1", "soccer_germany_bundesliga", ("de", "DE", "DE:de", "de")),
-    ("Футбол", "Лига 1", "soccer/fra.1", "soccer_france_ligue_one", ("fr", "FR", "FR:fr", "fr")),
-    ("Хоккей", "НХЛ", "hockey/nhl", "icehockey_nhl", ("en-US", "US", "US:en", "en")),
-]
-
-# Off-table factor keywords per language (illness, logistics, money/conflict, rotation, coach exit).
-FACTOR_KEYWORDS = {
-    "en": '(illness OR virus OR flu OR sickness OR rotation OR "rest players" OR "unpaid wages" OR boycott OR "flight delayed" OR sacked)',
-    "de": "(Grippe OR Virus OR Krankheit OR Rotation OR Gehälter OR Boykott OR Flug OR entlassen)",
-    "es": "(gripe OR virus OR enfermedad OR rotaciones OR impagos OR boicot OR vuelo OR destituido)",
-    "it": "(influenza OR virus OR malattia OR turnover OR stipendi OR sciopero OR volo OR esonerato)",
-    "fr": "(grippe OR virus OR maladie OR rotation OR salaires OR boycott OR vol OR limogé)",
+LEAGUE_META = {
+    # Top Football
+    "soccer_uefa_champs_league": ("Лига чемпионов", "soccer/uefa.champions", ("en-GB", "GB", "GB:en", "en"), "top"),
+    "soccer_uefa_europa_league": ("Лига Европы", "soccer/uefa.europa", ("en-GB", "GB", "GB:en", "en"), "top"),
+    "soccer_uefa_europa_conference_league": ("Лига конференций", "soccer/uefa.europa.conf", ("en-GB", "GB", "GB:en", "en"), "top"),
+    "soccer_epl": ("АПЛ", "soccer/eng.1", ("en-GB", "GB", "GB:en", "en"), "top"),
+    "soccer_spain_la_liga": ("Ла Лига", "soccer/esp.1", ("es", "ES", "ES:es", "es"), "top"),
+    "soccer_italy_serie_a": ("Серия А", "soccer/ita.1", ("it", "IT", "IT:it", "it"), "top"),
+    "soccer_germany_bundesliga": ("Бундеслига", "soccer/ger.1", ("de", "DE", "DE:de", "de"), "top"),
+    "soccer_france_ligue_one": ("Лига 1", "soccer/fra.1", ("fr", "FR", "FR:fr", "fr"), "top"),
+    "soccer_netherlands_eredivisie": ("Эредивизи", "soccer/ned.1", ("en-GB", "GB", "GB:en", "en"), "top"),
+    "soccer_portugal_primeira_liga": ("Примейра Португалии", "soccer/por.1", ("en-GB", "GB", "GB:en", "en"), "top"),
+    # Lower & Secondary Football
+    "soccer_efl_champ": ("Чемпионшип (Англия)", "soccer/eng.2", ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_england_league1": ("Первая лига Англии", "soccer/eng.3", ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_england_league2": ("Вторая лига Англии", "soccer/eng.4", ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_spain_segunda_division": ("Сегунда (Испания)", "soccer/esp.2", ("es", "ES", "ES:es", "es"), "lower"),
+    "soccer_italy_serie_b": ("Серия B (Италия)", "soccer/ita.2", ("it", "IT", "IT:it", "it"), "lower"),
+    "soccer_germany_bundesliga2": ("2-я Бундеслига", "soccer/ger.2", ("de", "DE", "DE:de", "de"), "lower"),
+    "soccer_germany_liga3": ("3-я лига Германии", "soccer/ger.3", ("de", "DE", "DE:de", "de"), "lower"),
+    "soccer_france_ligue_two": ("Лига 2 (Франция)", "soccer/fra.2", ("fr", "FR", "FR:fr", "fr"), "lower"),
+    "soccer_belgium_first_div": ("Высшая лига Бельгии", "soccer/bel.1", ("fr", "FR", "FR:fr", "fr"), "lower"),
+    "soccer_austria_bundesliga": ("Бундеслига Австрии", "soccer/aut.1", ("de", "DE", "DE:de", "de"), "lower"),
+    "soccer_switzerland_superleague": ("Суперлига Швейцарии", "soccer/sui.1", ("de", "DE", "DE:de", "de"), "lower"),
+    "soccer_turkey_super_league": ("Суперлига Турции", "soccer/tur.1", ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_spl": ("Премьершип Шотландии", "soccer/sco.1", ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_greece_super_league": ("Суперлига Греции", "soccer/gre.1", ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_poland_ekstraklasa": ("Экстракласа Польши", None, ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_denmark_superliga": ("Суперлига Дании", "soccer/den.1", ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "soccer_usa_mls": ("МЛС", "soccer/usa.1", ("en-US", "US", "US:en", "en"), "lower"),
+    "soccer_mexico_ligamx": ("Лига MX", "soccer/mex.1", ("es", "ES", "ES:es", "es"), "lower"),
+    "soccer_argentina_primera_division": ("Примера Аргентины", "soccer/arg.1", ("es", "ES", "ES:es", "es"), "lower"),
+    # Top & Lower Hockey
+    "icehockey_nhl": ("НХЛ", "hockey/nhl", ("en-US", "US", "US:en", "en"), "top"),
+    "icehockey_ahl": ("АХЛ", None, ("en-US", "US", "US:en", "en"), "lower"),
+    "icehockey_sweden_hockey_league": ("SHL (Швеция)", None, ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "icehockey_sweden_allsvenskan": ("Allsvenskan (Швеция)", None, ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "icehockey_liiga": ("Liiga (Финляндия)", None, ("en-GB", "GB", "GB:en", "en"), "lower"),
+    "icehockey_mestis": ("Mestis (Финляндия)", None, ("en-GB", "GB", "GB:en", "en"), "lower"),
 }
 
-# Domains treated as official primary sources (single source is enough).
+# Hockey leagues whose Odds API totals/spreads/h2h settle INCLUDING OT & shootout.
+HOCKEY_INCL_OT_KEYS = {
+    "icehockey_nhl",
+    "icehockey_ahl",
+    "icehockey_pwhl",
+    "icehockey_ncaa",
+}
+
+# Backward-compatible core list for legacy lookup helpers
+LEAGUES = [
+    ("Хоккей" if k.startswith("icehockey_") else "Футбол", v[0], v[1] or "", k, v[2])
+    for k, v in LEAGUE_META.items()
+    if v[1]
+]
+
+# Keywords for off-table factors + pre-match starting goalie/injury scan
+FACTOR_KEYWORDS = {
+    "en": '(illness OR virus OR flu OR "starting goalie" OR injured OR "ruled out" OR rotation OR "unpaid wages" OR boycott OR "flight delayed" OR sacked)',
+    "de": "(Grippe OR Virus OR Krankheit OR Verletzung OR Ausfall OR Rotation OR Gehälter OR Boykott OR entlassen)",
+    "es": "(gripe OR virus OR lesión OR baja OR rotaciones OR impagos OR boicot OR destituido)",
+    "it": "(influenza OR virus OR infortunio OR assente OR turnover OR stipendi OR sciopero OR esonerato)",
+    "fr": "(grippe OR virus OR blessure OR forfait OR rotation OR salaires OR boycott OR limogé)",
+}
+
 OFFICIAL_DOMAINS = (
     "nhl.com", "premierleague.com", "bundesliga.com", "laliga.com", "legaseriea.it",
-    "ligue1.com", "uefa.com", "fifa.com",
+    "ligue1.com", "uefa.com", "fifa.com", "dailyfaceoff.com",
 )
 
 # ---------------------------------------------------------------------------
-# Gemini model chains (verified 15.12.2026 on the owner's free key).
-# The client walks the chain and uses the first model that answers without error.
+# Gemini model chains (verified on owner's free key).
 # ---------------------------------------------------------------------------
 MODEL_FAST_CHAIN = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]
 MODEL_DEEP_CHAIN = ["gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3-flash-preview"]
@@ -63,43 +109,59 @@ GEMINI_TIMEOUT_FAST = 90
 GEMINI_TIMEOUT_DEEP = 240
 
 # ---------------------------------------------------------------------------
-# Bankroll & pick rules (moi_pravila.md.md has priority).
+# Bankroll, strict odds corridor (1.65 - 2.40) & Pinnacle value thresholds.
 # ---------------------------------------------------------------------------
 STARTING_BANK = 1000
 FLAT_STAKE = 20
 PICKS_PER_DAY = 2
-ODDS_WORKING_MIN = 1.70
-ODDS_HARD_MIN = 1.60
+ODDS_WORKING_MIN = 1.65
+ODDS_HARD_MIN = 1.65
 ODDS_CANDIDATE_MAX = 2.40
-MIN_EXPECTED_VALUE = 1.05  # p_our * odds
-MIN_MATH_EDGE_PCT = 2.0    # minimum mathematical edge over Poisson fair odds (%)
-PENALIZED_MATH_EDGE_PCT = 6.5  # raised edge threshold for negative-ROI & negative-CLV segments
+PINNACLE_MIN_EDGE_PCT = 3.5     # minimum edge vs Pinnacle no-vig fair probability (%)
+MAX_PINNACLE_EDGE_PCT = 10.0    # hard anomaly cap: > +10% vs sharp Pinnacle = likely rules/feed mismatch -> REJECT
+FALLBACK_MIN_EDGE_PCT = 5.5     # stricter threshold when Pinnacle is absent (lower leagues)
+MIN_MATH_EDGE_PCT = 3.5
+PENALIZED_MATH_EDGE_PCT = 7.5   # raised threshold for negative-ROI & negative-CLV segments
+MIN_EXPECTED_VALUE = 1.035
 MIN_BOOKMAKERS = 3
 SHORTLIST_SIZE = 8
+STAGE2_TOP_EVENTS = 2           # targeted per-event extended markets for top 2-3 matches
+
+# Exclude thin-liquidity betting exchanges and stale quotes (> 6h)
+EXCLUDED_EXCHANGES = {
+    "betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au",
+    "matchbook", "smarkets", "betdaq", "sporttrade",
+}
+# EU/Nordic books that quote NHL totals/spreads on 60-min regulation time (incompatible with Pinnacle incl_ot)
+HOCKEY_REG_ONLY_BOOKS = {
+    "unibet_se", "unibet_nl", "unibet_eu", "leovegas_se", "leovegas",
+    "onexbet", "marathonbet", "coolbet", "tipico_de", "nordicbet", "betsson",
+}
+MAX_QUOTE_AGE_HOURS = 6.0
+
+# ---------------------------------------------------------------------------
+# The Odds API economy & STRICT daily credit budget controller (500/month free).
+# ---------------------------------------------------------------------------
+ODDS_REGION = "eu"
+ODDS_MARKETS_STAGE1 = "h2h,spreads,totals"  # 3 credits per league
+ODDS_MARKETS_ECONOMY = "totals"             # 1 credit per league if credits low
+MAX_DAILY_CREDITS = 14                      # hard daily cap -> <=420/month, safe under 500
+MAX_LEAGUES_PER_DAY = 3                     # 3 leagues x 3 cr = 9 cr + up to 4-5 cr extended/CLV
+LOW_CREDIT_FLOOR = 50
+SNAPSHOT_KEEP_DAYS = 21
+LOOKAHEAD_HOURS = 30
 
 # ---------------------------------------------------------------------------
 # Self-learning & CLV calibration thresholds.
 # ---------------------------------------------------------------------------
-LEARNING_MIN_SAMPLES = 15       # anti-noise floor before lowering weight (15-20 picks)
-LEARNING_PAUSE_SAMPLES = 20     # minimum sample size before temporary pause
-LEARNING_PAUSE_ROI_PCT = -12.0  # pause segment if ROI <= -12% and CLV < -1.5%
+LEARNING_MIN_SAMPLES = 15
+LEARNING_PAUSE_SAMPLES = 20
+LEARNING_PAUSE_ROI_PCT = -12.0
 LEARNING_PAUSE_CLV_PCT = -1.5
 LEARNING_PAUSE_DAYS = 7
-CLV_WINDOW_MIN_BEFORE = 35      # capture closing odds 2..35 min before kickoff (covers cron jitter)
+CLV_WINDOW_MIN_BEFORE = 35
 CLV_WINDOW_MIN_AFTER = 2
-CLV_CREDIT_FLOOR = 40           # reserve last 40 credits for morning snapshots
-
-# ---------------------------------------------------------------------------
-# The Odds API economy (free plan: 500 credits/month).
-# cost per call = regions x markets -> eu x (h2h,totals) = 2 credits per league.
-# ---------------------------------------------------------------------------
-ODDS_REGION = "eu"
-ODDS_MARKETS_FULL = "h2h,totals"
-ODDS_MARKETS_ECONOMY = "totals"
-MAX_LEAGUES_PER_DAY = 4
-LOW_CREDIT_FLOOR = 60  # below this only totals are requested
-SNAPSHOT_KEEP_DAYS = 21
-LOOKAHEAD_HOURS = 30
+CLV_CREDIT_FLOOR = 40
 
 # ---------------------------------------------------------------------------
 # "Broken line" upset thresholds (section 9).
