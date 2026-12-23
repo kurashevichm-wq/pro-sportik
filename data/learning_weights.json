@@ -1,5 +1,5 @@
 {
-  "updated_at": "23.12.2026 01:03 МСК",
+  "updated_at": "23.12.2026 09:38 МСК",
   "min_samples_rule": 15,
   "segments": {
     "league::НХЛ": {
@@ -10,7 +10,7 @@
       "avg_clv_pct": -0.05,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "market::ТМ": {
       "count": 8,
@@ -20,7 +20,7 @@
       "avg_clv_pct": 0.67,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "odds::1.80-1.99": {
       "count": 2,
@@ -30,7 +30,7 @@
       "avg_clv_pct": -4.62,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "combo::НХЛ::ТМ": {
       "count": 4,
@@ -40,7 +40,7 @@
       "avg_clv_pct": -0.05,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "trigger::poisson_value": {
       "count": 9,
@@ -50,7 +50,7 @@
       "avg_clv_pct": 0.67,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "market::ТБ": {
       "count": 1,
@@ -60,7 +60,7 @@
       "avg_clv_pct": null,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "odds::1.60-1.79": {
       "count": 4,
@@ -70,7 +70,7 @@
       "avg_clv_pct": 4.23,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "combo::НХЛ::ТБ": {
       "count": 1,
@@ -80,7 +80,7 @@
       "avg_clv_pct": null,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "trigger::high_pace_over": {
       "count": 1,
@@ -90,7 +90,7 @@
       "avg_clv_pct": null,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "trigger::weak_goalie_over": {
       "count": 1,
@@ -100,7 +100,7 @@
       "avg_clv_pct": null,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "league::Серия А": {
       "count": 1,
@@ -110,7 +110,7 @@
       "avg_clv_pct": 6.71,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "combo::Серия А::ТМ": {
       "count": 1,
@@ -120,7 +120,7 @@
       "avg_clv_pct": 6.71,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "trigger::off_table_factor": {
       "count": 4,
@@ -130,7 +130,7 @@
       "avg_clv_pct": 0.84,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "odds::2.00+": {
       "count": 3,
@@ -140,7 +140,7 @@
       "avg_clv_pct": -1.12,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "trigger::low_tempo_under": {
       "count": 4,
@@ -150,7 +150,7 @@
       "avg_clv_pct": 1.99,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "league::Английская Премьер-лига": {
       "count": 2,
@@ -160,7 +160,7 @@
       "avg_clv_pct": 2.99,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "combo::Английская Премьер-лига::ТМ": {
       "count": 2,
@@ -170,7 +170,7 @@
       "avg_clv_pct": 2.99,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "league::Ла Лига": {
       "count": 1,
@@ -180,7 +180,7 @@
       "avg_clv_pct": -7.85,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     },
     "combo::Ла Лига::ТМ": {
       "count": 1,
@@ -190,7 +190,7 @@
       "avg_clv_pct": -7.85,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
-      "required_edge_pct": 2.0
+      "required_edge_pct": 3.5
     }
   },
   "paused_until": {}
