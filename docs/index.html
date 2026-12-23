@@ -1,535 +1,270 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRO-SPORTIK • Аналитика и Статистика Банка</title>
-  <style>
-    :root {
-      --bg: #0a0b0e;
-      --bg-card: #13151b;
-      --bg-card-2: #191c24;
-      --border: #262a36;
-      --red: #e51937;
-      --red-dark: #a80f26;
-      --red-glow: rgba(229, 25, 55, 0.22);
-      --text: #f3f5f8;
-      --muted: #9aa1b2;
-      --win: #1fd17a;
-      --loss: #ff4757;
-      --void: #ffb142;
-      --pending: #54a0ff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: radial-gradient(circle at 50% -10%, #260b12 0%, var(--bg) 48%);
-      color: var(--text);
-      line-height: 1.45;
-      min-height: 100vh;
-      padding-bottom: 40px;
-    }
-    .container { max-width: 1060px; margin: 0 auto; padding: 16px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 16px 18px;
-      background: linear-gradient(135deg, #161820 0%, #0f1015 100%);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--red);
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .brand img {
-      width: 54px; height: 54px; border-radius: 50%;
-      object-fit: cover; border: 2px solid var(--red);
-      box-shadow: 0 0 16px var(--red-glow);
-    }
-    .brand-title { font-size: 1.45rem; font-weight: 900; letter-spacing: 1px; }
-    .brand-sub { font-size: 0.78rem; color: var(--red); font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
-    .tg-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--red); color: #fff; text-decoration: none;
-      font-weight: 700; font-size: 0.88rem; padding: 10px 16px;
-      border-radius: 10px; transition: 0.2s;
-      box-shadow: 0 4px 16px var(--red-glow);
-    }
-    .tg-btn:hover { background: #ff2444; transform: translateY(-1px); }
-
-    .section-title {
-      font-size: 1.08rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.8px; margin: 22px 0 12px;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .section-title::before {
-      content: ""; display: inline-block; width: 5px; height: 18px;
-      background: var(--red); border-radius: 3px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-    }
-    .kpi {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
-    .kpi-val { font-size: 1.42rem; font-weight: 800; margin-top: 5px; }
-    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
-    .pos { color: var(--win); }
-    .neg { color: var(--loss); }
-
-    .picks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .pick-card {
-      background: linear-gradient(160deg, var(--bg-card-2) 0%, var(--bg-card) 100%);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--red);
-      border-radius: 14px;
-      padding: 16px;
-      position: relative;
-    }
-    .pick-meta {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; gap: 8px;
-    }
-    .sport-pill {
-      background: rgba(229,25,55,0.16); color: #ff6b81;
-      border: 1px solid rgba(229,25,55,0.4);
-      padding: 2px 8px; border-radius: 6px; font-weight: 700; text-transform: uppercase;
-    }
-    .pick-teams { font-size: 1.08rem; font-weight: 800; margin-bottom: 10px; }
-    .pick-market-row {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #0e1015; border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
-    }
-    .pick-market { font-weight: 700; font-size: 0.94rem; }
-    .pick-odds {
-      background: var(--red); color: #fff; font-weight: 900;
-      padding: 4px 10px; border-radius: 7px; font-size: 0.95rem;
-    }
-    .pick-reason { font-size: 0.86rem; color: #cfd5e2; line-height: 1.48; }
-    .pick-footer {
-      margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border);
-      display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted);
-    }
-
-    .chart-box {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
-    }
-    canvas { width: 100%; height: 230px; display: block; }
-
-    .filters {
-      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
-    }
-    select {
-      background: var(--bg-card); color: var(--text);
-      border: 1px solid var(--border); border-radius: 9px;
-      padding: 8px 12px; font-size: 0.86rem; outline: none;
-    }
-    select:focus { border-color: var(--red); }
-
-    .table-wrap {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; overflow-x: auto;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 620px; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; background: #101218; }
-    tr:last-child td { border-bottom: none; }
-    .badge {
-      display: inline-block; padding: 3px 8px; border-radius: 6px;
-      font-weight: 700; font-size: 0.74rem; text-transform: uppercase;
-    }
-    .b-WIN { background: rgba(31,209,122,0.15); color: var(--win); }
-    .b-LOSS { background: rgba(255,71,87,0.15); color: var(--loss); }
-    .b-VOID { background: rgba(255,177,66,0.15); color: var(--void); }
-    .b-PENDING { background: rgba(84,160,255,0.15); color: var(--pending); }
-
-    footer {
-      margin-top: 28px; text-align: center; font-size: 0.78rem;
-      color: var(--muted); padding: 14px;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070709">
+  <title>PRO SPORTIK — Верифицированный архив ставок</title>
+  <meta name="description" content="Открытый верифицированный архив ставок PRO SPORTIK. Математика, линия Pinnacle, трекинг CLV и полная история банка.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <img src="logo.jpg" alt="PRO-SPORTIK" onerror="this.style.display='none'" />
-        <div>
-          <div class="brand-title">PRO-SPORTIK</div>
-          <div class="brand-sub">Футбол • Хоккей • ИИ-Аналитика</div>
-        </div>
-      </div>
-      <a class="tg-btn" id="tgLink" href="https://t.me/pro_sportik_ai" target="_blank" rel="noopener">
-        📲 Открыть Telegram-канал
+  <!-- Fixed Minimalist Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" aria-label="PRO SPORTIK">
+        <span class="brand-thin">PRO</span>
+        <span class="brand-bold">SPORTIK</span>
+        <span class="brand-dot" aria-hidden="true"></span>
       </a>
-    </header>
-
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Текущий банк</div>
-        <div class="kpi-val" id="kpiBank">1000.00 €</div>
-        <div class="kpi-sub">Старт: 1000 € • Флэт 20 €</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Чистая прибыль</div>
-        <div class="kpi-val" id="kpiProfit">0.00 €</div>
-        <div class="kpi-sub" id="kpiRecord">0В / 0П / 0Возвр</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">ROI (Yield)</div>
-        <div class="kpi-val" id="kpiRoi">0.0%</div>
-        <div class="kpi-sub">Доходность с оборота</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Средний CLV</div>
-        <div class="kpi-val" id="kpiClv">—</div>
-        <div class="kpi-sub" id="kpiClvSub">Перевес над закрытием</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Процент побед</div>
-        <div class="kpi-val" id="kpiWinrate">0.0%</div>
-        <div class="kpi-sub">Без учета возвратов</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Средний кэф</div>
-        <div class="kpi-val" id="kpiAvgOdds">—</div>
-        <div class="kpi-sub">Рабочий порог ≥ 1.70</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Макс. просадка</div>
-        <div class="kpi-val neg" id="kpiDrawdown">0.00 €</div>
-        <div class="kpi-sub" id="kpiDrawdownPct">0.0% от пика</div>
+      <div class="topbar-actions">
+        <a id="topChannelLink" class="tg-link" href="https://t.me/pro_sportik_ai" target="_blank" rel="noopener noreferrer">
+          <span>Telegram-канал</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
+  </header>
 
-    <div class="section-title">🔥 Свежие прогнозы дня</div>
-    <div class="picks-grid" id="todayPicks"></div>
+  <main class="main container">
+    <!-- Compact Hero -->
+    <section class="hero reveal is-visible">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live Ledger · Футбол &amp; Хоккей</span>
+        </div>
+        <h1 class="hero-title"><span>PRO</span> SPORTIK</h1>
+        <p class="hero-sub">Верифицированный архив ставок. Математика, линия Pinnacle и дисциплина без эмоций.</p>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-counter" id="heroCounter">
+          <span class="accent">00</span> / 00 ставок
+        </div>
+        <div class="hero-updated" id="heroUpdated">Обновление базы…</div>
+      </div>
+    </section>
 
-    <div class="section-title">📈 Динамика банка (€)</div>
-    <div class="chart-box">
-      <canvas id="bankChart" width="980" height="230"></canvas>
-    </div>
-
-    <div class="section-title">📋 Полная история прогнозов</div>
-    <div class="filters">
-      <select id="filterSport">
-        <option value="ALL">Все виды спорта</option>
-        <option value="Футбол">⚽ Футбол</option>
-        <option value="Хоккей">🏒 Хоккей</option>
-      </select>
-      <select id="filterLeague">
-        <option value="ALL">Все лиги</option>
-      </select>
-      <select id="filterStatus">
-        <option value="ALL">Все статусы</option>
-        <option value="WIN">Победа</option>
-        <option value="LOSS">Проигрыш</option>
-        <option value="VOID">Возврат</option>
-        <option value="PENDING">В игре</option>
-      </select>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Дата</th>
-            <th>Спорт / Лига</th>
-            <th>Матч</th>
-            <th>Прогноз</th>
-            <th>Кэф (Откр / Закр)</th>
-            <th>CLV</th>
-            <th>Ставка</th>
-            <th>Статус</th>
-            <th>P&amp;L (€)</th>
-          </tr>
-        </thead>
-        <tbody id="historyBody"></tbody>
-      </table>
-    </div>
-
-    <footer>
-      PRO-SPORTIK — независимый аналитический ИИ-проект по футболу и хоккею.<br />
-      Весь учет ведется на виртуальном демонстрационном банке (старт 1000 €, фиксированный флэт 20 €). Материалы носят исключительно информационно-аналитический характер и не являются призывом к азартным играм. 18+
-      <div id="updatedAt" style="margin-top:6px;opacity:0.7;"></div>
-    </footer>
-  </div>
-
-  <script src="data.js"></script>
-  <script>
-    const STATUS_LABELS = { WIN: "Победа", LOSS: "Проигрыш", VOID: "Возврат", PENDING: "В игре" };
-
-    function fmtEur(v, sign = false) {
-      const n = Number(v || 0);
-      const s = sign && n > 0 ? "+" : "";
-      return s + n.toFixed(2) + " €";
-    }
-
-    function drawChart(points) {
-      const canvas = document.getElementById("bankChart");
-      const ctx = canvas.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      const W = Math.max(rect.width, 300);
-      const H = 230;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, W, H);
-
-      const vals = points.map(p => p.bank);
-      const minV = Math.min(960, ...vals) - 10;
-      const maxV = Math.max(1040, ...vals) + 10;
-      const padL = 52, padR = 18, padT = 18, padB = 28;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      ctx.strokeStyle = "#232734";
-      ctx.lineWidth = 1;
-      ctx.fillStyle = "#8d95a7";
-      ctx.font = "11px sans-serif";
-      for (let i = 0; i <= 4; i++) {
-        const y = padT + (plotH * i) / 4;
-        const val = maxV - ((maxV - minV) * i) / 4;
-        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-        ctx.fillText(Math.round(val) + "€", 6, y + 4);
-      }
-
-      // Baseline 1000 EUR
-      if (1000 >= minV && 1000 <= maxV) {
-        const y0 = padT + ((maxV - 1000) / (maxV - minV)) * plotH;
-        ctx.save();
-        ctx.setLineDash([5, 5]);
-        ctx.strokeStyle = "rgba(255,255,255,0.22)";
-        ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(W - padR, y0); ctx.stroke();
-        ctx.restore();
-      }
-
-      const coords = points.map((p, idx) => {
-        const x = padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW);
-        const y = padT + ((maxV - p.bank) / (maxV - minV)) * plotH;
-        return { x, y, label: p.label, bank: p.bank };
-      });
-
-      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
-      grad.addColorStop(0, "rgba(229, 25, 55, 0.36)");
-      grad.addColorStop(1, "rgba(229, 25, 55, 0.0)");
-
-      if (coords.length > 1) {
-        ctx.beginPath();
-        ctx.moveTo(coords[0].x, padT + plotH);
-        coords.forEach(c => ctx.lineTo(c.x, c.y));
-        ctx.lineTo(coords[coords.length - 1].x, padT + plotH);
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        ctx.beginPath();
-        coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
-        ctx.strokeStyle = "#e51937";
-        ctx.lineWidth = 2.6;
-        ctx.stroke();
-      }
-
-      coords.forEach(c => {
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
-        ctx.fill();
-        ctx.strokeStyle = "#e51937";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      });
-
-      ctx.fillStyle = "#8d95a7";
-      const step = Math.max(1, Math.ceil(coords.length / 6));
-      coords.forEach((c, idx) => {
-        if (idx % step === 0 || idx === coords.length - 1) {
-          ctx.fillText(c.label, Math.max(padL, c.x - 18), H - 8);
-        }
-      });
-    }
-
-    async function init() {
-      let data;
-      try {
-        const res = await fetch("data.json?t=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        data = await res.json();
-      } catch (e) {
-        data = window.PRO_SPORTIK_DATA || { starting_bank: 1000, flat_stake: 20, channel_url: "https://t.me/pro_sportik_ai", picks: [] };
-      }
-
-      if (data.channel_url) document.getElementById("tgLink").href = data.channel_url;
-      if (data.updated_at) document.getElementById("updatedAt").textContent = "Обновлено: " + data.updated_at;
-
-      const picks = Array.isArray(data.picks) ? data.picks : [];
-      const startBank = Number(data.starting_bank || 1000);
-      const flat = Number(data.flat_stake || 20);
-
-      let bank = startBank, peak = startBank, maxDD = 0;
-      let wins = 0, losses = 0, voids = 0, settledCount = 0, turnover = 0, oddsSum = 0;
-      const clvValues = [];
-      const chartPoints = [{ label: "Старт", bank: startBank }];
-
-      // Chronological calculation
-      const chrono = [...picks].sort((a, b) => (a.date + (a.id || "")).localeCompare(b.date + (b.id || "")));
-      chrono.forEach(p => {
-        const stake = Number(p.stake || flat);
-        const odds = Number(p.odds_open || p.odds || 1.75);
-        oddsSum += odds;
-        if (p.clv_pct !== undefined && p.clv_pct !== null) {
-          clvValues.push(Number(p.clv_pct));
-        }
-        if (p.status === "WIN") {
-          const pnl = +(stake * (odds - 1)).toFixed(2);
-          p.pnl = pnl; bank = +(bank + pnl).toFixed(2);
-          wins++; settledCount++; turnover += stake;
-          chartPoints.push({ label: p.date.slice(5), bank });
-        } else if (p.status === "LOSS") {
-          p.pnl = -stake; bank = +(bank - stake).toFixed(2);
-          losses++; settledCount++; turnover += stake;
-          chartPoints.push({ label: p.date.slice(5), bank });
-        } else if (p.status === "VOID") {
-          p.pnl = 0; voids++; settledCount++; turnover += stake;
-          chartPoints.push({ label: p.date.slice(5), bank });
-        } else {
-          p.pnl = 0;
-        }
-        if (bank > peak) peak = bank;
-        const dd = +(peak - bank).toFixed(2);
-        if (dd > maxDD) maxDD = dd;
-      });
-
-      const profit = +(bank - startBank).toFixed(2);
-      const roi = turnover > 0 ? ((profit / turnover) * 100).toFixed(1) : "0.0";
-      const wlTotal = wins + losses;
-      const winrate = wlTotal > 0 ? ((wins / wlTotal) * 100).toFixed(1) : "0.0";
-      const avgOdds = picks.length > 0 ? (oddsSum / picks.length).toFixed(2) : "—";
-      const ddPct = peak > 0 ? ((maxDD / peak) * 100).toFixed(1) : "0.0";
-
-      document.getElementById("kpiBank").textContent = fmtEur(bank);
-      const profEl = document.getElementById("kpiProfit");
-      profEl.textContent = fmtEur(profit, true);
-      profEl.className = "kpi-val " + (profit >= 0 ? "pos" : "neg");
-      document.getElementById("kpiRecord").textContent = `${wins}В / ${losses}П / ${voids}Возвр`;
-
-      const roiEl = document.getElementById("kpiRoi");
-      roiEl.textContent = (Number(roi) > 0 ? "+" : "") + roi + "%";
-      roiEl.className = "kpi-val " + (Number(roi) >= 0 ? "pos" : "neg");
-
-      const clvEl = document.getElementById("kpiClv");
-      const clvSubEl = document.getElementById("kpiClvSub");
-      if (clvValues.length > 0) {
-        const avgClv = clvValues.reduce((a, b) => a + b, 0) / clvValues.length;
-        const beatCnt = clvValues.filter(v => v > 0).length;
-        clvEl.textContent = (avgClv > 0 ? "+" : "") + avgClv.toFixed(2) + "%";
-        clvEl.className = "kpi-val " + (avgClv >= 0 ? "pos" : "neg");
-        clvSubEl.textContent = `Побeда линии: ${beatCnt} из ${clvValues.length}`;
-      } else {
-        clvEl.textContent = "Ждем старт";
-        clvEl.className = "kpi-val";
-        clvSubEl.textContent = "Замер за 5–10 мин до игры";
-      }
-
-      document.getElementById("kpiWinrate").textContent = winrate + "%";
-      document.getElementById("kpiAvgOdds").textContent = avgOdds;
-      document.getElementById("kpiDrawdown").textContent = fmtEur(-maxDD);
-      document.getElementById("kpiDrawdownPct").textContent = ddPct + "% от пика";
-
-      // Today's 2 latest picks
-      const reverse = [...chrono].reverse();
-      const latestTwo = reverse.slice(0, 2);
-      const todayBox = document.getElementById("todayPicks");
-      todayBox.innerHTML = latestTwo.length ? latestTwo.map(p => {
-        const openO = Number(p.odds_open || p.odds).toFixed(2);
-        const fairInfo = p.fair_odds ? `<div style="font-size:0.76rem;color:var(--win);margin-bottom:8px;">📐 Матем. модель: справедливый кэф <b>${Number(p.fair_odds).toFixed(2)}</b> (перевес <b>+${Number(p.math_edge_pct || 0).toFixed(1)}%</b>)${p.odds_close ? ` • Закрытие: <b>${Number(p.odds_close).toFixed(2)}</b> (CLV <b>${p.clv_pct > 0 ? '+' : ''}${Number(p.clv_pct).toFixed(2)}%</b>)` : ''}</div>` : '';
-        return `
-        <div class="pick-card">
-          <div class="pick-meta">
-            <span class="sport-pill">${p.sport || "Спорт"} • ${p.league || ""}</span>
-            <span>${p.kickoff || p.date}</span>
+    <!-- 6 KPI Cards -->
+    <section class="section reveal is-visible" aria-label="Ключевые показатели">
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-primary corner-frame">
+          <span class="c-tl" aria-hidden="true"></span>
+          <span class="c-br" aria-hidden="true"></span>
+          <div class="kpi-head">
+            <span class="kpi-label">Текущий банк</span>
           </div>
-          <div class="pick-teams">${p.match}</div>
-          <div class="pick-market-row">
-            <div class="pick-market">🎯 ${p.market}</div>
-            <div class="pick-odds">${openO}</div>
+          <div class="kpi-value" id="kpiBank">—</div>
+          <div class="kpi-sub" id="kpiBankDelta">Старт: 1000.00 €</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">ROI (Yield)</span>
           </div>
-          ${fairInfo}
-          <div class="pick-reason">${p.reasoning || ""}</div>
-          <div class="pick-footer">
-            <span>Ставка: <b>${Number(p.stake || flat)} € (флэт 2%)</b></span>
-            <span class="badge b-${p.status || 'PENDING'}">${STATUS_LABELS[p.status] || "В игре"}</span>
+          <div class="kpi-value" id="kpiRoi">—</div>
+          <div class="kpi-sub" id="kpiTurnover">Оборот: —</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Чистая прибыль</span>
+          </div>
+          <div class="kpi-value" id="kpiProfitU">—</div>
+          <div class="kpi-sub" id="kpiProfitEur">—</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Проходимость</span>
+          </div>
+          <div class="kpi-value" id="kpiWinRate">—</div>
+          <div class="kpi-sub" id="kpiRecord">0W / 0L / 0V</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Средний CLV</span>
+            <button type="button" class="info-tip" id="clvInfoBtn" aria-label="Что такое CLV?">
+              ?
+              <span class="info-tip-bubble" role="tooltip">
+                <strong>Closing Line Value (CLV)</strong> — среднее преимущество нашего коэффициента над линией закрытия рынка перед стартом матча. Положительный CLV на дистанции подтверждает реальный математический перевес.
+              </span>
+            </button>
+          </div>
+          <div class="kpi-value" id="kpiClv">—</div>
+          <div class="kpi-sub" id="kpiClvSub">Замерено: 0</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Ср. кэф / Просадка</span>
+          </div>
+          <div class="kpi-value" id="kpiAvgOdds">—</div>
+          <div class="kpi-sub" id="kpiMaxDd">Max DD: —</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Equity Curve -->
+    <section class="section reveal" aria-label="Динамика банка">
+      <div class="panel corner-frame">
+        <span class="c-tl" aria-hidden="true"></span>
+        <span class="c-br" aria-hidden="true"></span>
+
+        <div class="chart-header">
+          <div class="chart-title-wrap">
+            <h2 class="chart-heading">Кривая банка</h2>
+            <span class="chart-tag">Единая история · v1.0 → v2.0</span>
+          </div>
+
+          <div class="chart-controls">
+            <div class="segmented" role="group" aria-label="Период графика">
+              <button type="button" class="seg-btn" data-range="7">7 дней</button>
+              <button type="button" class="seg-btn" data-range="30">30 дней</button>
+              <button type="button" class="seg-btn is-active" data-range="all">Всё время</button>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Ось графика">
+              <button type="button" class="seg-btn is-active" data-axis="eur">Банк (€)</button>
+              <button type="button" class="seg-btn" data-axis="units">Профит (u)</button>
+            </div>
           </div>
         </div>
-      `; }).join("") : `<div class="kpi">Прогнозы на сегодня формируются ИИ-аналитиком (выход в 10:30 МСК).</div>`;
 
-      // League filter options
-      const leagues = [...new Set(picks.map(p => p.league).filter(Boolean))].sort();
-      const leagueSel = document.getElementById("filterLeague");
-      leagues.forEach(l => {
-        const opt = document.createElement("option");
-        opt.value = l; opt.textContent = l;
-        leagueSel.appendChild(opt);
-      });
+        <div class="chart-stage" id="chartStage">
+          <canvas id="equityCanvas"></canvas>
+          <div class="chart-tooltip" id="chartTooltip"></div>
+        </div>
 
-      function renderTable() {
-        const fSport = document.getElementById("filterSport").value;
-        const fLeague = document.getElementById("filterLeague").value;
-        const fStatus = document.getElementById("filterStatus").value;
-        const rows = reverse.filter(p =>
-          (fSport === "ALL" || p.sport === fSport) &&
-          (fLeague === "ALL" || p.league === fLeague) &&
-          (fStatus === "ALL" || p.status === fStatus)
-        );
-        document.getElementById("historyBody").innerHTML = rows.length ? rows.map(p => {
-          const openO = Number(p.odds_open || p.odds).toFixed(2);
-          const closeO = p.odds_close ? Number(p.odds_close).toFixed(2) : "—";
-          const fairSub = p.fair_odds ? `<br/><span style="color:var(--muted);font-size:0.73rem;">Fair: ${Number(p.fair_odds).toFixed(2)}</span>` : "";
-          let clvCell = '<span style="color:var(--muted);">—</span>';
-          if (p.clv_pct !== undefined && p.clv_pct !== null) {
-            const cv = Number(p.clv_pct);
-            clvCell = `<b class="${cv >= 0 ? 'pos' : 'neg'}">${cv > 0 ? '+' : ''}${cv.toFixed(2)}%</b>`;
-          }
-          return `
-          <tr>
-            <td>${p.date}</td>
-            <td><b>${p.sport}</b><br/><span style="color:var(--muted);font-size:0.77rem;">${p.league || ""}</span></td>
-            <td><b>${p.match}</b>${p.score ? `<br/><span style="color:var(--muted);font-size:0.76rem;">Счет: ${p.score}</span>` : ""}</td>
-            <td>${p.market}${fairSub}</td>
-            <td><b>${openO}</b> <span style="color:var(--muted);">/ ${closeO}</span></td>
-            <td>${clvCell}</td>
-            <td>${Number(p.stake || flat)} €</td>
-            <td><span class="badge b-${p.status}">${STATUS_LABELS[p.status] || p.status}</span></td>
-            <td class="${p.pnl > 0 ? 'pos' : (p.pnl < 0 ? 'neg' : '')}"><b>${p.status === 'PENDING' ? '—' : fmtEur(p.pnl, true)}</b></td>
-          </tr>
-        `; }).join("") : `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px;">Записей по выбранному фильтру пока нет</td></tr>`;
-      }
+        <div class="chart-legend">
+          <div class="legend-items">
+            <span class="legend-item">
+              <span class="swatch swatch-accent"></span>
+              <span id="legendCurveLabel">Баланс (€)</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-base"></span>
+              <span id="legendBaseLabel">Старт 1000 €</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-v2"></span>
+              <span>Старт движка v2.0 (23.12)</span>
+            </span>
+          </div>
+          <span class="mono" id="chartPointCount">Точек: 0</span>
+        </div>
+      </div>
+    </section>
 
-      ["filterSport", "filterLeague", "filterStatus"].forEach(id =>
-        document.getElementById(id).addEventListener("change", renderTable)
-      );
-      renderTable();
-      drawChart(chartPoints);
-      window.addEventListener("resize", () => drawChart(chartPoints));
-    }
+    <!-- Deep Analytics Breakdowns -->
+    <section class="section reveal" aria-label="Глубокая аналитика">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">Глубокая аналитика</h2>
+          <div class="tabs-bar" role="tablist" aria-label="Разрезы аналитики">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="sport">По видам спорта</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="market">По рынкам</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="league">По лигам</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="month">По месяцам</button>
+          </div>
+        </div>
 
-    init();
-  </script>
+        <div class="breakdown-list" id="breakdownList"></div>
+      </div>
+    </section>
+
+    <!-- Transparent Ledger -->
+    <section class="section reveal" aria-label="Реестр ставок">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">Реестр всех ставок</h2>
+          <span class="ledger-meta" id="ledgerCount">Показано: 0</span>
+        </div>
+
+        <div class="filters-bar">
+          <div class="filters-row">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="searchInput" class="search-input" placeholder="Поиск по команде, лиге или ставке…" autocomplete="off">
+            </div>
+
+            <div class="filter-group" id="sportFilters" role="group" aria-label="Фильтр по спорту">
+              <button type="button" class="pill-btn is-active" data-sport="all">Все</button>
+              <button type="button" class="pill-btn" data-sport="Футбол">Футбол</button>
+              <button type="button" class="pill-btn" data-sport="Хоккей">Хоккей</button>
+            </div>
+          </div>
+
+          <div class="filters-row">
+            <div class="filter-group" id="statusFilters" role="group" aria-label="Фильтр по статусу">
+              <button type="button" class="pill-btn is-active" data-status="all">Все статусы</button>
+              <button type="button" class="pill-btn" data-status="PENDING">В игре</button>
+              <button type="button" class="pill-btn" data-status="WIN">WIN</button>
+              <button type="button" class="pill-btn" data-status="LOSS">LOSS</button>
+              <button type="button" class="pill-btn" data-status="VOID">VOID</button>
+            </div>
+
+            <div class="filter-group">
+              <select id="marketFilter" class="filter-select" aria-label="Фильтр по рынку">
+                <option value="all">Все рынки</option>
+                <option value="Тотал">Тотал</option>
+                <option value="Фора">Фора</option>
+                <option value="Обе забьют">Обе забьют</option>
+                <option value="Инд. тотал">Инд. тотал</option>
+                <option value="Исход">Исход</option>
+                <option value="Двойной шанс">Двойной шанс</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Дата / Лига</th>
+                <th>Матч и ставка</th>
+                <th>Коэффициенты</th>
+                <th>CLV</th>
+                <th>Счёт</th>
+                <th>Статус</th>
+                <th class="align-right">Результат</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Cards -->
+        <div class="ledger-cards" id="ledgerCards"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="foot">
+    <div class="container foot-inner">
+      <div class="brand" aria-label="PRO SPORTIK">
+        <span class="brand-thin">PRO</span>
+        <span class="brand-bold">SPORTIK</span>
+      </div>
+      <div class="foot-note">
+        Аналитический ИИ-проект на виртуальном банке · Данные обновляются автоматически
+      </div>
+      <a id="footChannelLink" class="foot-link" href="https://t.me/pro_sportik_ai" target="_blank" rel="noopener noreferrer">
+        <span>t.me/pro_sportik_ai</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Local fallback data for file:// opening -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
