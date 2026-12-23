@@ -1,0 +1,104 @@
+{
+ "schema_v": 2,
+ "date": "2026-12-23",
+ "fetched_at": "2026-12-23T11:26+03:00",
+ "markets": "h2h,spreads,totals",
+ "region": "eu",
+ "active_leagues_discovered": 2,
+ "leagues": [
+  "soccer_greece_super_league"
+ ],
+ "credits_spent_stage1": 6,
+ "credits_remaining": 430,
+ "events": [
+  {
+   "event_id": "cfbfb43e7ffde821b9f5377284a52e5b",
+   "sport": "Футбол",
+   "league": "Суперлига Греции",
+   "tier": "lower",
+   "espn_path": "soccer/gre.1",
+   "sport_key": "soccer_greece_super_league",
+   "time_scope": "regular_time",
+   "home": "Olympiakos Piraeus",
+   "away": "AEK Athens",
+   "commence_utc": "2026-12-23T18:00:00+00:00",
+   "kickoff_msk": "23.12 21:00 МСК",
+   "bookmakers": 19,
+   "h2h": {
+    "home": 1.83,
+    "away": 3.8,
+    "draw": 3.4
+   },
+   "totals": {
+    "ТБ (2.5)": 1.88,
+    "ТМ (2.5)": 1.85
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 4.22,
+      "П1": 1.9,
+      "Х": 3.64
+     },
+     "soft_best": {
+      "П2": 4.3,
+      "П1": 1.92,
+      "Х": 3.72
+     },
+     "soft_books": {
+      "П2": "Unibet (SE)",
+      "П1": "1xBet",
+      "Х": "BetOnline.ag"
+     },
+     "soft_median": {
+      "П2": 3.8,
+      "П1": 1.83,
+      "Х": 3.4
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.98,
+      "ТМ (2.5)": 1.88
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.93,
+      "ТМ (2.5)": 1.92
+     },
+     "soft_books": {
+      "ТБ (2.5)": "1xBet",
+      "ТМ (2.5)": "Coolbet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.88,
+      "ТМ (2.5)": 1.85
+     },
+     "books_count": 12
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.5)": 1.98,
+      "Ф1 (-0.5)": 1.91
+     },
+     "soft_best": {
+      "Ф2 (+0.5)": 1.99,
+      "Ф1 (-0.5)": 1.83
+     },
+     "soft_books": {
+      "Ф2 (+0.5)": "BetOnline.ag",
+      "Ф1 (-0.5)": "BetOnline.ag"
+     },
+     "soft_median": {
+      "Ф2 (+0.5)": 1.99,
+      "Ф1 (-0.5)": 1.83
+     },
+     "books_count": 2
+    }
+   }
+  }
+ ]
+}
