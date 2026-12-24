@@ -1,0 +1,12 @@
+{
+ "schema_v": 2,
+ "date": "2026-12-24",
+ "fetched_at": "2026-12-24T11:28+03:00",
+ "markets": "h2h,spreads,totals",
+ "region": "eu",
+ "active_leagues_discovered": 0,
+ "leagues": [],
+ "credits_spent_stage1": 0,
+ "credits_remaining": 430,
+ "events": []
+}
