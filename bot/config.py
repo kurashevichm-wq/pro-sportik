@@ -13,12 +13,16 @@ OUT_DIR = ROOT / "output"
 RULES_FILE = ROOT / "baza_pravil.md"
 OWNER_RULES_FILE = ROOT / "moi_pravila.md.md"
 LESSONS_FILE = ROOT / "lessons_hidden.json"
+LESSONS_ARCHIVE_FILE = ROOT / "lessons_v1_archive.json"
 SITE_DATA_FILE = DOCS_DIR / "data.json"
+BACKUPS_DIR = DATA_DIR / "backups"
 BROKEN_LINE_LOG = DATA_DIR / "broken_line_reported.json"
 LEARNING_WEIGHTS_FILE = DATA_DIR / "learning_weights.json"
 STATS_CACHE_DIR = DATA_DIR / "stats_cache"
 CREDIT_BUDGET_FILE = DATA_DIR / "credit_budget.json"
 LEAGUE_ROTATION_FILE = DATA_DIR / "league_rotation.json"
+GEMINI_HEALTH_FILE = DATA_DIR / "gemini_health.json"
+GEMINI_COOLDOWN_HOURS = 12
 LOGO_CANDIDATES = [ROOT / "logo.jpg.JPG", ROOT / "logo.jpg", DOCS_DIR / "logo.jpg"]
 
 MSK = timezone(timedelta(hours=3))
@@ -120,17 +124,21 @@ ODDS_CANDIDATE_MAX = 2.40
 PINNACLE_MIN_EDGE_PCT = 3.5     # minimum edge vs Pinnacle no-vig fair probability (%)
 MAX_PINNACLE_EDGE_PCT = 10.0    # hard anomaly cap: > +10% vs sharp Pinnacle = likely rules/feed mismatch -> REJECT
 FALLBACK_MIN_EDGE_PCT = 5.5     # stricter threshold when Pinnacle is absent (lower leagues)
+MAX_EWMA_EDGE_PCT = 14.0        # hard anomaly cap for EWMA fallback in lower leagues
+MAX_EWMA_EDGE_TOP_PCT = 10.0    # hard anomaly cap for EWMA in top leagues
 MIN_MATH_EDGE_PCT = 3.5
 PENALIZED_MATH_EDGE_PCT = 7.5   # raised threshold for negative-ROI & negative-CLV segments
 MIN_EXPECTED_VALUE = 1.035
 MIN_BOOKMAKERS = 3
+MIN_BOOKS_PER_OUTCOME = 3       # require >= 3 distinct bookmakers on exact line & outcome
 SHORTLIST_SIZE = 8
 STAGE2_TOP_EVENTS = 2           # targeted per-event extended markets for top 2-3 matches
 
-# Exclude thin-liquidity betting exchanges and stale quotes (> 6h)
+# Exclude thin-liquidity betting exchanges, small offshore books, and stale quotes (> 6h)
 EXCLUDED_EXCHANGES = {
     "betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au",
     "matchbook", "smarkets", "betdaq", "sporttrade",
+    "betanything", "mybookieag", "lowvig", "betonlineag",
 }
 # EU/Nordic books that quote NHL totals/spreads on 60-min regulation time (incompatible with Pinnacle incl_ot)
 HOCKEY_REG_ONLY_BOOKS = {
@@ -140,16 +148,26 @@ HOCKEY_REG_ONLY_BOOKS = {
 MAX_QUOTE_AGE_HOURS = 6.0
 
 # ---------------------------------------------------------------------------
-# The Odds API economy & STRICT daily credit budget controller (500/month free).
+# The Odds API economy & STRICT dynamic credit budget controller (500/month free).
 # ---------------------------------------------------------------------------
 ODDS_REGION = "eu"
 ODDS_MARKETS_STAGE1 = "h2h,spreads,totals"  # 3 credits per league
 ODDS_MARKETS_ECONOMY = "totals"             # 1 credit per league if credits low
-MAX_DAILY_CREDITS = 14                      # hard daily cap -> <=420/month, safe under 500
-MAX_LEAGUES_PER_DAY = 3                     # 3 leagues x 3 cr = 9 cr + up to 4-5 cr extended/CLV
-LOW_CREDIT_FLOOR = 50
+MAX_DAILY_CREDITS = 15                      # hard ceiling per day (dynamic budget computes <= 15)
+MAX_LEAGUES_PER_DAY = 3                     # 3 leagues x 3 cr = 9 cr + up to 4-6 cr extended/CLV
+SACRED_CREDIT_RESERVE = 30                  # untouched reserve for CLV & /scores settlement ONLY
+LOW_CREDIT_FLOOR = 30                       # alias for backward compatibility
+DISCOVERY_TARGET_ACTIVE_LEAGUES = 6         # stop 0-credit /events scan once 6 active leagues found
+DISCOVERY_THROTTLE_SEC = 0.8                # delay between /events requests
+ODDS_THROTTLE_SEC = 1.0                     # delay before every paid/standard Odds API request
+STAGE1_WARMUP_SLEEP_SEC = 3.0               # pause between Discovery and Stage 1
+EURO_HOCKEY_MAX_SPREAD_PCT = 12.0           # reject European hockey totals/spreads if books diverge > 12%
 SNAPSHOT_KEEP_DAYS = 21
-LOOKAHEAD_HOURS = 30
+WINDOW_MIN_HOURS = 1.5                      # sliding UTC window start (skip matches starting < 1.5h)
+WINDOW_MAX_HOURS = 26.0                     # sliding UTC window end (captures evening EU + night NHL/AHL)
+LOOKAHEAD_HOURS = 26.0
+STALE_PENDING_HOURS = 96.0                  # flag PENDING as needs_review after 96h if unresolved
+BACKUP_KEEP_FILES = 7
 
 # ---------------------------------------------------------------------------
 # Self-learning & CLV calibration thresholds.

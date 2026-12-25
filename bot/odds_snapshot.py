@@ -1,26 +1,33 @@
 # -*- coding: utf-8 -*-
 """
-Dynamic League Discovery + Strict 14-Credit Daily Budget Controller + Two-Stage Odds Funnel:
-  - Free GET /v4/sports (0 credits) discovers ALL active soccer_* and icehockey_* leagues (top + lower tiers).
-  - Free GET /v4/sports/{key}/events (0 credits) finds which leagues actually have upcoming matches today.
-  - Fair rotation (data/league_rotation.json) alternates top and lower leagues within MAX_DAILY_CREDITS (14).
-  - Stage 1 requests h2h,spreads,totals (3 credits/league), isolating Pinnacle sharp odds vs soft EU bookmakers.
-  - Stage 2 fetches targeted extended markets (/events/{id}/odds) ONLY for top 2-3 candidate matches.
+PRO-SPORTIK v2.1 Armor-Plated The Odds API Client, Discovery, Dynamic Budget & Market Parser:
+  1) Single resilient wrapper `odds_api_get`:
+       - Mandatory throttling before every request (1.0s standard, 0.8s discovery /events) + 3.0s pause before Stage 1.
+       - On HTTP 429 / 5xx: logs exact body snippet (resp.text[:200]), stops immediately on OUT_OF_USAGE_CREDITS,
+         otherwise retries up to 3 times with backoff (4s -> 8s -> 15s).
+       - Tracks real spent credits strictly from `x-requests-last` header (0 added on non-200 HTTP).
+  2) Sliding UTC match window: [now + 1.5h, now + 26.0h] (captures evening EU football + overnight NHL/AHL).
+  3) Dynamic daily credit cap from `x-requests-remaining` / days left in month (capped at 15/day) +
+     sacred 30-credit reserve exclusively for CLV & /scores settlement.
+  4) Strict North America (incl_ot) vs European hockey (regular_time 3-way & >12% divergence guard).
 """
+import calendar
 import json
 import logging
 import os
 import statistics
-from concurrent.futures import ThreadPoolExecutor
+import time
 from datetime import datetime, timedelta, timezone
 
 import requests
 
 from config import (
-    CREDIT_BUDGET_FILE, EXCLUDED_EXCHANGES, HOCKEY_INCL_OT_KEYS, HOCKEY_REG_ONLY_BOOKS, LEAGUE_META,
-    LEAGUE_ROTATION_FILE, LOOKAHEAD_HOURS, LOW_CREDIT_FLOOR, MAX_DAILY_CREDITS, MAX_LEAGUES_PER_DAY,
-    MAX_QUOTE_AGE_HOURS, MIN_BOOKMAKERS, MSK, ODDS_MARKETS_ECONOMY, ODDS_MARKETS_STAGE1, ODDS_REGION,
-    SNAP_DIR, SNAPSHOT_KEEP_DAYS,
+    CREDIT_BUDGET_FILE, DISCOVERY_TARGET_ACTIVE_LEAGUES, DISCOVERY_THROTTLE_SEC,
+    EURO_HOCKEY_MAX_SPREAD_PCT, EXCLUDED_EXCHANGES, HOCKEY_INCL_OT_KEYS, HOCKEY_REG_ONLY_BOOKS,
+    LEAGUE_META, LEAGUE_ROTATION_FILE, MAX_DAILY_CREDITS, MAX_LEAGUES_PER_DAY, MAX_QUOTE_AGE_HOURS,
+    MIN_BOOKS_PER_OUTCOME, MSK, ODDS_MARKETS_ECONOMY, ODDS_MARKETS_STAGE1, ODDS_REGION,
+    ODDS_THROTTLE_SEC, SACRED_CREDIT_RESERVE, SNAP_DIR, SNAPSHOT_KEEP_DAYS,
+    STAGE1_WARMUP_SLEEP_SEC, WINDOW_MAX_HOURS, WINDOW_MIN_HOURS,
 )
 
 log = logging.getLogger("odds")
@@ -29,10 +36,33 @@ EVENTS_URL = "https://api.the-odds-api.com/v4/sports/{key}/events"
 ODDS_URL = "https://api.the-odds-api.com/v4/sports/{key}/odds"
 EVENT_ODDS_URL = "https://api.the-odds-api.com/v4/sports/{key}/events/{event_id}/odds"
 
+RETRY_BACKOFFS = (4.0, 8.0, 15.0)
+
 
 # ---------------------------------------------------------------------------
-# Strict daily credit budget controller (MAX_DAILY_CREDITS = 14)
+# Dynamic daily credit budget controller + 30-credit sacred reserve
 # ---------------------------------------------------------------------------
+def _days_left_in_month(now_msk: datetime) -> int:
+    _, last_day = calendar.monthrange(now_msk.year, now_msk.month)
+    return max(1, (last_day - now_msk.day) + 1)
+
+
+def compute_dynamic_daily_cap(credits_remaining, now_msk: datetime = None) -> int:
+    """
+    Computes safe daily credit ceiling from remaining monthly quota & remaining days in month,
+    preserving SACRED_CREDIT_RESERVE (30) and never exceeding MAX_DAILY_CREDITS (15).
+    """
+    if credits_remaining is None:
+        return MAX_DAILY_CREDITS
+    now_msk = now_msk or datetime.now(MSK)
+    rem = int(credits_remaining)
+    if rem <= SACRED_CREDIT_RESERVE:
+        return 0
+    usable = rem - SACRED_CREDIT_RESERVE
+    days_left = _days_left_in_month(now_msk)
+    return min(MAX_DAILY_CREDITS, max(0, usable // days_left))
+
+
 def _load_budget() -> dict:
     today = datetime.now(MSK).date().isoformat()
     if CREDIT_BUDGET_FILE.exists():
@@ -40,6 +70,8 @@ def _load_budget() -> dict:
             b = json.loads(CREDIT_BUDGET_FILE.read_text(encoding="utf-8"))
             if b.get("date") == today:
                 return b
+            # Keep last known remaining credits across day rollover
+            return {"date": today, "spent_today": 0, "credits_remaining": b.get("credits_remaining")}
         except ValueError:
             pass
     return {"date": today, "spent_today": 0, "credits_remaining": None}
@@ -49,20 +81,38 @@ def _save_budget(budget: dict, dry_run: bool = False) -> None:
     if dry_run:
         return
     CREDIT_BUDGET_FILE.parent.mkdir(parents=True, exist_ok=True)
-    CREDIT_BUDGET_FILE.write_text(json.dumps(budget, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp = CREDIT_BUDGET_FILE.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(budget, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, CREDIT_BUDGET_FILE)
 
 
-def can_spend(cost: int, budget: dict) -> bool:
-    if budget["spent_today"] + cost > MAX_DAILY_CREDITS:
-        return False
+def can_spend(cost: int, budget: dict, allow_reserve: bool = False) -> bool:
+    """
+    allow_reserve=False (Stage 1 & Stage 2 prediction scans):
+      - Strictly preserves SACRED_CREDIT_RESERVE (30 credits)
+      - Enforces dynamic daily cap (<= 15 credits/day)
+    allow_reserve=True (CLV & /scores settlement for already open PENDING bets):
+      - Permitted to dip into the 30-credit sacred reserve so open bets always settle cleanly.
+    """
     rem = budget.get("credits_remaining")
-    if rem is not None and (rem - cost) < LOW_CREDIT_FLOOR:
+    if allow_reserve:
+        if rem is not None and rem < cost:
+            return False
+        return True
+
+    if rem is not None and (rem <= SACRED_CREDIT_RESERVE or (rem - cost) < SACRED_CREDIT_RESERVE):
+        return False
+
+    dyn_cap = compute_dynamic_daily_cap(rem)
+    if budget.get("spent_today", 0) + cost > dyn_cap:
         return False
     return True
 
 
-def record_spend(budget: dict, cost: int, resp_headers, dry_run: bool = False) -> None:
-    budget["spent_today"] = int(budget.get("spent_today", 0)) + cost
+def record_spend(budget: dict, actual_cost: int, resp_headers, dry_run: bool = False) -> None:
+    """Records ONLY actual credits charged on HTTP 200 (from x-requests-last) and updates remaining."""
+    if actual_cost > 0:
+        budget["spent_today"] = int(budget.get("spent_today", 0)) + int(actual_cost)
     hdr_rem = resp_headers.get("x-requests-remaining") if resp_headers else None
     if hdr_rem is not None:
         try:
@@ -70,6 +120,85 @@ def record_spend(budget: dict, cost: int, resp_headers, dry_run: bool = False) -
         except ValueError:
             pass
     _save_budget(budget, dry_run=dry_run)
+
+
+# ---------------------------------------------------------------------------
+# Unified Armor-Plated Odds API HTTP Client
+# ---------------------------------------------------------------------------
+def odds_api_get(
+    url: str,
+    params: dict,
+    timeout: int = 20,
+    throttle_sec: float = ODDS_THROTTLE_SEC,
+    budget: dict = None,
+    dry_run: bool = False,
+) -> tuple:
+    """
+    Unified HTTP GET wrapper for The Odds API:
+      - Sleeps `throttle_sec` before every call.
+      - On HTTP 429 or 5xx: logs exact response body snippet (`resp.text[:200]`),
+        immediately stops without retry if `OUT_OF_USAGE_CREDITS` is detected,
+        otherwise retries up to 3 times (4s -> 8s -> 15s).
+      - Reads actual credit charge strictly from `x-requests-last` ONLY on HTTP 200.
+    Returns (response_or_None, actual_cost_int, out_of_credits_bool).
+    """
+    last_resp = None
+    for attempt in range(len(RETRY_BACKOFFS) + 1):
+        if attempt == 0:
+            if throttle_sec > 0:
+                time.sleep(throttle_sec)
+        else:
+            wait_s = RETRY_BACKOFFS[attempt - 1]
+            log.warning("Odds API retry %d/%d after %.0fs sleep...", attempt, len(RETRY_BACKOFFS), wait_s)
+            time.sleep(wait_s)
+
+        try:
+            resp = requests.get(url, params=params, timeout=timeout)
+        except requests.RequestException as exc:
+            log.warning("Odds API network error (%s) on attempt %d: %s", url.split("?")[0], attempt + 1, exc)
+            if attempt == len(RETRY_BACKOFFS):
+                return None, 0, False
+            continue
+
+        last_resp = resp
+        # Always sync remaining header if present (even on 200 or 4xx)
+        if budget is not None and resp.headers.get("x-requests-remaining") is not None:
+            try:
+                budget["credits_remaining"] = int(float(resp.headers["x-requests-remaining"]))
+            except ValueError:
+                pass
+
+        if resp.status_code == 200:
+            actual_cost = 0
+            hdr_last = resp.headers.get("x-requests-last")
+            if hdr_last is not None:
+                try:
+                    actual_cost = int(float(hdr_last))
+                except ValueError:
+                    actual_cost = 0
+            if budget is not None:
+                record_spend(budget, actual_cost, resp.headers, dry_run=dry_run)
+            return resp, actual_cost, False
+
+        body_snip = (resp.text or "")[:200].replace("\n", " ").strip()
+        if resp.status_code == 429 or resp.status_code >= 500:
+            log.warning("Odds API HTTP %s: %s", resp.status_code, body_snip)
+            if "OUT_OF_USAGE_CREDITS" in body_snip.upper():
+                log.error("Odds API OUT_OF_USAGE_CREDITS — aborting retries immediately.")
+                if budget is not None:
+                    budget["credits_remaining"] = 0
+                    _save_budget(budget, dry_run=dry_run)
+                return resp, 0, True
+            if attempt < len(RETRY_BACKOFFS):
+                continue
+            return resp, 0, False
+
+        # Non-retryable 4xx (e.g. 422 unsupported market, 404, 401): do NOT add credits
+        if resp.status_code != 422:
+            log.warning("Odds API HTTP %s: %s", resp.status_code, body_snip)
+        return resp, 0, False
+
+    return last_resp, 0, False
 
 
 # ---------------------------------------------------------------------------
@@ -112,7 +241,9 @@ def _save_rotation(rot: dict, dry_run: bool = False) -> None:
     if dry_run:
         return
     LEAGUE_ROTATION_FILE.parent.mkdir(parents=True, exist_ok=True)
-    LEAGUE_ROTATION_FILE.write_text(json.dumps(rot, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp = LEAGUE_ROTATION_FILE.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(rot, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, LEAGUE_ROTATION_FILE)
 
 
 def league_info_for(sport_key: str, api_title: str = "") -> dict:
@@ -135,61 +266,113 @@ def league_info_for(sport_key: str, api_title: str = "") -> dict:
     }
 
 
-def discover_active_leagues(now_utc: datetime) -> tuple:
+def _interleave_discovery_queue(all_sports: list, rot: dict) -> list:
     """
-    0-credit discovery of ALL active soccer_* and icehockey_* leagues that actually have matches
-    in the next LOOKAHEAD_HOURS.
-    Returns (active_leagues_list, credits_remaining_or_None).
+    Orders candidate leagues for 0-credit /events probing by rotation age,
+    interleaving ~2 Tier-1 (top) + ~2 lower-division leagues so both tiers appear early
+    and we can stop immediately after finding 6 active leagues.
+    """
+    def rot_key(sp: dict):
+        key = sp["key"]
+        return (rot.get(key, "2000-01-01"), key)
+
+    tops = sorted([s for s in all_sports if league_info_for(s["key"], s.get("title", ""))["tier"] == "top"], key=rot_key)
+    lowers = sorted([s for s in all_sports if league_info_for(s["key"], s.get("title", ""))["tier"] != "top"], key=rot_key)
+
+    queue = []
+    i = j = 0
+    while i < len(tops) or j < len(lowers):
+        for _ in range(2):
+            if i < len(tops):
+                queue.append(tops[i])
+                i += 1
+        for _ in range(2):
+            if j < len(lowers):
+                queue.append(lowers[j])
+                j += 1
+    return queue
+
+
+def discover_active_leagues(now_utc: datetime, rot: dict, budget: dict, dry_run: bool = False) -> tuple:
+    """
+    Sequential, throttled 0-credit discovery:
+      - Fetches /v4/sports once.
+      - Interleaves Tier-1 & lower leagues in rotation order (~2 top + 2 lower).
+      - Probes /events with 0.8s throttle ONLY until DISCOVERY_TARGET_ACTIVE_LEAGUES (6) leagues
+        with matches in sliding window [1.5h, 26h] UTC are found — then exits loop immediately!
+    Returns (active_leagues_list, discovery_failed_bool, out_of_credits_bool).
     """
     api_key = os.environ["ODDS_API_KEY"]
-    rem = None
+    resp, _, out_of_credits = odds_api_get(
+        SPORTS_URL,
+        params={"apiKey": api_key},
+        timeout=15,
+        throttle_sec=ODDS_THROTTLE_SEC,
+        budget=budget,
+        dry_run=dry_run,
+    )
+    if out_of_credits:
+        return [], True, True
+    if resp is None or resp.status_code != 200:
+        log.error("Discovery failed on /v4/sports (status=%s).", getattr(resp, "status_code", "NET_ERR"))
+        return [], True, False
+
     try:
-        r = requests.get(SPORTS_URL, params={"apiKey": api_key}, timeout=15)
-        if r.headers.get("x-requests-remaining") is not None:
-            rem = int(float(r.headers["x-requests-remaining"]))
-        if r.status_code != 200:
-            return [], rem
         all_sports = [
-            s for s in r.json()
+            s for s in resp.json()
             if s.get("active") and not s.get("has_outrights")
             and (str(s.get("key", "")).startswith("soccer_") or str(s.get("key", "")).startswith("icehockey_"))
             and "women" not in str(s.get("key", "")).lower()
         ]
-    except (requests.RequestException, ValueError) as exc:
-        log.warning("Failed to list sports: %s", exc)
-        return [], rem
+    except ValueError as exc:
+        log.error("Failed to parse /v4/sports JSON: %s", exc)
+        return [], True, False
 
-    def check_events(sp: dict):
-        key = sp["key"]
-        try:
-            er = requests.get(EVENTS_URL.format(key=key), params={"apiKey": api_key, "dateFormat": "iso"}, timeout=12)
-            if er.status_code != 200:
-                return None
-            cnt = 0
-            for ev in er.json():
-                ct = ev.get("commence_time")
-                if not ct:
-                    continue
-                dt = datetime.fromisoformat(ct.replace("Z", "+00:00"))
-                hrs = (dt - now_utc).total_seconds() / 3600.0
-                if 0.5 <= hrs <= LOOKAHEAD_HOURS:
-                    cnt += 1
-            if cnt > 0:
-                info = league_info_for(key, sp.get("title", ""))
-                info["upcoming_count"] = cnt
-                return info
-        except (requests.RequestException, ValueError):
-            return None
-        return None
-
+    ordered = _interleave_discovery_queue(all_sports, rot)
     active = []
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        for res in pool.map(check_events, all_sports):
-            if res:
-                active.append(res)
+    probed = 0
 
-    log.info("Dynamic 0-credit discovery: %d active football/hockey leagues have matches today.", len(active))
-    return active, rem
+    for sp in ordered:
+        if len(active) >= DISCOVERY_TARGET_ACTIVE_LEAGUES:
+            break
+        key = sp["key"]
+        probed += 1
+        er, _, ooc = odds_api_get(
+            EVENTS_URL.format(key=key),
+            params={"apiKey": api_key, "dateFormat": "iso"},
+            timeout=12,
+            throttle_sec=DISCOVERY_THROTTLE_SEC,
+            budget=budget,
+            dry_run=dry_run,
+        )
+        if ooc:
+            return active, True, True
+        if er is None or er.status_code != 200:
+            continue
+        try:
+            ev_list = er.json()
+        except ValueError:
+            continue
+
+        cnt = 0
+        for ev in ev_list:
+            ct = ev.get("commence_time")
+            if not ct:
+                continue
+            dt = datetime.fromisoformat(ct.replace("Z", "+00:00"))
+            hrs = (dt - now_utc).total_seconds() / 3600.0
+            if WINDOW_MIN_HOURS <= hrs <= WINDOW_MAX_HOURS:
+                cnt += 1
+        if cnt > 0:
+            info = league_info_for(key, sp.get("title", ""))
+            info["upcoming_count"] = cnt
+            active.append(info)
+
+    log.info(
+        "Throttled 0-credit discovery: probed %d/%d leagues, found %d active in [%.1fh..%.1fh] UTC window.",
+        probed, len(ordered), len(active), WINDOW_MIN_HOURS, WINDOW_MAX_HOURS,
+    )
+    return active, False, False
 
 
 def _select_rotated_leagues(active: list, rot: dict, max_leagues: int) -> list:
@@ -205,7 +388,6 @@ def _select_rotated_leagues(active: list, rot: dict, max_leagues: int) -> list:
     lowers = sorted([a for a in active if a["tier"] != "top"], key=sort_key)
 
     selected = []
-    # Guarantee diversity: mix top + lower, and include both hockey & football when active
     hockey = [a for a in (tops + lowers) if a["sport"] == "Хоккей"]
     football_top = [a for a in tops if a["sport"] == "Футбол"]
     football_low = [a for a in lowers if a["sport"] == "Футбол"]
@@ -221,6 +403,7 @@ def _select_rotated_leagues(active: list, rot: dict, max_leagues: int) -> list:
 
 # ---------------------------------------------------------------------------
 # Bookmaker odds parser (isolates Pinnacle sharp odds vs soft EU bookmakers)
+# + Strict North America (incl_ot) vs European Hockey (regular_time / 12% guard)
 # ---------------------------------------------------------------------------
 def _soft_top3_median_and_median(entries: list) -> tuple:
     """
@@ -235,7 +418,7 @@ def _soft_top3_median_and_median(entries: list) -> tuple:
     if len(s) >= 3:
         top3 = s[:3]
         work_price = round(statistics.median([x[0] for x in top3]), 2)
-        work_book = top3[1][1]  # exact median bookmaker of top-3
+        work_book = top3[1][1]
     elif len(s) == 2:
         work_price = round(s[1][0], 2)
         work_book = s[1][1]
@@ -269,7 +452,6 @@ def _format_market_outcome(mkey: str, oc: dict, home: str, away: str) -> tuple:
 
     if mkey == "spreads" and pt is not None:
         sign = f"+{pt}" if float(pt) > 0 else f"{pt}"
-        # Pair complementary spreads (e.g. home -1.5 & away +1.5 share group abs(pt))
         if name == home:
             grp = f"spread:{float(pt):+.2f}"
             return grp, f"Ф1 ({sign})"
@@ -316,18 +498,20 @@ def _is_fresh_quote(last_update_str: str, now_utc: datetime) -> bool:
         return True
 
 
-def _extract_market_groups(bookmakers: list, home: str, away: str, is_hockey_incl_ot: bool = False) -> dict:
+def _extract_market_groups(
+    bookmakers: list,
+    home: str,
+    away: str,
+    is_hockey_incl_ot: bool = False,
+    is_euro_hockey: bool = False,
+) -> dict:
     """
-    Returns dict:
-      group_key -> {
-        "market_key": ...,
-        "pinnacle": {label: price},
-        "soft_best": {label: top3_median_price},
-        "soft_books": {label: bookmaker_title},
-        "soft_median": {label: market_median_price},
-        "books_count": int
-      }
-    Filters out betting exchanges, stale quotes (>6h), and 60-min-only EU books on incl_ot hockey.
+    Extracts grouped odds across bookmakers:
+      - Filters out betting exchanges and stale quotes (>6h).
+      - North America hockey (`is_hockey_incl_ot=True`): drops 60-min EU books (`HOCKEY_REG_ONLY_BOOKS`).
+      - European hockey (`is_euro_hockey=True`): keeps EU/Nordic books!
+        * For `totals`/`spreads`/`team_totals`, rejects the entire market group if cross-bookmaker
+          divergence on any outcome exceeds EURO_HOCKEY_MAX_SPREAD_PCT (12%) -> indicates 60m vs OT mismatch.
     """
     now_utc = datetime.now(timezone.utc)
     raw_groups = {}
@@ -339,7 +523,7 @@ def _extract_market_groups(bookmakers: list, home: str, away: str, is_hockey_inc
         is_pin = bm_key == "pinnacle"
         for mk in bm.get("markets", []):
             mkey = mk.get("key", "")
-            # Prevent 60-min EU regulation hockey h2h/totals/spreads from polluting incl_ot Pinnacle comparison
+            # Drop 60-min EU regulation hockey books ONLY for North American incl_ot leagues
             if is_hockey_incl_ot and not is_pin and mkey in ("h2h", "totals", "spreads", "team_totals") and bm_key in HOCKEY_REG_ONLY_BOOKS:
                 continue
             upd = mk.get("last_update") or bm.get("last_update") or ""
@@ -352,8 +536,9 @@ def _extract_market_groups(bookmakers: list, home: str, away: str, is_hockey_inc
                 grp_key, label = _format_market_outcome(mkey, oc, home, away)
                 if not grp_key or not label:
                     continue
-                g = raw_groups.setdefault(grp_key, {"market_key": mkey, "pinnacle": {}, "soft": {}, "all_books": set()})
+                g = raw_groups.setdefault(grp_key, {"market_key": mkey, "pinnacle": {}, "soft": {}, "all_books": set(), "all_prices": {}})
                 g["all_books"].add(bm_key)
+                g["all_prices"].setdefault(label, []).append(price)
                 if is_pin:
                     g["pinnacle"][label] = round(price, 3)
                 else:
@@ -363,13 +548,37 @@ def _extract_market_groups(bookmakers: list, home: str, away: str, is_hockey_inc
     for gkey, g in raw_groups.items():
         if len(g["all_books"]) < 2 and not g["pinnacle"]:
             continue
+
+        # European hockey rule-mismatch guard: reject totals/spreads if books diverge > 12% on same outcome
+        if is_euro_hockey and g["market_key"] in ("totals", "spreads", "team_totals"):
+            diverged = False
+            for lbl, p_list in g["all_prices"].items():
+                if len(p_list) >= 2:
+                    lo, hi = min(p_list), max(p_list)
+                    spread_pct = ((hi - lo) / lo) * 100.0
+                    if spread_pct > EURO_HOCKEY_MAX_SPREAD_PCT:
+                        log.info(
+                            "Euro hockey mismatch guard rejected %s %s (%s): book spread %.1f%% > %.1f%% (%.2f..%.2f)",
+                            home, gkey, lbl, spread_pct, EURO_HOCKEY_MAX_SPREAD_PCT, lo, hi,
+                        )
+                        diverged = True
+                        break
+            if diverged:
+                continue
+
         soft_best, soft_med, soft_books = {}, {}, {}
         for lbl, entries in g["soft"].items():
+            # Require >= MIN_BOOKS_PER_OUTCOME (3) distinct bookmakers quoting this exact line & outcome
+            total_books_for_lbl = len(g["all_prices"].get(lbl, []))
+            if total_books_for_lbl < MIN_BOOKS_PER_OUTCOME:
+                continue
             w_pr, m_pr, w_bk = _soft_top3_median_and_median(entries)
             if w_pr:
                 soft_best[lbl] = w_pr
                 soft_med[lbl] = m_pr
                 soft_books[lbl] = w_bk
+        if not soft_best and not g["pinnacle"]:
+            continue
         cleaned[gkey] = {
             "market_key": g["market_key"],
             "pinnacle": g["pinnacle"],
@@ -381,14 +590,42 @@ def _extract_market_groups(bookmakers: list, home: str, away: str, is_hockey_inc
     return cleaned
 
 
+def resolve_hockey_time_scope(sport: str, sport_key: str, market_groups: dict) -> str:
+    """
+    Determines exact settlement scope:
+      - Football -> always "regular_time"
+      - North American hockey (NHL/AHL/PWHL/NCAA) -> "incl_ot"
+      - European hockey (SHL, Liiga, Mestis, KHL, etc.):
+          * If h2h has 3 outcomes (includes Draw 'Х') -> strictly "regular_time" (60 min)
+          * Default for European hockey -> "regular_time" (60 min)
+    """
+    if sport != "Хоккей":
+        return "regular_time"
+    if sport_key in HOCKEY_INCL_OT_KEYS:
+        return "incl_ot"
+    # European hockey: explicitly confirm 3-way h2h -> regular_time
+    h2h_grp = (market_groups or {}).get("h2h") or {}
+    has_draw = ("Х" in (h2h_grp.get("soft_median") or {})) or ("Х" in (h2h_grp.get("pinnacle") or {}))
+    if has_draw:
+        return "regular_time"
+    return "regular_time"
+
+
 def _parse_event(raw: dict, league_info: dict) -> dict:
     home, away = raw.get("home_team", ""), raw.get("away_team", "")
     sp_key = league_info["sport_key"]
-    time_scope = "incl_ot" if (league_info["sport"] == "Хоккей" and sp_key in HOCKEY_INCL_OT_KEYS) else "regular_time"
-    bookmakers = raw.get("bookmakers", [])
-    groups = _extract_market_groups(bookmakers, home, away, is_hockey_incl_ot=(time_scope == "incl_ot"))
+    is_hockey = league_info["sport"] == "Хоккей"
+    is_na_hockey = is_hockey and sp_key in HOCKEY_INCL_OT_KEYS
+    is_euro_hockey = is_hockey and not is_na_hockey
 
-    # Keep flat h2h & totals for backward compatibility (broken_line.py & snapshot inspection)
+    bookmakers = raw.get("bookmakers", [])
+    groups = _extract_market_groups(
+        bookmakers, home, away,
+        is_hockey_incl_ot=is_na_hockey,
+        is_euro_hockey=is_euro_hockey,
+    )
+    time_scope = resolve_hockey_time_scope(league_info["sport"], sp_key, groups)
+
     h2h_flat = {}
     if "h2h" in groups:
         src_h2h = groups["h2h"]["soft_median"] or groups["h2h"]["pinnacle"]
@@ -418,6 +655,7 @@ def _parse_event(raw: dict, league_info: dict) -> dict:
         "home": home,
         "away": away,
         "commence_utc": commence.isoformat(),
+        "commence_time": commence.isoformat(),
         "kickoff_msk": commence.astimezone(MSK).strftime("%d.%m %H:%M МСК"),
         "bookmakers": len(bookmakers),
         "h2h": h2h_flat,
@@ -438,62 +676,131 @@ def _prune_old() -> None:
 
 def get_daily_snapshot(dry_run: bool = False) -> dict:
     """
-    Stage 1 scan: dynamically discovers active leagues (0 credits), selects up to MAX_LEAGUES_PER_DAY
-    alternating top & lower tiers, and fetches h2h,spreads,totals within MAX_DAILY_CREDITS (14).
+    Stage 1 scan:
+      - Checks sacred 30-credit reserve & dynamic daily cap.
+      - Runs throttled 0-credit discovery (stops at 6 active leagues in [1.5h..26h] UTC).
+      - Sleeps 3.0s between discovery and Stage 1.
+      - Fetches h2h,spreads,totals for up to MAX_LEAGUES_PER_DAY alternating top & lower tiers.
+      - Sets `critical_api_failure=True` if ALL Stage 1 / discovery requests failed due to API errors.
     """
     today = datetime.now(MSK).date().isoformat()
     cached = load_snapshot(today)
-    if cached and cached.get("schema_v") == 2:
+    if cached and cached.get("schema_v") == 2 and not dry_run:
         log.info("Odds snapshot v2 loaded from today's cache (0 credits).")
         return cached
 
     now_utc = datetime.now(timezone.utc)
     budget = _load_budget()
-    active_leagues, rem = discover_active_leagues(now_utc)
-    if rem is not None:
-        budget["credits_remaining"] = rem
-
     rot = _load_rotation()
-    chosen = _select_rotated_leagues(active_leagues, rot, MAX_LEAGUES_PER_DAY)
 
-    markets = ODDS_MARKETS_STAGE1 if (rem is None or rem >= LOW_CREDIT_FLOOR + 20) else ODDS_MARKETS_ECONOMY
-    cost_per_league = len(markets.split(","))
+    # Pre-check sacred 30-credit reserve before any paid scan
+    if budget.get("credits_remaining") is not None and budget["credits_remaining"] <= SACRED_CREDIT_RESERVE:
+        log.warning(
+            "Sacred reserve active (remaining=%s <= %d): skipping prediction scan to protect CLV & settlement.",
+            budget["credits_remaining"], SACRED_CREDIT_RESERVE,
+        )
+        return {
+            "schema_v": 2,
+            "date": today,
+            "fetched_at": datetime.now(MSK).isoformat(timespec="minutes"),
+            "active_leagues_discovered": 0,
+            "discovered_league_names": [],
+            "leagues": [],
+            "credits_spent_stage1": 0,
+            "credits_remaining": budget.get("credits_remaining"),
+            "events": [],
+            "reserve_protected": True,
+            "critical_api_failure": False,
+        }
+
+    active_leagues, discovery_failed, ooc = discover_active_leagues(now_utc, rot, budget, dry_run=dry_run)
+    if discovery_failed:
+        reason = "OUT_OF_USAGE_CREDITS" if ooc else "Discovery /v4/sports failed"
+        return {
+            "schema_v": 2,
+            "date": today,
+            "fetched_at": datetime.now(MSK).isoformat(timespec="minutes"),
+            "active_leagues_discovered": 0,
+            "discovered_league_names": [],
+            "leagues": [],
+            "credits_spent_stage1": 0,
+            "credits_remaining": budget.get("credits_remaining"),
+            "events": [],
+            "critical_api_failure": True,
+            "failure_reason": reason,
+        }
+
+    chosen = _select_rotated_leagues(active_leagues, rot, MAX_LEAGUES_PER_DAY)
+    rem = budget.get("credits_remaining")
+    dyn_cap = compute_dynamic_daily_cap(rem)
+    log.info(
+        "Dynamic budget: remaining=%s, daily_cap=%d, spent_today=%d, sacred_reserve=%d",
+        rem, dyn_cap, budget.get("spent_today", 0), SACRED_CREDIT_RESERVE,
+    )
+
+    if chosen:
+        log.info("Warmup pause %.1fs between Discovery and Stage 1...", STAGE1_WARMUP_SLEEP_SEC)
+        time.sleep(STAGE1_WARMUP_SLEEP_SEC)
+
+    markets = ODDS_MARKETS_STAGE1 if (rem is None or rem >= SACRED_CREDIT_RESERVE + 25) else ODDS_MARKETS_ECONOMY
+    est_cost = len(markets.split(","))
     events = []
     queried_leagues = []
     credits_spent_here = 0
+    stage1_attempted = 0
+    stage1_failed = 0
+    failure_reason = ""
 
     for lg in chosen:
-        if not can_spend(cost_per_league, budget):
-            log.warning("Daily credit budget cap (%d) reached — stopping Stage 1 scan.", MAX_DAILY_CREDITS)
-            break
-        try:
-            resp = requests.get(
-                ODDS_URL.format(key=lg["sport_key"]),
-                params={
-                    "apiKey": os.environ["ODDS_API_KEY"],
-                    "regions": ODDS_REGION,
-                    "markets": markets,
-                    "oddsFormat": "decimal",
-                    "dateFormat": "iso",
-                },
-                timeout=20,
+        if not can_spend(est_cost, budget, allow_reserve=False):
+            log.warning(
+                "Dynamic credit cap (%d) or sacred reserve (%d) reached (spent=%d, rem=%s) — stopping Stage 1.",
+                dyn_cap, SACRED_CREDIT_RESERVE, budget.get("spent_today", 0), budget.get("credits_remaining"),
             )
-        except requests.RequestException as exc:
-            log.warning("Odds request failed for %s: %s", lg["sport_key"], exc)
-            continue
+            break
 
-        record_spend(budget, cost_per_league, resp.headers, dry_run=dry_run)
-        credits_spent_here += cost_per_league
-        if resp.status_code != 200:
-            log.warning("Odds API %s -> HTTP %s", lg["sport_key"], resp.status_code)
+        stage1_attempted += 1
+        resp, actual_cost, hit_ooc = odds_api_get(
+            ODDS_URL.format(key=lg["sport_key"]),
+            params={
+                "apiKey": os.environ["ODDS_API_KEY"],
+                "regions": ODDS_REGION,
+                "markets": markets,
+                "oddsFormat": "decimal",
+                "dateFormat": "iso",
+            },
+            timeout=20,
+            throttle_sec=ODDS_THROTTLE_SEC,
+            budget=budget,
+            dry_run=dry_run,
+        )
+        credits_spent_here += actual_cost
+
+        if hit_ooc:
+            stage1_failed += 1
+            failure_reason = "OUT_OF_USAGE_CREDITS"
+            break
+        if resp is None or resp.status_code != 200:
+            stage1_failed += 1
+            failure_reason = f"Stage 1 HTTP {getattr(resp, 'status_code', 'NET_ERR')}"
             continue
 
         queried_leagues.append(lg["sport_key"])
         rot[lg["sport_key"]] = today
-        for raw in resp.json():
+        try:
+            raw_list = resp.json()
+        except ValueError:
+            stage1_failed += 1
+            failure_reason = "Stage 1 invalid JSON"
+            continue
+
+        for raw in raw_list:
             start = datetime.fromisoformat(raw["commence_time"].replace("Z", "+00:00"))
-            if -2 <= (start - now_utc).total_seconds() / 3600.0 <= LOOKAHEAD_HOURS:
+            hrs = (start - now_utc).total_seconds() / 3600.0
+            if WINDOW_MIN_HOURS <= hrs <= WINDOW_MAX_HOURS:
                 events.append(_parse_event(raw, lg))
+
+    critical_fail = (stage1_attempted > 0 and stage1_failed == stage1_attempted and len(events) == 0)
 
     snap = {
         "schema_v": 2,
@@ -502,20 +809,27 @@ def get_daily_snapshot(dry_run: bool = False) -> dict:
         "markets": markets,
         "region": ODDS_REGION,
         "active_leagues_discovered": len(active_leagues),
+        "discovered_league_names": [f"{a['league']} [{a['tier']}] ({a['upcoming_count']})" for a in active_leagues],
         "leagues": queried_leagues,
         "credits_spent_stage1": credits_spent_here,
         "credits_remaining": budget.get("credits_remaining"),
+        "dynamic_daily_cap": dyn_cap,
         "events": events,
+        "critical_api_failure": critical_fail,
+        "failure_reason": failure_reason if critical_fail else "",
     }
-    if not dry_run:
+    if not dry_run and not critical_fail:
         SNAP_DIR.mkdir(parents=True, exist_ok=True)
-        snapshot_path(today).write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp = snapshot_path(today).with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, snapshot_path(today))
         _save_rotation(rot, dry_run=False)
         _prune_old()
 
     log.info(
-        "Stage 1 snapshot: %d active leagues found, %d scanned (%s), %d events, %d credits spent, remaining=%s",
-        len(active_leagues), len(queried_leagues), queried_leagues, len(events), credits_spent_here, budget.get("credits_remaining"),
+        "Stage 1 snapshot: %d active leagues found, %d scanned (%s), %d events in [%.1fh..%.1fh], %d real credits spent, remaining=%s",
+        len(active_leagues), len(queried_leagues), queried_leagues, len(events),
+        WINDOW_MIN_HOURS, WINDOW_MAX_HOURS, credits_spent_here, budget.get("credits_remaining"),
     )
     return snap
 
@@ -523,10 +837,9 @@ def get_daily_snapshot(dry_run: bool = False) -> dict:
 def fetch_stage2_extended_markets(top_events: list, dry_run: bool = False) -> int:
     """
     Stage 2 credit-saving funnel:
-    Fetches targeted extended markets ONLY for top 2-3 most promising matches of the day:
-      - Football: btts, team_totals (and double_chance when supported)
-      - Hockey: team_totals (spreads & totals already present from Stage 1)
-    Strictly enforces MAX_DAILY_CREDITS = 14. Returns credits spent in Stage 2.
+    Fetches targeted extended markets ONLY for top 2 promising matches within dynamic daily budget
+    and respecting the 30-credit sacred reserve.
+    Returns real credits spent in Stage 2 (from `x-requests-last`).
     """
     budget = _load_budget()
     spent = 0
@@ -537,41 +850,56 @@ def fetch_stage2_extended_markets(top_events: list, dry_run: bool = False) -> in
         else:
             market_sets = [("team_totals", 1)]
 
-        for m_str, cost in market_sets:
-            if not can_spend(cost, budget):
-                log.info("Stage 2 skipped for %s (daily credit budget %d/%d).", ev["home"], budget["spent_today"], MAX_DAILY_CREDITS)
-                return spent
-            try:
-                resp = requests.get(
-                    EVENT_ODDS_URL.format(key=ev["sport_key"], event_id=ev["event_id"]),
-                    params={
-                        "apiKey": os.environ["ODDS_API_KEY"],
-                        "regions": ODDS_REGION,
-                        "markets": m_str,
-                        "oddsFormat": "decimal",
-                    },
-                    timeout=18,
-                )
-            except requests.RequestException as exc:
-                log.warning("Stage 2 request failed for %s: %s", ev["event_id"], exc)
-                break
+        is_hockey = ev["sport"] == "Хоккей"
+        is_na_hockey = is_hockey and ev.get("sport_key") in HOCKEY_INCL_OT_KEYS
+        is_euro_hockey = is_hockey and not is_na_hockey
 
+        for m_str, est_cost in market_sets:
+            if not can_spend(est_cost, budget, allow_reserve=False):
+                log.info(
+                    "Stage 2 skipped for %s (budget spent=%d, rem=%s).",
+                    ev["home"], budget.get("spent_today", 0), budget.get("credits_remaining"),
+                )
+                return spent
+
+            resp, actual_cost, hit_ooc = odds_api_get(
+                EVENT_ODDS_URL.format(key=ev["sport_key"], event_id=ev["event_id"]),
+                params={
+                    "apiKey": os.environ["ODDS_API_KEY"],
+                    "regions": ODDS_REGION,
+                    "markets": m_str,
+                    "oddsFormat": "decimal",
+                },
+                timeout=18,
+                throttle_sec=ODDS_THROTTLE_SEC,
+                budget=budget,
+                dry_run=dry_run,
+            )
+            spent += actual_cost
+            if hit_ooc:
+                return spent
+            if resp is None:
+                break
             if resp.status_code == 422:
-                # Market key (e.g. double_chance) not available on this league -> fallback to next tuple (0 credits charged on 422)
                 continue
-            record_spend(budget, cost, resp.headers, dry_run=dry_run)
-            spent += cost
             if resp.status_code != 200:
                 break
 
-            data = resp.json()
+            try:
+                data = resp.json()
+            except ValueError:
+                break
+
             ext_groups = _extract_market_groups(
                 data.get("bookmakers", []), ev["home"], ev["away"],
-                is_hockey_incl_ot=(ev.get("time_scope") == "incl_ot"),
+                is_hockey_incl_ot=is_na_hockey,
+                is_euro_hockey=is_euro_hockey,
             )
             ev.setdefault("market_groups", {}).update(ext_groups)
-            log.info("Stage 2 extended markets merged for %s vs %s: %d groups (%d credits).",
-                     ev["home"], ev["away"], len(ext_groups), cost)
+            log.info(
+                "Stage 2 extended markets merged for %s vs %s: %d groups (%d real credits).",
+                ev["home"], ev["away"], len(ext_groups), actual_cost,
+            )
             break
 
     return spent

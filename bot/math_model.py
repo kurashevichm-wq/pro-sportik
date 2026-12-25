@@ -20,8 +20,8 @@ import espn
 import learning_engine
 import odds_snapshot
 from config import (
-    FALLBACK_MIN_EDGE_PCT, MAX_PINNACLE_EDGE_PCT, MSK, ODDS_CANDIDATE_MAX, ODDS_HARD_MIN, PINNACLE_MIN_EDGE_PCT,
-    STATS_CACHE_DIR,
+    FALLBACK_MIN_EDGE_PCT, MAX_EWMA_EDGE_PCT, MAX_EWMA_EDGE_TOP_PCT, MAX_PINNACLE_EDGE_PCT, MSK,
+    ODDS_CANDIDATE_MAX, ODDS_HARD_MIN, PINNACLE_MIN_EDGE_PCT, STATS_CACHE_DIR,
 )
 
 log = logging.getLogger("math_model")
@@ -285,9 +285,12 @@ def poisson_fair_odds_for_label(mat: list, label: str, sport: str, time_scope: s
                     p_win += bp if bh == ba else 0.0
                     p_loss += bp if bh != ba else 0.0
 
-    if p_win <= 0.02:
+    decided = p_win + p_loss
+    if p_win <= 0.02 or decided <= 0.02:
         return 0.0
-    return round(1.0 + (p_loss / p_win), 3)
+    # Conditional win probability excluding pushes (e.g. DNB / Spread 0.0: P(win) / (P(win) + P(loss)))
+    p_win_cond = p_win / decided
+    return round(1.0 / p_win_cond, 3)
 
 
 def _early_snapshot_odds(event_id: str, group_key: str, label: str, prev_snaps: list):
@@ -309,7 +312,12 @@ def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list)
       - Strict corridor: 1.65 <= book_odds <= 2.40
     """
     results = {}
-    for gkey, grp in (ev.get("market_groups") or {}).items():
+    market_groups = ev.get("market_groups") or {}
+    # If Pinnacle covers this match (e.g. EPL/top leagues), forbid falling back to EWMA on exotic lines lacking Pinnacle
+    event_has_pinnacle = any(bool(g.get("pinnacle")) for g in market_groups.values())
+    is_top_tier = ev.get("tier") == "top"
+
+    for gkey, grp in market_groups.items():
         pin_fair = no_vig_fair_odds(grp.get("pinnacle") or {})
         med_fair = no_vig_fair_odds(grp.get("soft_median") or {})
         soft_best = grp.get("soft_best") or {}
@@ -331,7 +339,9 @@ def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list)
                 min_edge = PINNACLE_MIN_EDGE_PCT
                 source_tag = "pinnacle_no_vig"
             else:
-                # Blend EWMA Poisson with no-vig market median (never trust uncalibrated Poisson alone!)
+                if event_has_pinnacle or is_top_tier:
+                    continue
+                # Blend EWMA Poisson with no-vig market median (only when Pinnacle is absent from the match)
                 m_f = med_fair.get(label, 0.0)
                 if p_fair_poisson > 1.01 and m_f > 1.01:
                     fair_odds = round(1.0 / (0.50 * (1.0 / p_fair_poisson) + 0.50 * (1.0 / m_f)), 3)
@@ -348,13 +358,21 @@ def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list)
 
             edge_pct = round(((b_odds / fair_odds) - 1.0) * 100.0, 2)
 
-            # Hard anomaly guard: discrepancy > +10% vs sharp Pinnacle is treated as feed/rules mismatch -> REJECT!
+            # Hard anomaly guard for BOTH Pinnacle (> +10%) and EWMA (> +14% lower / > +10% top)
             if has_pinnacle and edge_pct > MAX_PINNACLE_EDGE_PCT:
                 log.info(
                     "Anomaly filter rejected %s %s: soft %.2f (%s) vs Pinnacle fair %.2f (edge +%.1f%% > %.1f%%)",
                     ev["home"], label, b_odds, soft_books.get(label, "?"), fair_odds, edge_pct, MAX_PINNACLE_EDGE_PCT,
                 )
                 continue
+            if not has_pinnacle:
+                ewma_cap = MAX_EWMA_EDGE_TOP_PCT if is_top_tier else MAX_EWMA_EDGE_PCT
+                if edge_pct > ewma_cap:
+                    log.info(
+                        "EWMA anomaly filter rejected %s %s: soft %.2f (%s) vs EWMA fair %.2f (edge +%.1f%% > %.1f%%)",
+                        ev["home"], label, b_odds, soft_books.get(label, "?"), fair_odds, edge_pct, ewma_cap,
+                    )
+                    continue
 
             # Dropping-odds line-movement bonus if earlier snapshot exists
             early_o = _early_snapshot_odds(ev["event_id"], gkey, label, prev_snaps)

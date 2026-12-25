@@ -6,8 +6,8 @@ on:
     - cron: '0 6 * * *'
     # 07:30 UTC = 10:30 МСК (Все лиги + Pinnacle/EWMA + «Фактор вне таблицы» + Gemini VETO + 0-2 прогноза)
     - cron: '30 7 * * *'
-    # Легкая проверка линии закрытия (CLV) перед стартом матчей (0 кредитов вне предматчевого окна)
-    - cron: '20,50 11-23,0-3 * * *'
+    # Легкая проверка линии закрытия (CLV) раз в час (мгновенный выход с 0 запросами, если нет PENDING)
+    - cron: '45 10-23,0-3 * * *'
     # 21:30 UTC = 00:30 МСК (Ночной расчет завершившихся матчей и калибровка весов)
     - cron: '30 21 * * *'
   workflow_dispatch:
@@ -24,6 +24,10 @@ on:
           - settle
           - all
 
+concurrency:
+  group: pro-sportik-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -38,6 +42,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |

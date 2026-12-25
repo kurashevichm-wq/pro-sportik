@@ -18,6 +18,7 @@ import requests
 
 import espn
 import odds_snapshot
+from config import ODDS_THROTTLE_SEC, STALE_PENDING_HOURS
 from gemini_client import GeminiError, call_json
 
 log = logging.getLogger("settlement")
@@ -169,10 +170,31 @@ def grade_pick(
     return None, 0.0
 
 
+def _match_score_event(events: list, pick: dict):
+    """
+    Two-pass matcher:
+      1) Strict exact match by `event_id` (independent of team spelling).
+      2) Fuzzy fallback by home_en / away_en via `espn.same_team`.
+    """
+    eid = pick.get("event_id")
+    if eid:
+        for ev in events:
+            if ev.get("id") == eid:
+                return ev
+    home_en = pick.get("home_en") or ""
+    away_en = pick.get("away_en") or ""
+    if home_en and away_en:
+        for ev in events:
+            if espn.same_team(ev.get("home_team", ""), home_en) and espn.same_team(ev.get("away_team", ""), away_en):
+                return ev
+    return None
+
+
 def _fetch_odds_api_score(pick: dict, hours_since_kickoff: float, dry_run: bool = False):
     """
     Intermediate fallback between ESPN and Gemini Search:
     Calls The Odds API /v4/sports/{sport_key}/scores/?daysFrom=3 ONLY when ESPN did not find the completed match.
+    Uses the unified throttled client with `allow_reserve=True` so open bets always settle.
     """
     sp_key = pick.get("sport_key")
     eid = pick.get("event_id")
@@ -180,58 +202,64 @@ def _fetch_odds_api_score(pick: dict, hours_since_kickoff: float, dry_run: bool 
         return None
     budget = odds_snapshot._load_budget()
     days_from = 1 if hours_since_kickoff < 22.0 else 3
-    cost = 1 if days_from == 1 else 2
-    if not odds_snapshot.can_spend(cost, budget):
-        log.warning("Odds API /scores skipped due to daily credit cap (%d).", budget["spent_today"])
+    est_cost = 1 if days_from == 1 else 2
+    if not odds_snapshot.can_spend(est_cost, budget, allow_reserve=True):
+        log.warning("Odds API /scores skipped: remaining credits exhausted (%s).", budget.get("credits_remaining"))
         return None
+
+    resp, _, _ = odds_snapshot.odds_api_get(
+        SCORES_URL.format(sport_key=sp_key),
+        params={"apiKey": os.environ["ODDS_API_KEY"], "daysFrom": days_from},
+        timeout=15,
+        throttle_sec=ODDS_THROTTLE_SEC,
+        budget=budget,
+        dry_run=dry_run,
+    )
+    if resp is None or resp.status_code != 200:
+        return None
+
     try:
-        resp = requests.get(
-            SCORES_URL.format(sport_key=sp_key),
-            params={"apiKey": os.environ["ODDS_API_KEY"], "daysFrom": days_from},
-            timeout=15,
-        )
-    except requests.RequestException as exc:
-        log.warning("Odds API /scores request failed for %s: %s", sp_key, exc)
+        events = resp.json()
+    except ValueError:
         return None
 
-    odds_snapshot.record_spend(budget, cost, resp.headers, dry_run=dry_run)
-    if resp.status_code != 200:
+    ev = _match_score_event(events, pick)
+    if not ev:
         return None
-
-    home_en = pick.get("home_en") or ""
-    away_en = pick.get("away_en") or ""
-    for ev in resp.json():
-        if ev.get("id") != eid and not (espn.same_team(ev.get("home_team", ""), home_en) and espn.same_team(ev.get("away_team", ""), away_en)):
-            continue
-        if not ev.get("completed"):
-            return {"completed": False}
-        scores = ev.get("scores") or []
-        h_val = next((s.get("score") for s in scores if s.get("name") == ev.get("home_team")), None)
-        a_val = next((s.get("score") for s in scores if s.get("name") == ev.get("away_team")), None)
-        if h_val is not None and a_val is not None:
-            sc = f"{int(float(h_val))}:{int(float(a_val))}"
-            log.info("Lower-league score resolved via The Odds API /scores: %s -> %s", pick.get("match"), sc)
-            return {
-                "completed": True,
-                "postponed_over_48h": False,
-                "reg_score": sc,
-                "final_score": sc,
-                "boxscore": {},
-            }
+    if not ev.get("completed"):
+        return {"completed": False}
+    scores = ev.get("scores") or []
+    h_val = next((s.get("score") for s in scores if s.get("name") == ev.get("home_team")), None)
+    a_val = next((s.get("score") for s in scores if s.get("name") == ev.get("away_team")), None)
+    if h_val is not None and a_val is not None:
+        sc = f"{int(float(h_val))}:{int(float(a_val))}"
+        log.info("Lower-league score resolved via The Odds API /scores: %s -> %s", pick.get("match"), sc)
+        return {
+            "completed": True,
+            "postponed_over_48h": False,
+            "reg_score": sc,
+            "final_score": sc,
+            "boxscore": {},
+        }
     return None
 
 
 def fetch_score_with_fallback(pick: dict, dry_run: bool = False) -> dict:
     """
-    3-tier score resolution:
-      1) Primary: free ESPN scoreboard (0 credits) -> exact reg_score (3 periods hockey / 2 halves football) + final_score.
-      2) Intermediate fallback: The Odds API /v4/sports/{sport_key}/scores/?daysFrom=3 (called ONLY if ESPN missed).
+    3-tier score resolution + 96h stale-PENDING guard:
+      1) Primary: free ESPN scoreboard (0 credits) -> exact reg_score + final_score.
+      2) Intermediate fallback: The Odds API /v4/sports/{sport_key}/scores/?daysFrom=3 (exact event_id first).
       3) Last resort: Gemini with live Google Search Grounding.
+      4) If > 96 hours passed after commence_time and still unresolved -> returns {"completed": False, "needs_review": True}.
     """
+    if pick.get("needs_review"):
+        return {"completed": False, "needs_review": True}
+
     now_utc = datetime.now(timezone.utc)
+    commence_raw = pick.get("commence_time") or pick.get("commence_utc")
     center = (
-        datetime.fromisoformat(pick["commence_utc"].replace("Z", "+00:00")).astimezone(timezone.utc)
-        if pick.get("commence_utc")
+        datetime.fromisoformat(commence_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
+        if commence_raw
         else datetime.fromisoformat(pick["date"] + "T12:00:00+00:00")
     )
     hours_since_kickoff = (now_utc - center).total_seconds() / 3600.0
@@ -257,18 +285,17 @@ def fetch_score_with_fallback(pick: dict, dry_run: bool = False) -> dict:
                     "final_score": ev["final_score"],
                     "boxscore": box,
                 }
-            return {"completed": False}
+            if hours_since_kickoff <= STALE_PENDING_HOURS:
+                return {"completed": False}
 
     # Tier 2: The Odds API /scores fallback (for lower leagues missing from ESPN)
     odds_res = _fetch_odds_api_score(pick, hours_since_kickoff, dry_run=dry_run)
-    if odds_res is not None:
+    if odds_res is not None and (odds_res.get("completed") or hours_since_kickoff <= STALE_PENDING_HOURS):
         return odds_res
 
     # Tier 3: Gemini Search last resort (only after kickoff + 3h)
-    if hours_since_kickoff < 3.0:
-        return {"completed": False}
-
-    prompt = f"""Найди точный официальный итоговый счёт матча:
+    if hours_since_kickoff >= 3.0:
+        prompt = f"""Найди точный официальный итоговый счёт матча:
 Вид спорта: {pick.get('sport')} | Лига: {pick.get('league')}
 Матч: {home_en} vs {away_en} ({pick.get('match')}), дата старта: {pick.get('date')}.
 Верни строго JSON:
@@ -279,17 +306,24 @@ def fetch_score_with_fallback(pick: dict, dry_run: bool = False) -> dict:
   "final_score": "финальный счёт с учётом ОТ/буллитов, например '4:3', или null"
 }}
 Если матч еще не завершен или точный счёт неизвестен — верни {{"completed": false}}."""
-    try:
-        res, model = call_json(prompt, tier="fast", temperature=0.0, use_search=True)
-        log.info("Lower-league fallback score lookup via %s for %s: %s", model, pick.get("match"), res)
-        if res.get("completed") and (res.get("final_score") or res.get("postponed_over_48h")):
-            return {
-                "completed": True,
-                "postponed_over_48h": bool(res.get("postponed_over_48h")),
-                "reg_score": res.get("reg_score") or res.get("final_score"),
-                "final_score": res.get("final_score") or res.get("reg_score"),
-                "boxscore": {},
-            }
-    except GeminiError as exc:
-        log.warning("Fallback score lookup failed for %s: %s", pick.get("match"), exc)
+        try:
+            res, model = call_json(prompt, tier="fast", temperature=0.0, use_search=True)
+            log.info("Lower-league fallback score lookup via %s for %s: %s", model, pick.get("match"), res)
+            if res.get("completed") and (res.get("final_score") or res.get("postponed_over_48h")):
+                return {
+                    "completed": True,
+                    "postponed_over_48h": bool(res.get("postponed_over_48h")),
+                    "reg_score": res.get("reg_score") or res.get("final_score"),
+                    "final_score": res.get("final_score") or res.get("reg_score"),
+                    "boxscore": {},
+                }
+        except GeminiError as exc:
+            log.warning("Fallback score lookup failed for %s: %s", pick.get("match"), exc)
+
+    if hours_since_kickoff > STALE_PENDING_HOURS:
+        log.warning(
+            "Stale PENDING guard (>%.0fh): marking %s (%s) as needs_review=True to stop daily API retries.",
+            STALE_PENDING_HOURS, pick.get("match"), pick.get("id"),
+        )
+        return {"completed": False, "needs_review": True}
     return {"completed": False}

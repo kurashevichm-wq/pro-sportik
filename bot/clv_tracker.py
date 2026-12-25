@@ -1,17 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-Closing Line Value (CLV) Tracker:
-Captures pre-kickoff closing odds across ALL supported markets (totals, spreads, h2h, btts, team_totals, double_chance)
-within the strict daily credit budget (0 credits outside pre-kickoff window).
+Closing Line Value (CLV) Tracker (v2.1):
+- Instant 0-credit exit (<0.1s) when there are no active PENDING picks without close_odds.
+- Uses unified throttled `odds_snapshot.odds_api_get` with `allow_reserve=True` so open bets
+  always get their closing line even when the 30-credit sacred reserve is active.
 """
 import logging
 import os
 from datetime import datetime, timezone
 
-import requests
-
 import odds_snapshot
-from config import CLV_WINDOW_MIN_AFTER, CLV_WINDOW_MIN_BEFORE, ODDS_REGION
+from config import CLV_WINDOW_MIN_AFTER, CLV_WINDOW_MIN_BEFORE, HOCKEY_INCL_OT_KEYS, ODDS_REGION, ODDS_THROTTLE_SEC
 
 log = logging.getLogger("clv")
 EVENT_ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport_key}/events/{event_id}/odds"
@@ -43,18 +42,25 @@ def _market_key_for_pick(pick: dict) -> str:
 def capture_closing_lines(site_data: dict, force_now: bool = False, dry_run: bool = False) -> int:
     """
     Checks PENDING picks without close_odds.
-    Only calls The Odds API when a pick starts within [now - 2m, now + 35m] (or force_now=True).
+    Exits immediately (0 API calls) if there are no PENDING picks in pre-kickoff window.
     """
+    pending = [
+        p for p in site_data.get("picks", [])
+        if p.get("status") == "PENDING" and not p.get("needs_review")
+    ]
+    if not pending:
+        log.info("CLV fast-exit: 0 PENDING picks in docs/data.json (0 API calls).")
+        return 0
+
     now_utc = datetime.now(timezone.utc)
     due = []
-    for p in site_data.get("picks", []):
-        if p.get("status") != "PENDING":
-            continue
+    for p in pending:
         if p.get("close_odds") is not None or p.get("odds_close") is not None:
             continue
-        if not p.get("commence_utc") or not p.get("event_id") or not p.get("sport_key"):
+        commence_raw = p.get("commence_time") or p.get("commence_utc")
+        if not commence_raw or not p.get("event_id") or not p.get("sport_key"):
             continue
-        start_utc = datetime.fromisoformat(p["commence_utc"].replace("Z", "+00:00")).astimezone(timezone.utc)
+        start_utc = datetime.fromisoformat(commence_raw.replace("Z", "+00:00")).astimezone(timezone.utc)
         mins_to_start = (start_utc - now_utc).total_seconds() / 60.0
         if force_now or (-CLV_WINDOW_MIN_AFTER <= mins_to_start <= CLV_WINDOW_MIN_BEFORE):
             due.append(p)
@@ -67,36 +73,45 @@ def capture_closing_lines(site_data: dict, force_now: bool = False, dry_run: boo
     updated = 0
     for p in due:
         mkey = _market_key_for_pick(p)
-        if not odds_snapshot.can_spend(1, budget):
-            log.warning("CLV check paused: daily credit budget reached (%d).", budget["spent_today"])
+        if not odds_snapshot.can_spend(1, budget, allow_reserve=True):
+            log.warning("CLV check paused: credits exhausted (%s).", budget.get("credits_remaining"))
             break
+
+        resp, _, hit_ooc = odds_snapshot.odds_api_get(
+            EVENT_ODDS_URL.format(sport_key=p["sport_key"], event_id=p["event_id"]),
+            params={
+                "apiKey": os.environ["ODDS_API_KEY"],
+                "regions": ODDS_REGION,
+                "markets": mkey,
+                "oddsFormat": "decimal",
+            },
+            timeout=15,
+            throttle_sec=ODDS_THROTTLE_SEC,
+            budget=budget,
+            dry_run=dry_run,
+        )
+        if hit_ooc:
+            break
+        if resp is None or resp.status_code != 200:
+            continue
+
         try:
-            resp = requests.get(
-                EVENT_ODDS_URL.format(sport_key=p["sport_key"], event_id=p["event_id"]),
-                params={
-                    "apiKey": os.environ["ODDS_API_KEY"],
-                    "regions": ODDS_REGION,
-                    "markets": mkey,
-                    "oddsFormat": "decimal",
-                },
-                timeout=15,
-            )
-        except requests.RequestException as exc:
-            log.warning("CLV request failed for %s: %s", p["match"], exc)
+            data = resp.json()
+        except ValueError:
             continue
 
-        odds_snapshot.record_spend(budget, 1, resp.headers, dry_run=dry_run)
-        if resp.status_code != 200:
-            continue
+        is_hockey = p.get("sport") == "Хоккей"
+        is_na_hockey = is_hockey and p.get("sport_key") in HOCKEY_INCL_OT_KEYS
+        is_euro_hockey = is_hockey and not is_na_hockey
 
-        data = resp.json()
         groups = odds_snapshot._extract_market_groups(
-            data.get("bookmakers", []), p.get("home_en", ""), p.get("away_en", "")
+            data.get("bookmakers", []), p.get("home_en", ""), p.get("away_en", ""),
+            is_hockey_incl_ot=is_na_hockey,
+            is_euro_hockey=is_euro_hockey,
         )
         target_label = p.get("market", "")
         close_val = None
         for grp in groups.values():
-            # Prefer Pinnacle closing line if available, else EU market median
             pin = grp.get("pinnacle") or {}
             med = grp.get("soft_median") or {}
             if target_label in pin:
@@ -116,7 +131,9 @@ def capture_closing_lines(site_data: dict, force_now: bool = False, dry_run: boo
             p["clv_pct"] = clv
             p["clv_captured_at"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
             updated += 1
-            log.info("Captured CLV for %s (%s): open=%.2f -> close=%.2f (CLV %+.2f%%)",
-                     p["match"], target_label, open_val, close_val, clv)
+            log.info(
+                "Captured CLV for %s (%s): open=%.2f -> close=%.2f (CLV %+.2f%%)",
+                p["match"], target_label, open_val, close_val, clv,
+            )
 
     return updated

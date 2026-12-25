@@ -66,6 +66,9 @@ def main() -> None:
     if args.mode in ("predictions", "all"):
         picks, post_html, factor_card, stats = predictions.select_daily_picks(force=args.force, dry_run=args.dry_run)
         log.info("Run stats: %s", stats)
+        if stats.get("critical_api_failure"):
+            log.error("CRITICAL API FAILURE: %s", stats.get("failure_reason", "Odds API unavailable"))
+            sys.exit(1)
         if factor_card:
             log.info("Off-table factor card triggered!")
             if do_publish:

@@ -12,18 +12,21 @@ Daily 0–2 predictions & self-learning settlement pipeline (Upgrades #1–#7):
 """
 import json
 import logging
+import os
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import clv_tracker
+import espn
 import factor_scan
 import learning_engine
 import math_model
 import odds_snapshot
 import settlement
 from config import (
-    DOCS_DIR, FLAT_STAKE, LOGO_CANDIDATES, MSK, ODDS_CANDIDATE_MAX, ODDS_HARD_MIN, OUT_DIR,
-    OWNER_RULES_FILE, PICKS_PER_DAY, ROOT, RULES_FILE, SHORTLIST_SIZE, SITE_DATA_FILE, STARTING_BANK,
+    BACKUP_KEEP_FILES, BACKUPS_DIR, DOCS_DIR, FLAT_STAKE, LOGO_CANDIDATES, MSK, ODDS_CANDIDATE_MAX,
+    ODDS_HARD_MIN, OUT_DIR, OWNER_RULES_FILE, PICKS_PER_DAY, ROOT, RULES_FILE, SHORTLIST_SIZE,
+    SITE_DATA_FILE, STARTING_BANK,
 )
 from gemini_client import GeminiError, call_json
 from telegram_client import esc
@@ -48,6 +51,27 @@ def load_site_data() -> dict:
     }
 
 
+def _atomic_write_text(path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(content, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _backup_site_data(raw_json: str) -> None:
+    """Writes daily backup to data/backups/data_YYYY-MM-DD.json and keeps last 7 copies."""
+    try:
+        BACKUPS_DIR.mkdir(parents=True, exist_ok=True)
+        day_iso = datetime.now(MSK).date().isoformat()
+        bpath = BACKUPS_DIR / f"data_{day_iso}.json"
+        _atomic_write_text(bpath, raw_json)
+        backups = sorted(BACKUPS_DIR.glob("data_*.json"), reverse=True)
+        for old in backups[BACKUP_KEEP_FILES:]:
+            old.unlink(missing_ok=True)
+    except OSError as exc:
+        log.warning("Failed to write daily data backup: %s", exc)
+
+
 def save_site_data(data: dict) -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     for lp in LOGO_CANDIDATES:
@@ -62,8 +86,83 @@ def save_site_data(data: dict) -> None:
     }
     data["updated_at"] = datetime.now(MSK).strftime("%d.%m.%Y %H:%M МСК")
     raw_json = json.dumps(data, ensure_ascii=False, indent=2)
-    SITE_DATA_FILE.write_text(raw_json, encoding="utf-8")
-    (DOCS_DIR / "data.js").write_text(f"window.PRO_SPORTIK_DATA = {raw_json};\n", encoding="utf-8")
+    _atomic_write_text(SITE_DATA_FILE, raw_json)
+    _atomic_write_text(DOCS_DIR / "data.js", f"window.PRO_SPORTIK_DATA = {raw_json};\n")
+    _backup_site_data(raw_json)
+
+
+def filter_idempotent_candidates(
+    approved: list,
+    existing_picks: list,
+    today_iso: str,
+    max_per_day: int = PICKS_PER_DAY,
+) -> list:
+    """
+    Strict idempotency guard:
+      - Never allow duplicate `event_id` already present in docs/data.json.
+      - Never allow the same team pair within 24 hours.
+      - Never exceed `max_per_day` (2) picks for `today_iso` even on repeated manual workflow_dispatch.
+    `approved` items are tuples (pk, src, market, m_info).
+    """
+    existing_today_count = sum(1 for p in existing_picks if p.get("date") == today_iso)
+    slots_left = max(0, max_per_day - existing_today_count)
+    if slots_left <= 0:
+        log.info("Idempotency guard: already %d/%d picks recorded for %s.", existing_today_count, max_per_day, today_iso)
+        return []
+
+    existing_eids = {p.get("event_id") for p in existing_picks if p.get("event_id")}
+
+    def _parse_dt(iso_str: str):
+        if not iso_str:
+            return None
+        try:
+            return datetime.fromisoformat(iso_str.replace("Z", "+00:00")).astimezone(timezone.utc)
+        except ValueError:
+            return None
+
+    kept = []
+    seen_new_eids = set()
+
+    for item in approved:
+        if len(kept) >= slots_left:
+            break
+        pk, src, market, m_info = item
+        eid = src.get("event_id")
+        if eid and (eid in existing_eids or eid in seen_new_eids):
+            log.warning("Idempotency guard skipped duplicate event_id=%s (%s vs %s).", eid, src.get("home"), src.get("away"))
+            continue
+
+        cand_dt = _parse_dt(src.get("commence_time") or src.get("commence_utc") or "")
+        dup_pair = False
+        for ex in existing_picks:
+            ex_home = ex.get("home_en") or ""
+            ex_away = ex.get("away_en") or ""
+            if not (ex_home and ex_away):
+                continue
+            same_pair = (
+                (espn.same_team(ex_home, src.get("home", "")) and espn.same_team(ex_away, src.get("away", "")))
+                or (espn.same_team(ex_home, src.get("away", "")) and espn.same_team(ex_away, src.get("home", "")))
+            )
+            if not same_pair:
+                continue
+            ex_dt = _parse_dt(ex.get("commence_time") or ex.get("commence_utc") or "")
+            if cand_dt and ex_dt:
+                if abs((cand_dt - ex_dt).total_seconds()) <= 24 * 3600:
+                    dup_pair = True
+                    break
+            elif ex.get("date") == today_iso:
+                dup_pair = True
+                break
+
+        if dup_pair:
+            log.warning("Idempotency guard skipped duplicate team pair within 24h: %s vs %s.", src.get("home"), src.get("away"))
+            continue
+
+        if eid:
+            seen_new_eids.add(eid)
+        kept.append(item)
+
+    return kept
 
 
 def _format_picks_post(picks: list) -> str:
@@ -187,6 +286,20 @@ def select_daily_picks(force: bool = False, dry_run: bool = False) -> tuple:
         site_data["picks"] = [p for p in site_data["picks"] if p.get("date") != today_iso]
 
     snap = odds_snapshot.get_daily_snapshot(dry_run=dry_run)
+    if snap.get("critical_api_failure"):
+        run_stats = {
+            "active_leagues_discovered": snap.get("active_leagues_discovered", 0),
+            "discovered_league_names": snap.get("discovered_league_names", []),
+            "leagues_scanned": snap.get("leagues", []),
+            "events_scanned": 0,
+            "shortlist_count": 0,
+            "credits_spent": int(snap.get("credits_spent_stage1", 0)),
+            "credits_remaining": snap.get("credits_remaining"),
+            "critical_api_failure": True,
+            "failure_reason": snap.get("failure_reason", "All Stage 1 Odds API requests failed"),
+        }
+        return [], "", None, run_stats
+
     lessons = learning_engine.load_lessons()
 
     shortlist, stage2_credits = math_model.build_value_shortlist(
@@ -194,11 +307,15 @@ def select_daily_picks(force: bool = False, dry_run: bool = False) -> tuple:
     )
     run_stats = {
         "active_leagues_discovered": snap.get("active_leagues_discovered", 0),
+        "discovered_league_names": snap.get("discovered_league_names", []),
         "leagues_scanned": snap.get("leagues", []),
         "events_scanned": len(snap.get("events", [])),
         "shortlist_count": len(shortlist),
         "credits_spent": int(snap.get("credits_spent_stage1", 0)) + int(stage2_credits),
         "credits_remaining": snap.get("credits_remaining"),
+        "dynamic_daily_cap": snap.get("dynamic_daily_cap"),
+        "reserve_protected": bool(snap.get("reserve_protected")),
+        "critical_api_failure": False,
     }
 
     if not shortlist:
@@ -269,26 +386,30 @@ def select_daily_picks(force: bool = False, dry_run: bool = False) -> tuple:
     by_id = {c["event_id"]: c for c in shortlist}
     raw_ranked = list(res.get("picks") or [])
     approved = _mandatory_lessons_gate(raw_ranked, by_id, lessons)
+    approved = filter_idempotent_candidates(approved, site_data.get("picks", []), today_iso, max_per_day=PICKS_PER_DAY)
 
     if not approved:
-        log.info("VETO auditor / error gate approved 0 picks today — skipping day cleanly.")
+        log.info("VETO auditor / error gate / idempotency approved 0 picks today — skipping day cleanly.")
         return [], "", factor_card, run_stats
 
     added = []
+    existing_today_offset = sum(1 for p in site_data.get("picks", []) if p.get("date") == today_iso)
     event_factor_ids = {f.get("event_id") for f in verified_factors}
-    for idx, (pk, src, market, m_info) in enumerate(approved, start=1):
+    for idx, (pk, src, market, m_info) in enumerate(approved, start=existing_today_offset + 1):
         real_odds = round(float(m_info["book_odds"]), 2)
         triggers = list(m_info.get("triggers") or [])
         if src["event_id"] in event_factor_ids and "off_table_factor" not in triggers:
             triggers.append("off_table_factor")
 
         time_scope_code = src.get("time_scope", "regular_time")
+        commence_iso = src.get("commence_time") or src["commence_utc"]
         record = {
             "id": f"{today_iso}-0{idx}",
             "event_id": src["event_id"],
             "sport_key": src["sport_key"],
             "espn_path": src.get("espn_path"),
-            "commence_utc": src["commence_utc"],
+            "commence_utc": commence_iso,
+            "commence_time": commence_iso,
             "date": today_iso,
             "sport": src["sport"],
             "league": pk.get("league_ru") or src["league"],
@@ -357,15 +478,22 @@ def settle_pending(dry_run: bool = False) -> tuple:
       - Runs CLV + boxscore xG post-mortem & learning_engine calibration
     """
     site_data = load_site_data()
-    pending = [p for p in site_data.get("picks", []) if p.get("status") == "PENDING"]
+    pending = [
+        p for p in site_data.get("picks", [])
+        if p.get("status") == "PENDING" and not p.get("needs_review")
+    ]
     if not pending:
-        if not dry_run and any(p.get("status") in ("WIN", "LOSS", "VOID", "HALF_WIN", "HALF_LOSS") for p in site_data.get("picks", [])):
-            learning_engine.calibrate_from_history(site_data["picks"])
+        log.info("Settle fast-exit: 0 active PENDING picks (0 API calls).")
         return [], None
 
     settled = []
+    flagged_review = False
     for p in pending:
-        score_info = settlement.fetch_score_with_fallback(p)
+        score_info = settlement.fetch_score_with_fallback(p, dry_run=dry_run)
+        if score_info.get("needs_review") and not p.get("needs_review"):
+            p["needs_review"] = True
+            flagged_review = True
+            continue
         if not score_info.get("completed"):
             continue
         open_odds = float(p.get("open_odds") or p.get("odds_open") or p.get("odds") or 1.80)
@@ -388,7 +516,11 @@ def settle_pending(dry_run: bool = False) -> tuple:
         p["_xg_summary"] = learning_engine.compute_boxscore_xg_summary(p["sport"], score_info.get("boxscore") or {})
         settled.append(p)
 
-    if not settled or dry_run:
+    if not settled:
+        if flagged_review and not dry_run:
+            save_site_data(site_data)
+        return [], None
+    if dry_run:
         for p in settled:
             p.pop("_xg_summary", None)
         return settled, None
