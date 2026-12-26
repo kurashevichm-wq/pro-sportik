@@ -22,12 +22,13 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 from config import (
-    CREDIT_BUDGET_FILE, DISCOVERY_TARGET_ACTIVE_LEAGUES, DISCOVERY_THROTTLE_SEC,
-    EURO_HOCKEY_MAX_SPREAD_PCT, EXCLUDED_EXCHANGES, HOCKEY_INCL_OT_KEYS, HOCKEY_REG_ONLY_BOOKS,
-    LEAGUE_META, LEAGUE_ROTATION_FILE, MAX_DAILY_CREDITS, MAX_LEAGUES_PER_DAY, MAX_QUOTE_AGE_HOURS,
-    MIN_BOOKS_PER_OUTCOME, MSK, ODDS_MARKETS_ECONOMY, ODDS_MARKETS_STAGE1, ODDS_REGION,
+    CREDIT_BUDGET_FILE, DENSE_LEAGUE_MIN_MATCHES, DISCOVERY_TARGET_ACTIVE_LEAGUES,
+    DISCOVERY_THROTTLE_SEC, EURO_HOCKEY_MAX_SPREAD_PCT, EXCLUDED_EXCHANGES, HOCKEY_INCL_OT_KEYS,
+    HOCKEY_REG_ONLY_BOOKS, LEAGUE_META, LEAGUE_ROTATION_FILE, MAX_DAILY_CREDITS,
+    MAX_LEAGUES_PER_DAY, MAX_PINNACLE_EDGE_PCT, MAX_QUOTE_AGE_HOURS, MIN_BOOKS_PER_OUTCOME,
+    MIN_CLEAN_SOFT_BOOKS_WITH_PIN, MSK, ODDS_MARKETS_ECONOMY, ODDS_MARKETS_STAGE1, ODDS_REGION,
     ODDS_THROTTLE_SEC, SACRED_CREDIT_RESERVE, SNAP_DIR, SNAPSHOT_KEEP_DAYS,
-    STAGE1_WARMUP_SLEEP_SEC, WINDOW_MAX_HOURS, WINDOW_MIN_HOURS,
+    STAGE1_WARMUP_SLEEP_SEC, STAGE2_TOP_EVENTS, WINDOW_MAX_HOURS, WINDOW_MIN_HOURS,
 )
 
 log = logging.getLogger("odds")
@@ -376,28 +377,43 @@ def discover_active_leagues(now_utc: datetime, rot: dict, budget: dict, dry_run:
 
 
 def _select_rotated_leagues(active: list, rot: dict, max_leagues: int) -> list:
-    """Alternates top leagues and lower divisions using least-recently-checked rotation."""
+    """
+    Alternates top leagues and lower divisions using least-recently-checked rotation,
+    strictly prioritizing dense leagues (>= DENSE_LEAGUE_MIN_MATCHES=4 matches in sliding window).
+    Sparse leagues (1-3 matches, e.g. A-League) are only used if there aren't enough dense leagues.
+    """
     if not active:
         return []
 
     def sort_key(lg: dict):
         last = rot.get(lg["sport_key"], "2000-01-01")
-        return (last, -lg["upcoming_count"])
+        return (last, -lg.get("upcoming_count", 0))
 
-    tops = sorted([a for a in active if a["tier"] == "top"], key=sort_key)
-    lowers = sorted([a for a in active if a["tier"] != "top"], key=sort_key)
+    def pick_balanced(pool: list, already: list, limit: int) -> list:
+        selected = list(already)
+        seen = {s["sport_key"] for s in selected}
+        tops = sorted([a for a in pool if a["tier"] == "top"], key=sort_key)
+        lowers = sorted([a for a in pool if a["tier"] != "top"], key=sort_key)
 
-    selected = []
-    hockey = [a for a in (tops + lowers) if a["sport"] == "Хоккей"]
-    football_top = [a for a in tops if a["sport"] == "Футбол"]
-    football_low = [a for a in lowers if a["sport"] == "Футбол"]
+        hockey = [a for a in (tops + lowers) if a["sport"] == "Хоккей"]
+        football_top = [a for a in tops if a["sport"] == "Футбол"]
+        football_low = [a for a in lowers if a["sport"] == "Футбол"]
 
-    for bucket in (football_top[:1], hockey[:1], football_low[:1], football_top[1:], football_low[1:], hockey[1:]):
-        for item in bucket:
-            if len(selected) >= max_leagues:
-                break
-            if item["sport_key"] not in {s["sport_key"] for s in selected}:
-                selected.append(item)
+        for bucket in (football_top[:1], hockey[:1], football_low[:1], football_top[1:], football_low[1:], hockey[1:]):
+            for item in bucket:
+                if len(selected) >= limit:
+                    return selected
+                if item["sport_key"] not in seen:
+                    selected.append(item)
+                    seen.add(item["sport_key"])
+        return selected
+
+    dense = [a for a in active if a.get("upcoming_count", 0) >= DENSE_LEAGUE_MIN_MATCHES]
+    sparse = [a for a in active if a.get("upcoming_count", 0) < DENSE_LEAGUE_MIN_MATCHES]
+
+    selected = pick_balanced(dense, [], max_leagues)
+    if len(selected) < max_leagues and sparse:
+        selected = pick_balanced(sparse, selected, max_leagues)
     return selected[:max_leagues]
 
 
@@ -498,6 +514,63 @@ def _is_fresh_quote(last_update_str: str, now_utc: datetime) -> bool:
         return True
 
 
+def _matches_book_blacklist(bm_key: str, bm_title: str, blacklist: set) -> bool:
+    k = (bm_key or "").strip().lower()
+    t = (bm_title or "").strip().lower()
+    if k in blacklist or t in blacklist:
+        return True
+    for tok in blacklist:
+        if len(tok) >= 4 and (tok in k or tok in t):
+            return True
+    return False
+
+
+def _no_vig_fair_local(prices: dict) -> dict:
+    valid = {k: float(v) for k, v in (prices or {}).items() if v and float(v) > 1.01}
+    if len(valid) < 2:
+        return {}
+    inv = {k: 1.0 / v for k, v in valid.items()}
+    overround = sum(inv.values())
+    if overround <= 0:
+        return {}
+    return {k: round(overround / imp, 3) for k, imp in inv.items()}
+
+
+def _detect_reg_only_hockey_books(bookmakers: list) -> set:
+    """
+    Auto-detects 60-minute regulation hockey bookmakers on an incl_ot match:
+      - If a bookmaker's `h2h` market has 3 outcomes (includes Draw) OR
+        2-outcome implied sum (1/p1 + 1/p2) < 1.005 -> marks it as 60-min regulation book
+        and excludes it from ALL markets (h2h, totals, spreads, team_totals) of this match.
+      - Also applies fallback `HOCKEY_REG_ONLY_BOOKS` (checked against both key and title).
+    """
+    reg_books = set()
+    for bm in bookmakers:
+        bm_key = str(bm.get("key", "")).lower()
+        bm_title = str(bm.get("title", bm_key))
+        if bm_key == "pinnacle":
+            continue
+        if _matches_book_blacklist(bm_key, bm_title, HOCKEY_REG_ONLY_BOOKS):
+            reg_books.add(bm_key)
+            continue
+        for mk in bm.get("markets", []):
+            if mk.get("key") != "h2h":
+                continue
+            outcomes = mk.get("outcomes") or []
+            names_low = [str(o.get("name", "")).lower() for o in outcomes]
+            if len(outcomes) >= 3 or "draw" in names_low:
+                reg_books.add(bm_key)
+                break
+            if len(outcomes) == 2:
+                prices = [float(o.get("price", 0) or 0) for o in outcomes]
+                if all(p > 1.01 for p in prices):
+                    inv_sum = (1.0 / prices[0]) + (1.0 / prices[1])
+                    if inv_sum < 1.005:
+                        reg_books.add(bm_key)
+                        break
+    return reg_books
+
+
 def _extract_market_groups(
     bookmakers: list,
     home: str,
@@ -507,25 +580,29 @@ def _extract_market_groups(
 ) -> dict:
     """
     Extracts grouped odds across bookmakers:
-      - Filters out betting exchanges and stale quotes (>6h).
-      - North America hockey (`is_hockey_incl_ot=True`): drops 60-min EU books (`HOCKEY_REG_ONLY_BOOKS`).
-      - European hockey (`is_euro_hockey=True`): keeps EU/Nordic books!
-        * For `totals`/`spreads`/`team_totals`, rejects the entire market group if cross-bookmaker
-          divergence on any outcome exceeds EURO_HOCKEY_MAX_SPREAD_PCT (12%) -> indicates 60m vs OT mismatch.
+      - Filters out betting exchanges & offshore books by BOTH `key` and `title.lower()`, plus stale quotes (>6h).
+      - North America hockey (`is_hockey_incl_ot=True`): auto-detects & excludes 60-min books (3-way h2h or
+        sum(1/p) < 1.005 + fallback list) from ALL markets of this match.
+      - European hockey (`is_euro_hockey=True`): keeps EU/Nordic books; rejects totals/spreads if cross-book
+        divergence > EURO_HOCKEY_MAX_SPREAD_PCT (12%).
+      - Per-book outlier scrubbing BEFORE median: when Pinnacle fair odds exist, drops individual books
+        exceeding `pinnacle_fair * 1.10` instead of destroying the entire market due to 1-2 rogue feeds.
+      - Keeps compact `clean_soft_prices` and `soft_counts` per outcome.
     """
     now_utc = datetime.now(timezone.utc)
+    reg_only_detected = _detect_reg_only_hockey_books(bookmakers) if is_hockey_incl_ot else set()
+
     raw_groups = {}
     for bm in bookmakers:
         bm_key = str(bm.get("key", "")).lower()
         bm_title = str(bm.get("title", bm_key))
-        if bm_key in EXCLUDED_EXCHANGES:
+        if _matches_book_blacklist(bm_key, bm_title, EXCLUDED_EXCHANGES):
             continue
         is_pin = bm_key == "pinnacle"
+        if is_hockey_incl_ot and not is_pin and bm_key in reg_only_detected:
+            continue
         for mk in bm.get("markets", []):
             mkey = mk.get("key", "")
-            # Drop 60-min EU regulation hockey books ONLY for North American incl_ot leagues
-            if is_hockey_incl_ot and not is_pin and mkey in ("h2h", "totals", "spreads", "team_totals") and bm_key in HOCKEY_REG_ONLY_BOOKS:
-                continue
             upd = mk.get("last_update") or bm.get("last_update") or ""
             if not _is_fresh_quote(upd, now_utc):
                 continue
@@ -536,7 +613,10 @@ def _extract_market_groups(
                 grp_key, label = _format_market_outcome(mkey, oc, home, away)
                 if not grp_key or not label:
                     continue
-                g = raw_groups.setdefault(grp_key, {"market_key": mkey, "pinnacle": {}, "soft": {}, "all_books": set(), "all_prices": {}})
+                g = raw_groups.setdefault(
+                    grp_key,
+                    {"market_key": mkey, "pinnacle": {}, "soft": {}, "all_books": set(), "all_prices": {}},
+                )
                 g["all_books"].add(bm_key)
                 g["all_prices"].setdefault(label, []).append(price)
                 if is_pin:
@@ -566,17 +646,31 @@ def _extract_market_groups(
             if diverged:
                 continue
 
-        soft_best, soft_med, soft_books = {}, {}, {}
+        pin_fair = _no_vig_fair_local(g["pinnacle"])
+        soft_best, soft_med, soft_books, soft_counts, clean_prices = {}, {}, {}, {}, {}
+
         for lbl, entries in g["soft"].items():
-            # Require >= MIN_BOOKS_PER_OUTCOME (3) distinct bookmakers quoting this exact line & outcome
-            total_books_for_lbl = len(g["all_prices"].get(lbl, []))
-            if total_books_for_lbl < MIN_BOOKS_PER_OUTCOME:
+            has_pin_lbl = lbl in pin_fair and pin_fair[lbl] > 1.01
+            # Scrub individual rogue bookmakers (> +10% above Pinnacle fair) BEFORE computing median/working price
+            if has_pin_lbl:
+                cap_price = pin_fair[lbl] * (1.0 + MAX_PINNACLE_EDGE_PCT / 100.0)
+                clean_entries = [(pr, bk) for pr, bk in entries if pr <= cap_price]
+            else:
+                clean_entries = list(entries)
+
+            # Liquidity gate: >= 2 clean soft books when paired with Pinnacle (>=3 total), else >= 3 clean soft books
+            min_soft_req = MIN_CLEAN_SOFT_BOOKS_WITH_PIN if has_pin_lbl else MIN_BOOKS_PER_OUTCOME
+            if len(clean_entries) < min_soft_req:
                 continue
-            w_pr, m_pr, w_bk = _soft_top3_median_and_median(entries)
+
+            w_pr, m_pr, w_bk = _soft_top3_median_and_median(clean_entries)
             if w_pr:
                 soft_best[lbl] = w_pr
                 soft_med[lbl] = m_pr
                 soft_books[lbl] = w_bk
+                soft_counts[lbl] = len(clean_entries)
+                clean_prices[lbl] = {bk: round(pr, 2) for pr, bk in sorted(clean_entries, key=lambda x: x[0], reverse=True)[:8]}
+
         if not soft_best and not g["pinnacle"]:
             continue
         cleaned[gkey] = {
@@ -585,6 +679,8 @@ def _extract_market_groups(
             "soft_best": soft_best,
             "soft_books": soft_books,
             "soft_median": soft_med,
+            "soft_counts": soft_counts,
+            "clean_soft_prices": clean_prices,
             "books_count": len(g["all_books"]),
         }
     return cleaned
@@ -834,19 +930,22 @@ def get_daily_snapshot(dry_run: bool = False) -> dict:
     return snap
 
 
-def fetch_stage2_extended_markets(top_events: list, dry_run: bool = False) -> int:
+def fetch_stage2_extended_markets(top_events: list, dry_run: bool = False, snap: dict = None) -> tuple:
     """
-    Stage 2 credit-saving funnel:
-    Fetches targeted extended markets ONLY for top 2 promising matches within dynamic daily budget
-    and respecting the 30-credit sacred reserve.
-    Returns real credits spent in Stage 2 (from `x-requests-last`).
+    Stage 2 credit-saving funnel (v2.1.1):
+      - Drops redundant `double_chance` (duplicates +0.5 spread from Stage 1).
+      - Requests ONLY `btts,team_totals` (2 cr, football) or `team_totals` (1 cr, hockey)
+        for max STAGE2_TOP_EVENTS (1) best match of the day, if daily budget permits.
+      - Persists merged Stage 2 markets & updated credits_remaining back to today's snapshot file.
+    Returns (credits_spent_stage2, latest_credits_remaining).
     """
     budget = _load_budget()
     spent = 0
+    merged_any = False
 
-    for ev in top_events:
+    for ev in top_events[:STAGE2_TOP_EVENTS]:
         if ev["sport"] == "Футбол":
-            market_sets = [("btts,team_totals,double_chance", 3), ("btts,team_totals", 2)]
+            market_sets = [("btts,team_totals", 2)]
         else:
             market_sets = [("team_totals", 1)]
 
@@ -860,7 +959,7 @@ def fetch_stage2_extended_markets(top_events: list, dry_run: bool = False) -> in
                     "Stage 2 skipped for %s (budget spent=%d, rem=%s).",
                     ev["home"], budget.get("spent_today", 0), budget.get("credits_remaining"),
                 )
-                return spent
+                return spent, budget.get("credits_remaining")
 
             resp, actual_cost, hit_ooc = odds_api_get(
                 EVENT_ODDS_URL.format(key=ev["sport_key"], event_id=ev["event_id"]),
@@ -877,12 +976,8 @@ def fetch_stage2_extended_markets(top_events: list, dry_run: bool = False) -> in
             )
             spent += actual_cost
             if hit_ooc:
-                return spent
-            if resp is None:
-                break
-            if resp.status_code == 422:
-                continue
-            if resp.status_code != 200:
+                return spent, budget.get("credits_remaining")
+            if resp is None or resp.status_code != 200:
                 break
 
             try:
@@ -896,10 +991,26 @@ def fetch_stage2_extended_markets(top_events: list, dry_run: bool = False) -> in
                 is_euro_hockey=is_euro_hockey,
             )
             ev.setdefault("market_groups", {}).update(ext_groups)
+            merged_any = True
             log.info(
                 "Stage 2 extended markets merged for %s vs %s: %d groups (%d real credits).",
                 ev["home"], ev["away"], len(ext_groups), actual_cost,
             )
             break
 
-    return spent
+    rem_after = budget.get("credits_remaining")
+    if snap is not None:
+        snap["credits_spent_stage2"] = int(snap.get("credits_spent_stage2", 0)) + spent
+        if rem_after is not None:
+            snap["credits_remaining"] = rem_after
+        if not dry_run and (merged_any or spent > 0) and snap.get("date"):
+            try:
+                SNAP_DIR.mkdir(parents=True, exist_ok=True)
+                target = snapshot_path(snap["date"])
+                tmp = target.with_suffix(".json.tmp")
+                tmp.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+                os.replace(tmp, target)
+            except OSError as exc:
+                log.warning("Failed to persist Stage 2 markets into snapshot: %s", exc)
+
+    return spent, rem_after

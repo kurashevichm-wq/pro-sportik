@@ -214,9 +214,11 @@ def evaluate_segment_policy(league: str, market: str, odds: float, triggers: lis
         seg = segments.get(k)
         if not seg:
             continue
-        if seg.get("status") == "PAUSED":
+        st = seg.get("status", "NEUTRAL_LEARNING")
+        if st == "PAUSED":
             paused_reasons.append(f"{k} (ROI {seg.get('roi_pct')}%, CLV {seg.get('avg_clv_pct')}%)")
-        req_edge = max(req_edge, float(seg.get("required_edge_pct", MIN_MATH_EDGE_PCT)))
+        if st in ("PENALIZED", "PAUSED"):
+            req_edge = max(req_edge, float(seg.get("required_edge_pct", MIN_MATH_EDGE_PCT)))
         mult *= float(seg.get("priority_weight", 1.0))
 
     return {

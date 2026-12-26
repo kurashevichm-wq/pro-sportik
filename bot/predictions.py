@@ -176,7 +176,13 @@ def _format_picks_post(picks: list) -> str:
         scope_label = SCOPE_LABELS.get(p.get("time_scope", "regular_time"), p.get("time_scope", "Основное время"))
         sharp = p.get("sharp_odds")
         fair = p.get("fair_odds")
-        if sharp:
+        ewma_e = p.get("ewma_edge_pct")
+        if sharp and p.get("selection_path") == "B" and ewma_e is not None:
+            math_line = (
+                f"\n📐 Линия Pinnacle: <b>{float(sharp):.2f}</b> (справедливый кэф <b>{float(fair):.2f}</b>, "
+                f"Pin <b>+{float(p.get('math_edge_pct', 0)):.1f}%</b> · EWMA <b>+{float(ewma_e):.1f}%</b>)"
+            )
+        elif sharp:
             math_line = f"\n📐 Линия Pinnacle: <b>{float(sharp):.2f}</b> (справедливый кэф <b>{float(fair):.2f}</b>, перевес <b>+{float(p.get('math_edge_pct', 0)):.1f}%</b>)"
         elif fair:
             math_line = f"\n📐 Модель EWMA + рынок: справедливый кэф <b>{float(fair):.2f}</b> (перевес <b>+{float(p.get('math_edge_pct', 0)):.1f}%</b>)"
@@ -303,7 +309,7 @@ def select_daily_picks(force: bool = False, dry_run: bool = False) -> tuple:
     lessons = learning_engine.load_lessons()
 
     shortlist, stage2_credits = math_model.build_value_shortlist(
-        snap.get("events", []), lessons, max_items=SHORTLIST_SIZE, dry_run=dry_run
+        snap.get("events", []), lessons, max_items=SHORTLIST_SIZE, dry_run=dry_run, snap=snap
     )
     run_stats = {
         "active_leagues_discovered": snap.get("active_leagues_discovered", 0),
@@ -420,6 +426,7 @@ def select_daily_picks(force: bool = False, dry_run: bool = False) -> tuple:
             "market": market,
             "market_key": m_info["market_key"],
             "market_type": m_info["market_type"],
+            "selection_path": m_info.get("selection_path", "A"),
             "time_scope": time_scope_code,
             "odds_bucket": learning_engine.classify_odds_bucket(real_odds),
             "odds": real_odds,
@@ -430,6 +437,7 @@ def select_daily_picks(force: bool = False, dry_run: bool = False) -> tuple:
             "fair_odds": m_info["fair_odds"],
             "math_prob": m_info["effective_prob"],
             "math_edge_pct": m_info["edge_pct"],
+            "ewma_edge_pct": m_info.get("ewma_edge_pct"),
             "expected_total": src["math_summary"]["expected_total"],
             "close_odds": None,
             "odds_close": None,

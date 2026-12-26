@@ -121,29 +121,40 @@ PICKS_PER_DAY = 2
 ODDS_WORKING_MIN = 1.65
 ODDS_HARD_MIN = 1.65
 ODDS_CANDIDATE_MAX = 2.40
-PINNACLE_MIN_EDGE_PCT = 3.5     # minimum edge vs Pinnacle no-vig fair probability (%)
-MAX_PINNACLE_EDGE_PCT = 10.0    # hard anomaly cap: > +10% vs sharp Pinnacle = likely rules/feed mismatch -> REJECT
-FALLBACK_MIN_EDGE_PCT = 5.5     # stricter threshold when Pinnacle is absent (lower leagues)
-MAX_EWMA_EDGE_PCT = 14.0        # hard anomaly cap for EWMA fallback in lower leagues
+PINNACLE_MIN_EDGE_PCT = 1.5     # base minimum edge vs Pinnacle no-vig (top leagues)
+PINNACLE_MIN_EDGE_TOP_PCT = 1.5 # Path A threshold for Tier-1 / top leagues (%)
+PINNACLE_MIN_EDGE_LOWER_PCT = 2.5  # Path A threshold for lower leagues (%)
+MAX_PINNACLE_EDGE_PCT = 10.0    # hard anomaly cap: > +10% vs sharp Pinnacle -> REJECT
+PATH_B_MIN_EWMA_EDGE_PCT = 5.0  # Path B: Pinnacle >= 0% AND independent EWMA >= +5.0%
+PATH_B_MAX_EWMA_EDGE_PCT = 12.0 # Path B: upper EWMA anomaly cap
+PATH_C_MIN_CLEAN_BOOKS = 5      # Path C: liquid markets without Pinnacle require >= 5 clean books
+PATH_C_MIN_EDGE_PCT = 4.5       # Path C: EWMA + no-vig market median min edge (%)
+PATH_C_MAX_EDGE_PCT = 12.0      # Path C: upper EWMA + market anomaly cap (%)
+FALLBACK_MIN_EDGE_PCT = 4.5     # alias for backward compatibility
+MAX_EWMA_EDGE_PCT = 12.0        # hard anomaly cap for EWMA
 MAX_EWMA_EDGE_TOP_PCT = 10.0    # hard anomaly cap for EWMA in top leagues
-MIN_MATH_EDGE_PCT = 3.5
+MIN_MATH_EDGE_PCT = 1.5
 PENALIZED_MATH_EDGE_PCT = 7.5   # raised threshold for negative-ROI & negative-CLV segments
-MIN_EXPECTED_VALUE = 1.035
+MIN_EXPECTED_VALUE = 1.015
 MIN_BOOKMAKERS = 3
-MIN_BOOKS_PER_OUTCOME = 3       # require >= 3 distinct bookmakers on exact line & outcome
+MIN_BOOKS_PER_OUTCOME = 3       # require >= 3 distinct bookmakers when Pinnacle is absent
+MIN_CLEAN_SOFT_BOOKS_WITH_PIN = 2  # Path A/B: >= 2 clean soft books + Pinnacle (>= 3 total)
 SHORTLIST_SIZE = 8
-STAGE2_TOP_EVENTS = 2           # targeted per-event extended markets for top 2-3 matches
+STAGE2_TOP_EVENTS = 1           # targeted per-event extended markets for max 1 best match/day
 
-# Exclude thin-liquidity betting exchanges, small offshore books, and stale quotes (> 6h)
+# Exclude thin-liquidity betting exchanges, small offshore books (checked against BOTH key & title.lower())
 EXCLUDED_EXCHANGES = {
-    "betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au",
+    "betfair_ex_eu", "betfair_ex_uk", "betfair_ex_au", "betfair",
     "matchbook", "smarkets", "betdaq", "sporttrade",
-    "betanything", "mybookieag", "lowvig", "betonlineag",
+    "betanything", "betanysports", "gtbets", "mybookieag", "mybookie", "lowvig", "betonlineag", "betonline",
 }
-# EU/Nordic books that quote NHL totals/spreads on 60-min regulation time (incompatible with Pinnacle incl_ot)
+# Fallback list of EU/Nordic 60-min regulation hockey books (in addition to auto-detection via 3-way h2h / overround < 1.005)
 HOCKEY_REG_ONLY_BOOKS = {
-    "unibet_se", "unibet_nl", "unibet_eu", "leovegas_se", "leovegas",
-    "onexbet", "marathonbet", "coolbet", "tipico_de", "nordicbet", "betsson",
+    "codere", "codere_it", "betclic", "betclic_fr", "winamax", "winamax_de", "winamax_fr",
+    "parionssport", "parionssport_fr", "pmu", "pmu_fr",
+    "unibet", "unibet_se", "unibet_nl", "unibet_eu", "leovegas", "leovegas_se",
+    "onexbet", "1xbet", "marathonbet", "marathon bet", "coolbet", "tipico", "tipico_de",
+    "nordicbet", "betsson",
 }
 MAX_QUOTE_AGE_HOURS = 6.0
 
@@ -154,7 +165,8 @@ ODDS_REGION = "eu"
 ODDS_MARKETS_STAGE1 = "h2h,spreads,totals"  # 3 credits per league
 ODDS_MARKETS_ECONOMY = "totals"             # 1 credit per league if credits low
 MAX_DAILY_CREDITS = 15                      # hard ceiling per day (dynamic budget computes <= 15)
-MAX_LEAGUES_PER_DAY = 3                     # 3 leagues x 3 cr = 9 cr + up to 4-6 cr extended/CLV
+MAX_LEAGUES_PER_DAY = 4                     # 4 dense leagues x 3 cr = 12 cr + up to 2-3 cr Stage 2 / CLV
+DENSE_LEAGUE_MIN_MATCHES = 4                # prioritize leagues with >= 4 matches in sliding window
 SACRED_CREDIT_RESERVE = 30                  # untouched reserve for CLV & /scores settlement ONLY
 LOW_CREDIT_FLOOR = 30                       # alias for backward compatibility
 DISCOVERY_TARGET_ACTIVE_LEAGUES = 6         # stop 0-credit /events scan once 6 active leagues found

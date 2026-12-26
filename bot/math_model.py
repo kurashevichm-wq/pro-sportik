@@ -20,8 +20,10 @@ import espn
 import learning_engine
 import odds_snapshot
 from config import (
-    FALLBACK_MIN_EDGE_PCT, MAX_EWMA_EDGE_PCT, MAX_EWMA_EDGE_TOP_PCT, MAX_PINNACLE_EDGE_PCT, MSK,
-    ODDS_CANDIDATE_MAX, ODDS_HARD_MIN, PINNACLE_MIN_EDGE_PCT, STATS_CACHE_DIR,
+    MAX_PINNACLE_EDGE_PCT, MIN_CLEAN_SOFT_BOOKS_WITH_PIN, MSK, ODDS_CANDIDATE_MAX, ODDS_HARD_MIN,
+    PATH_B_MAX_EWMA_EDGE_PCT, PATH_B_MIN_EWMA_EDGE_PCT, PATH_C_MAX_EDGE_PCT,
+    PATH_C_MIN_CLEAN_BOOKS, PATH_C_MIN_EDGE_PCT, PINNACLE_MIN_EDGE_LOWER_PCT,
+    PINNACLE_MIN_EDGE_TOP_PCT, STAGE2_TOP_EVENTS, STATS_CACHE_DIR,
 )
 
 log = logging.getLogger("math_model")
@@ -306,24 +308,27 @@ def _early_snapshot_odds(event_id: str, group_key: str, label: str, prev_snaps: 
 
 def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list) -> dict:
     """
-    Scores ALL markets of an event (totals, spreads, h2h, btts, team_totals, double_chance):
-      - Primary benchmark: Pinnacle no-vig fair odds (requires Value >= +3.5% at soft EU bookmakers)
-      - Fallback without Pinnacle: 50% EWMA Poisson + 50% no-vig EU median (requires stricter >= +5.5%)
-      - Strict corridor: 1.65 <= book_odds <= 2.40
+    Three honest value selection paths (v2.1.1 — NEVER bet negatively against Pinnacle!):
+      - Path A (`pinnacle_no_vig`): Pinnacle pair + >=2 clean soft books, edge >= +1.5% (top) / +2.5% (lower), cap <= +10.0%.
+      - Path B (`pinnacle_confirmed_ewma`): Pinnacle pair + >=2 clean soft books, soft >= Pinnacle fair (edge >= 0.0% <= +10.0%)
+        AND independent EWMA model edge in [+5.0% .. +12.0%] in the same direction.
+      - Path C (`ewma_market_liquid`): markets without Pinnacle pair (Stage 2 btts/team_totals, 13-book totals:2.5, lower leagues)
+        ONLY when >= 5 clean soft books quote that exact line & outcome, EWMA + no-vig median edge in [+4.5% .. +12.0%].
     """
     results = {}
     market_groups = ev.get("market_groups") or {}
-    # If Pinnacle covers this match (e.g. EPL/top leagues), forbid falling back to EWMA on exotic lines lacking Pinnacle
-    event_has_pinnacle = any(bool(g.get("pinnacle")) for g in market_groups.values())
     is_top_tier = ev.get("tier") == "top"
+    has_real_team_stats = bool(ev.get("_has_team_stats", True))
 
     for gkey, grp in market_groups.items():
-        pin_fair = no_vig_fair_odds(grp.get("pinnacle") or {})
-        med_fair = no_vig_fair_odds(grp.get("soft_median") or {})
+        pin_raw = grp.get("pinnacle") or {}
+        pin_fair = no_vig_fair_odds(pin_raw)
         soft_best = grp.get("soft_best") or {}
         soft_books = grp.get("soft_books") or {}
         soft_med = grp.get("soft_median") or {}
-        pin_raw = grp.get("pinnacle") or {}
+        med_fair = no_vig_fair_odds(soft_med)
+        soft_counts = grp.get("soft_counts") or {}
+        grp_books_count = int(grp.get("books_count", 0) or 0)
 
         for label, b_odds in soft_best.items():
             b_odds = float(b_odds)
@@ -331,54 +336,96 @@ def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list)
                 continue
 
             has_pinnacle = label in pin_fair and pin_fair[label] > 1.01
+            # Clean soft bookmaker count for this exact outcome (backward-compatible with older snapshots)
+            if label in soft_counts:
+                soft_cnt = int(soft_counts[label])
+            else:
+                soft_cnt = max(0, grp_books_count - (1 if label in pin_raw else 0))
+
             p_fair_poisson = poisson_fair_odds_for_label(mat, label, ev["sport"], ev["time_scope"]) if mat else 0.0
 
-            if has_pinnacle:
-                fair_odds = pin_fair[label]
-                sharp_odds = pin_raw.get(label)
-                min_edge = PINNACLE_MIN_EDGE_PCT
-                source_tag = "pinnacle_no_vig"
-            else:
-                if event_has_pinnacle or is_top_tier:
-                    continue
-                # Blend EWMA Poisson with no-vig market median (only when Pinnacle is absent from the match)
-                m_f = med_fair.get(label, 0.0)
-                if p_fair_poisson > 1.01 and m_f > 1.01:
-                    fair_odds = round(1.0 / (0.50 * (1.0 / p_fair_poisson) + 0.50 * (1.0 / m_f)), 3)
-                elif p_fair_poisson > 1.01:
-                    fair_odds = p_fair_poisson
-                else:
-                    continue
-                sharp_odds = None
-                min_edge = FALLBACK_MIN_EDGE_PCT
-                source_tag = "ewma_poisson_market_blend"
-
-            if b_odds <= fair_odds:
-                continue
-
-            edge_pct = round(((b_odds / fair_odds) - 1.0) * 100.0, 2)
-
-            # Hard anomaly guard for BOTH Pinnacle (> +10%) and EWMA (> +14% lower / > +10% top)
-            if has_pinnacle and edge_pct > MAX_PINNACLE_EDGE_PCT:
-                log.info(
-                    "Anomaly filter rejected %s %s: soft %.2f (%s) vs Pinnacle fair %.2f (edge +%.1f%% > %.1f%%)",
-                    ev["home"], label, b_odds, soft_books.get(label, "?"), fair_odds, edge_pct, MAX_PINNACLE_EDGE_PCT,
-                )
-                continue
-            if not has_pinnacle:
-                ewma_cap = MAX_EWMA_EDGE_TOP_PCT if is_top_tier else MAX_EWMA_EDGE_PCT
-                if edge_pct > ewma_cap:
-                    log.info(
-                        "EWMA anomaly filter rejected %s %s: soft %.2f (%s) vs EWMA fair %.2f (edge +%.1f%% > %.1f%%)",
-                        ev["home"], label, b_odds, soft_books.get(label, "?"), fair_odds, edge_pct, ewma_cap,
-                    )
-                    continue
-
-            # Dropping-odds line-movement bonus if earlier snapshot exists
             early_o = _early_snapshot_odds(ev["event_id"], gkey, label, prev_snaps)
             cur_med = float(soft_med.get(label) or b_odds)
             drop_pct = round(((early_o / cur_med) - 1.0) * 100.0, 2) if (early_o and cur_med > 1.0) else 0.0
-            effective_edge = edge_pct + (min(2.0, drop_pct * 0.4) if drop_pct >= 2.0 else 0.0)
+            drop_bonus = min(1.5, drop_pct * 0.35) if drop_pct >= 2.0 else 0.0
+
+            selection_path = None
+            source_tag = None
+            fair_odds = None
+            sharp_odds = None
+            edge_pct = 0.0
+            ewma_edge_pct = None
+            min_edge_req = 0.0
+
+            if has_pinnacle:
+                if soft_cnt < MIN_CLEAN_SOFT_BOOKS_WITH_PIN:
+                    continue
+                pin_f = pin_fair[label]
+                sharp_odds = pin_raw.get(label)
+                edge_pin = round(((b_odds / pin_f) - 1.0) * 100.0, 2)
+
+                # Hard anomaly guard against Pinnacle (> +10%)
+                if edge_pin > MAX_PINNACLE_EDGE_PCT:
+                    log.info(
+                        "Anomaly filter rejected %s %s: soft %.2f (%s) vs Pinnacle fair %.2f (edge +%.1f%% > %.1f%%)",
+                        ev["home"], label, b_odds, soft_books.get(label, "?"), pin_f, edge_pin, MAX_PINNACLE_EDGE_PCT,
+                    )
+                    continue
+
+                # NEVER bet negatively against sharp Pinnacle no-vig!
+                if edge_pin < 0.0:
+                    continue
+
+                min_edge_a = PINNACLE_MIN_EDGE_TOP_PCT if is_top_tier else PINNACLE_MIN_EDGE_LOWER_PCT
+                if (edge_pin + drop_bonus) >= min_edge_a:
+                    selection_path = "A"
+                    source_tag = "pinnacle_no_vig"
+                    fair_odds = pin_f
+                    edge_pct = edge_pin
+                    min_edge_req = min_edge_a
+                elif has_real_team_stats and p_fair_poisson > 1.01:
+                    # Path B: Pinnacle confirmed (edge >= 0.0%) + independent EWMA in [+5.0% .. +12.0%]
+                    e_ewma = round(((b_odds / p_fair_poisson) - 1.0) * 100.0, 2)
+                    if PATH_B_MIN_EWMA_EDGE_PCT <= e_ewma <= PATH_B_MAX_EWMA_EDGE_PCT:
+                        selection_path = "B"
+                        source_tag = "pinnacle_confirmed_ewma"
+                        fair_odds = pin_f
+                        edge_pct = edge_pin
+                        ewma_edge_pct = e_ewma
+                        min_edge_req = 0.0
+                    elif e_ewma > PATH_B_MAX_EWMA_EDGE_PCT:
+                        log.info(
+                            "Path B EWMA anomaly rejected %s %s: EWMA edge +%.1f%% > %.1f%%",
+                            ev["home"], label, e_ewma, PATH_B_MAX_EWMA_EDGE_PCT,
+                        )
+                        continue
+            else:
+                # Path C: liquid markets without exact Pinnacle pair require >= 5 clean soft books
+                if soft_cnt < PATH_C_MIN_CLEAN_BOOKS:
+                    continue
+                if not has_real_team_stats or p_fair_poisson <= 1.01:
+                    continue
+                m_f = med_fair.get(label, 0.0)
+                if m_f <= 1.01:
+                    continue
+                fair_c = round(1.0 / (0.50 * (1.0 / p_fair_poisson) + 0.50 * (1.0 / m_f)), 3)
+                edge_c = round(((b_odds / fair_c) - 1.0) * 100.0, 2)
+                if edge_c > PATH_C_MAX_EDGE_PCT:
+                    log.info(
+                        "Path C EWMA anomaly rejected %s %s: soft %.2f (%s) vs fair %.2f (edge +%.1f%% > %.1f%%)",
+                        ev["home"], label, b_odds, soft_books.get(label, "?"), fair_c, edge_c, PATH_C_MAX_EDGE_PCT,
+                    )
+                    continue
+                if (edge_c + drop_bonus) >= PATH_C_MIN_EDGE_PCT:
+                    selection_path = "C"
+                    source_tag = "ewma_market_liquid"
+                    fair_odds = fair_c
+                    edge_pct = edge_c
+                    ewma_edge_pct = round(((b_odds / p_fair_poisson) - 1.0) * 100.0, 2)
+                    min_edge_req = PATH_C_MIN_EDGE_PCT
+
+            if not selection_path:
+                continue
 
             triggers = [source_tag]
             if drop_pct >= 2.5:
@@ -388,8 +435,12 @@ def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list)
             if not policy["allowed"]:
                 continue
 
-            req_edge = max(min_edge, policy["required_edge_pct"])
-            if effective_edge < req_edge:
+            # For penalized segments (after >=15 samples), enforce elevated edge requirement
+            effective_metric = (ewma_edge_pct if selection_path == "B" and ewma_edge_pct is not None else edge_pct) + drop_bonus
+            req_edge = max(min_edge_req, policy["required_edge_pct"])
+            if selection_path != "B" and effective_metric < req_edge:
+                continue
+            if selection_path == "B" and policy["required_edge_pct"] > PATH_B_MIN_EWMA_EDGE_PCT and effective_metric < policy["required_edge_pct"]:
                 continue
 
             ok_ban, _ = learning_engine.check_candidate_against_lessons(ev, label, b_odds, lessons)
@@ -397,21 +448,30 @@ def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list)
                 continue
 
             mtype = learning_engine.classify_market_type(label)
-            # Slight priority boost to non-total statistical/handicap/BTTS/IT markets so bot diversifies nicely
             div_mult = 1.08 if mtype in ("Обе забьют", "Инд. тотал", "Фора", "Двойной шанс") else 1.0
-            weighted_score = round(effective_edge * policy["priority_multiplier"] * div_mult, 2)
+            # Rank Path A highest per edge unit, then Path B synergy, then Path C liquid EWMA
+            if selection_path == "A":
+                score_base = (edge_pct + drop_bonus) * 2.2
+            elif selection_path == "B":
+                score_base = (edge_pct + drop_bonus) * 1.5 + (ewma_edge_pct or 0.0) * 0.45
+            else:
+                score_base = (edge_pct + drop_bonus) * 0.85
+            weighted_score = round(score_base * policy["priority_multiplier"] * div_mult, 2)
 
             results[label] = {
                 "market": label,
                 "market_key": grp["market_key"],
                 "market_type": mtype,
+                "selection_path": selection_path,
                 "book_odds": round(b_odds, 2),
                 "bookmaker": soft_books.get(label, "EU consensus"),
+                "clean_soft_books": soft_cnt,
                 "fair_odds": round(fair_odds, 2),
                 "sharp_odds": round(float(sharp_odds), 2) if sharp_odds else None,
                 "poisson_fair": round(p_fair_poisson, 2) if p_fair_poisson else None,
                 "effective_prob": round(1.0 / fair_odds, 4),
                 "edge_pct": edge_pct,
+                "ewma_edge_pct": ewma_edge_pct,
                 "drop_pct": drop_pct,
                 "source": source_tag,
                 "triggers": triggers,
@@ -422,12 +482,19 @@ def evaluate_event_markets(ev: dict, mat: list, lessons: dict, prev_snaps: list)
     return results
 
 
-def build_value_shortlist(events: list, lessons: dict, max_items: int = 8, dry_run: bool = False) -> tuple:
+def build_value_shortlist(
+    events: list,
+    lessons: dict,
+    max_items: int = 8,
+    dry_run: bool = False,
+    snap: dict = None,
+    skip_stage2: bool = False,
+) -> tuple:
     """
-    Two-stage mathematical shortlist builder:
-      1) Evaluates Stage 1 markets (h2h, spreads, totals) using Pinnacle No-Vig + fixed EWMA Poisson.
-      2) Picks top 2-3 most promising matches and triggers Stage 2 extended markets
-         (btts, team_totals, double_chance for football; team_totals for hockey) within 14-credit budget.
+    Two-stage mathematical shortlist builder (v2.1.1):
+      1) Evaluates Stage 1 markets (h2h, spreads, totals) via Paths A / B / C.
+      2) Picks max STAGE2_TOP_EVENTS (1) best match for targeted Stage 2 (`btts,team_totals` or `team_totals`)
+         within dynamic daily budget, persisting Stage 2 results back into `snap`.
       3) Re-evaluates all markets and returns (shortlist, stage2_credits_spent).
     """
     league_caches = {}
@@ -452,7 +519,6 @@ def build_value_shortlist(events: list, lessons: dict, max_items: int = 8, dry_r
                 profile_map[key] = fut.result()
 
     prev_snaps = odds_snapshot.recent_snapshots(days=2)
-    # Exclude today's snapshot from early-line comparison
     today_iso = datetime.now(MSK).date().isoformat()
     prev_snaps = [s for s in prev_snaps if s.get("date") != today_iso]
 
@@ -464,26 +530,29 @@ def build_value_shortlist(events: list, lessons: dict, max_items: int = 8, dry_r
         lavg = lcache.get("avg_match_goals") or DEFAULT_LEAGUE_GOALS.get(ev["sport"], 2.75)
         hp = profile_map.get((ep, ev["home"])) or _team_profile(ev["sport"], "", ev["home"], {})
         ap = profile_map.get((ep, ev["away"])) or _team_profile(ev["sport"], "", ev["away"], {})
+        ev["_has_team_stats"] = bool(hp.get("found") and ap.get("found"))
         lh, la = project_lambdas(ev["sport"], lavg, hp, ap)
         mat = score_matrix(ev["sport"], lh, la)
         event_mats[ev["event_id"]] = (mat, lavg, lh, la, hp, ap)
 
         scored = evaluate_event_markets(ev, mat, lessons, prev_snaps)
         best_sc = max((m["weighted_score"] for m in scored.values()), default=-1.0)
-        # Also rank matches that have Pinnacle coverage so Stage 2 can inspect BTTS/Team Totals on sharp matches
         has_pin = any(bool(g.get("pinnacle")) for g in (ev.get("market_groups") or {}).values())
         prelim.append((ev, scored, best_sc, has_pin))
 
-    # Stage 2: fetch extended markets (btts, team_totals, double_chance) for top 2 promising matches
-    prelim.sort(key=lambda x: (x[2], 1 if x[3] else 0), reverse=True)
-    stage2_targets = [x[0] for x in prelim[:2]]
-    stage2_credits = odds_snapshot.fetch_stage2_extended_markets(stage2_targets, dry_run=dry_run) if stage2_targets else 0
+    # Stage 2: fetch extended markets (`btts,team_totals` or `team_totals`) for max 1 best match
+    prelim.sort(key=lambda x: (x[2], 1 if x[3] else 0, 1 if x[0].get("_has_team_stats") else 0), reverse=True)
+    stage2_targets = [x[0] for x in prelim[:STAGE2_TOP_EVENTS]]
+    if skip_stage2 or not stage2_targets:
+        stage2_credits = 0
+    else:
+        stage2_credits, _ = odds_snapshot.fetch_stage2_extended_markets(stage2_targets, dry_run=dry_run, snap=snap)
 
-    # Re-score with extended markets included
     value_matches = []
     for ev, _, _, _ in prelim:
         mat, lavg, lh, la, hp, ap = event_mats[ev["event_id"]]
         scored = evaluate_event_markets(ev, mat, lessons, prev_snaps)
+        ev.pop("_has_team_stats", None)
         if not scored:
             continue
         best_sc = max(m["weighted_score"] for m in scored.values())
