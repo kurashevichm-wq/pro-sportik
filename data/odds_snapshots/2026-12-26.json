@@ -1,0 +1,1926 @@
+{
+ "schema_v": 2,
+ "date": "2026-12-26",
+ "fetched_at": "2026-12-26T11:10+03:00",
+ "markets": "h2h,spreads,totals",
+ "region": "eu",
+ "active_leagues_discovered": 6,
+ "discovered_league_names": [
+  "НХЛ [top] (11)",
+  "АПЛ [top] (7)",
+  "Liiga (Финляндия) [lower] (8)",
+  "PWHL [lower] (3)",
+  "SHL (Швеция) [lower] (6)",
+  "A-League [lower] (2)"
+ ],
+ "leagues": [
+  "soccer_epl",
+  "icehockey_nhl",
+  "soccer_australia_aleague"
+ ],
+ "credits_spent_stage1": 9,
+ "credits_remaining": 409,
+ "dynamic_daily_cap": 15,
+ "events": [
+  {
+   "event_id": "9b2b8f1670af8c1e03edf1e9f5e2e2f7",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "tier": "top",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "time_scope": "regular_time",
+   "home": "Aston Villa",
+   "away": "Leeds United",
+   "commence_utc": "2026-12-26T12:30:00+00:00",
+   "commence_time": "2026-12-26T12:30:00+00:00",
+   "kickoff_msk": "26.12 15:30 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.1,
+    "away": 3.38,
+    "draw": 3.5
+   },
+   "totals": {
+    "ТБ (2.5)": 1.8,
+    "ТМ (2.5)": 2.0
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.15,
+      "П2": 3.55,
+      "Х": 3.58
+     },
+     "soft_best": {
+      "П1": 2.18,
+      "П2": 3.55,
+      "Х": 3.7
+     },
+     "soft_books": {
+      "П1": "1xBet",
+      "П2": "Unibet (NL)",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П1": 2.1,
+      "П2": 3.38,
+      "Х": 3.5
+     },
+     "books_count": 21
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.81,
+      "ТМ (2.5)": 2.11
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.85,
+      "ТМ (2.5)": 2.05
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (SE)",
+      "ТМ (2.5)": "Tipico"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.8,
+      "ТМ (2.5)": 2.0
+     },
+     "books_count": 14
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.25)": 1.86,
+      "Ф2 (+0.25)": 2.07
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 2
+    }
+   }
+  },
+  {
+   "event_id": "0b8ecdf8f5e3a8d2aed9fb8c890c0f25",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "tier": "top",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "time_scope": "regular_time",
+   "home": "Tottenham Hotspur",
+   "away": "Bournemouth",
+   "commence_utc": "2026-12-26T15:00:00+00:00",
+   "commence_time": "2026-12-26T15:00:00+00:00",
+   "kickoff_msk": "26.12 18:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 2.24,
+    "away": 3.15,
+    "draw": 3.5
+   },
+   "totals": {
+    "ТБ (2.5)": 1.74,
+    "ТМ (2.5)": 2.08,
+    "ТБ (2.75)": 1.95,
+    "ТМ (2.75)": 1.95
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.23,
+      "П1": 2.32,
+      "Х": 3.52
+     },
+     "soft_best": {
+      "П2": 3.25,
+      "П1": 2.29,
+      "Х": 3.62
+     },
+     "soft_books": {
+      "П2": "Unibet (NL)",
+      "П1": "Coolbet",
+      "Х": "Marathon Bet"
+     },
+     "soft_median": {
+      "П2": 3.15,
+      "П1": 2.24,
+      "Х": 3.5
+     },
+     "books_count": 21
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.78,
+      "ТМ (2.5)": 2.16
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Marathon Bet",
+      "ТМ (2.5)": "BetAnything"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.74,
+      "ТМ (2.5)": 2.08
+     },
+     "books_count": 13
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.25)": 1.92,
+      "Ф1 (-0.25)": 2.0
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.95,
+      "ТМ (2.75)": 1.95
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    }
+   }
+  },
+  {
+   "event_id": "a9308d139486c3c9767c76add61aada4",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "tier": "top",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "time_scope": "regular_time",
+   "home": "Ipswich Town",
+   "away": "Brentford",
+   "commence_utc": "2026-12-26T15:00:00+00:00",
+   "commence_time": "2026-12-26T15:00:00+00:00",
+   "kickoff_msk": "26.12 18:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 4.62,
+    "away": 1.68,
+    "draw": 4.12
+   },
+   "totals": {
+    "ТБ (2.5)": 1.6,
+    "ТМ (2.5)": 2.33,
+    "ТБ (3.0)": 1.93,
+    "ТМ (3.0)": 1.92
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.73,
+      "П1": 4.65,
+      "Х": 4.21
+     },
+     "soft_best": {
+      "П2": 1.72,
+      "П1": 4.9,
+      "Х": 4.35
+     },
+     "soft_books": {
+      "П2": "Codere (IT)",
+      "П1": "Unibet (SE)",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П2": 1.68,
+      "П1": 4.62,
+      "Х": 4.12
+     },
+     "books_count": 21
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.62,
+      "ТМ (2.5)": 2.43
+     },
+     "soft_books": {
+      "ТБ (2.5)": "LeoVegas (SE)",
+      "ТМ (2.5)": "Betsson"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.6,
+      "ТМ (2.5)": 2.33
+     },
+     "books_count": 9
+    },
+    "spread:+0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.75)": 1.93,
+      "Ф1 (+0.75)": 1.99
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.93,
+      "ТМ (3.0)": 1.98
+     },
+     "soft_best": {
+      "ТБ (3.0)": 1.91,
+      "ТМ (3.0)": 1.91
+     },
+     "soft_books": {
+      "ТБ (3.0)": "BetAnything",
+      "ТМ (3.0)": "BetAnything"
+     },
+     "soft_median": {
+      "ТБ (3.0)": 1.93,
+      "ТМ (3.0)": 1.92
+     },
+     "books_count": 3
+    }
+   }
+  },
+  {
+   "event_id": "e2a2fa09d2bd02cdc67c863c701b4d39",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "tier": "top",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "time_scope": "regular_time",
+   "home": "Fulham",
+   "away": "Brighton and Hove Albion",
+   "commence_utc": "2026-12-26T15:00:00+00:00",
+   "commence_time": "2026-12-26T15:00:00+00:00",
+   "kickoff_msk": "26.12 18:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 4.34,
+    "away": 1.8,
+    "draw": 3.69
+   },
+   "totals": {
+    "ТБ (2.5)": 1.78,
+    "ТМ (2.5)": 2.04,
+    "ТБ (2.75)": 2.07,
+    "ТМ (2.75)": 1.84
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.83,
+      "П1": 4.57,
+      "Х": 3.83
+     },
+     "soft_best": {
+      "П2": 1.89,
+      "П1": 4.5,
+      "Х": 3.9
+     },
+     "soft_books": {
+      "П2": "Coolbet",
+      "П1": "Nordic Bet",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П2": 1.8,
+      "П1": 4.34,
+      "Х": 3.69
+     },
+     "books_count": 21
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.84,
+      "ТМ (2.5)": 2.08
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Coolbet",
+      "ТМ (2.5)": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.78,
+      "ТМ (2.5)": 2.04
+     },
+     "books_count": 13
+    },
+    "spread:+0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.5)": 1.83,
+      "Ф1 (+0.5)": 2.11
+     },
+     "soft_best": {
+      "Ф2 (-0.5)": 1.81,
+      "Ф1 (+0.5)": 2.0
+     },
+     "soft_books": {
+      "Ф2 (-0.5)": "GTbets",
+      "Ф1 (+0.5)": "BetAnything"
+     },
+     "soft_median": {
+      "Ф2 (-0.5)": 1.82,
+      "Ф1 (+0.5)": 2.0
+     },
+     "books_count": 3
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 2.07,
+      "ТМ (2.75)": 1.84
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    }
+   }
+  },
+  {
+   "event_id": "7064340b123ba9c9621fc6e531258efa",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "tier": "top",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "time_scope": "regular_time",
+   "home": "Everton",
+   "away": "Sunderland",
+   "commence_utc": "2026-12-26T15:00:00+00:00",
+   "commence_time": "2026-12-26T15:00:00+00:00",
+   "kickoff_msk": "26.12 18:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 1.9,
+    "away": 4.18,
+    "draw": 3.4
+   },
+   "totals": {
+    "ТБ (2.5)": 2.07,
+    "ТМ (2.5)": 1.73,
+    "ТБ (2.25)": 1.96,
+    "ТМ (2.25)": 1.94
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.96,
+      "П2": 4.43,
+      "Х": 3.45
+     },
+     "soft_best": {
+      "П1": 1.96,
+      "П2": 4.8,
+      "Х": 3.55
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Unibet (NL)",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П1": 1.9,
+      "П2": 4.18,
+      "Х": 3.4
+     },
+     "books_count": 21
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 2.12,
+      "ТМ (2.5)": 1.8
+     },
+     "soft_books": {
+      "ТБ (2.5)": "1xBet",
+      "ТМ (2.5)": "Betsson"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 2.07,
+      "ТМ (2.5)": 1.73
+     },
+     "books_count": 12
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.5)": 1.96,
+      "Ф2 (+0.5)": 1.96
+     },
+     "soft_best": {
+      "Ф1 (-0.5)": 1.86,
+      "Ф2 (+0.5)": 1.85
+     },
+     "soft_books": {
+      "Ф1 (-0.5)": "GTbets",
+      "Ф2 (+0.5)": "GTbets"
+     },
+     "soft_median": {
+      "Ф1 (-0.5)": 1.89,
+      "Ф2 (+0.5)": 1.88
+     },
+     "books_count": 3
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.96,
+      "ТМ (2.25)": 1.94
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 2
+    }
+   }
+  },
+  {
+   "event_id": "680ffa7384c1137e4ff2049506e55af2",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "tier": "top",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "time_scope": "regular_time",
+   "home": "Hull City",
+   "away": "Liverpool",
+   "commence_utc": "2026-12-26T17:30:00+00:00",
+   "commence_time": "2026-12-26T17:30:00+00:00",
+   "kickoff_msk": "26.12 20:30 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 5.95,
+    "away": 1.46,
+    "draw": 4.9
+   },
+   "totals": {
+    "ТБ (3.25)": 1.85,
+    "ТМ (3.25)": 2.04,
+    "ТБ (3.5)": 2.05,
+    "ТМ (3.5)": 1.73
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 6.29,
+      "П2": 1.48,
+      "Х": 5.03
+     },
+     "soft_best": {
+      "П1": 6.5,
+      "П2": 1.53,
+      "Х": 5.07
+     },
+     "soft_books": {
+      "П1": "Unibet (NL)",
+      "П2": "GTbets",
+      "Х": "BetAnything"
+     },
+     "soft_median": {
+      "П1": 5.95,
+      "П2": 1.46,
+      "Х": 4.9
+     },
+     "books_count": 21
+    },
+    "spread:+1.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.25)": 1.88,
+      "Ф2 (-1.25)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    },
+    "totals:3.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.25)": 1.85,
+      "ТМ (3.25)": 2.04
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.16,
+      "ТМ (3.5)": 1.82
+     },
+     "soft_books": {
+      "ТБ (3.5)": "LeoVegas (SE)",
+      "ТМ (3.5)": "Coolbet"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.05,
+      "ТМ (3.5)": 1.73
+     },
+     "books_count": 11
+    },
+    "spread:+1.00": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (+1.0)": 2.12,
+      "Ф2 (-1.0)": 1.76
+     },
+     "soft_books": {
+      "Ф1 (+1.0)": "Marathon Bet",
+      "Ф2 (-1.0)": "Coolbet"
+     },
+     "soft_median": {
+      "Ф1 (+1.0)": 2.12,
+      "Ф2 (-1.0)": 1.76
+     },
+     "books_count": 3
+    }
+   }
+  },
+  {
+   "event_id": "ea74062cacb8d0c5b9267b578f2c63db",
+   "sport": "Футбол",
+   "league": "АПЛ",
+   "tier": "top",
+   "espn_path": "soccer/eng.1",
+   "sport_key": "soccer_epl",
+   "time_scope": "regular_time",
+   "home": "Newcastle United",
+   "away": "Manchester City",
+   "commence_utc": "2026-12-26T20:00:00+00:00",
+   "commence_time": "2026-12-26T20:00:00+00:00",
+   "kickoff_msk": "26.12 23:00 МСК",
+   "bookmakers": 25,
+   "h2h": {
+    "home": 3.6,
+    "away": 1.89,
+    "draw": 3.85
+   },
+   "totals": {
+    "ТБ (3.0)": 1.86,
+    "ТМ (3.0)": 1.98,
+    "ТБ (3.5)": 2.38,
+    "ТМ (3.5)": 1.57
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.97,
+      "П1": 3.64,
+      "Х": 3.99
+     },
+     "soft_best": {
+      "П2": 1.96,
+      "П1": 4.0,
+      "Х": 4.2
+     },
+     "soft_books": {
+      "П2": "Betsson",
+      "П1": "Unibet (SE)",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П2": 1.89,
+      "П1": 3.6,
+      "Х": 3.85
+     },
+     "books_count": 21
+    },
+    "spread:+0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.5)": 1.98,
+      "Ф1 (+0.5)": 1.93
+     },
+     "soft_best": {
+      "Ф2 (-0.5)": 1.9,
+      "Ф1 (+0.5)": 1.87
+     },
+     "soft_books": {
+      "Ф2 (-0.5)": "GTbets",
+      "Ф1 (+0.5)": "GTbets"
+     },
+     "soft_median": {
+      "Ф2 (-0.5)": 1.9,
+      "Ф1 (+0.5)": 1.89
+     },
+     "books_count": 3
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.87,
+      "ТМ (3.0)": 2.02
+     },
+     "soft_best": {
+      "ТБ (3.0)": 1.85,
+      "ТМ (3.0)": 1.97
+     },
+     "soft_books": {
+      "ТБ (3.0)": "BetAnything",
+      "ТМ (3.0)": "BetAnything"
+     },
+     "soft_median": {
+      "ТБ (3.0)": 1.86,
+      "ТМ (3.0)": 1.98
+     },
+     "books_count": 3
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.4,
+      "ТМ (3.5)": 1.61
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Unibet (SE)",
+      "ТМ (3.5)": "GTbets"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.38,
+      "ТМ (3.5)": 1.57
+     },
+     "books_count": 9
+    }
+   }
+  },
+  {
+   "event_id": "a8e5bf71e712f21d9f3973c9c69023aa",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Florida Panthers",
+   "away": "Tampa Bay Lightning",
+   "commence_utc": "2026-12-26T23:00:00+00:00",
+   "commence_time": "2026-12-26T23:00:00+00:00",
+   "kickoff_msk": "27.12 02:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.97,
+    "away": 2.2,
+    "draw": 3.85
+   },
+   "totals": {
+    "ТБ (6.0)": 1.95,
+    "ТМ (6.0)": 1.87
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.85,
+      "П2": 2.06
+     },
+     "soft_best": {
+      "П1": 2.27,
+      "П2": 2.55,
+      "Х": 3.85
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Codere (IT)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 1.97,
+      "П2": 2.2,
+      "Х": 3.85
+     },
+     "books_count": 11
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 3.14,
+      "Ф2 (+1.5)": 1.4
+     },
+     "soft_best": {
+      "Ф1 (-1.5)": 3.05,
+      "Ф2 (+1.5)": 1.4
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Everygame",
+      "Ф2 (+1.5)": "888sport"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 3.0,
+      "Ф2 (+1.5)": 1.4
+     },
+     "books_count": 6
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.97,
+      "ТМ (6.0)": 1.9
+     },
+     "soft_best": {
+      "ТБ (6.0)": 1.95,
+      "ТМ (6.0)": 1.87
+     },
+     "soft_books": {
+      "ТБ (6.0)": "BetAnything",
+      "ТМ (6.0)": "BetAnything"
+     },
+     "soft_median": {
+      "ТБ (6.0)": 1.95,
+      "ТМ (6.0)": 1.87
+     },
+     "books_count": 4
+    }
+   }
+  },
+  {
+   "event_id": "93c0f4b947b1a354841affcf8e99b8ae",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Boston Bruins",
+   "away": "New York Islanders",
+   "commence_utc": "2026-12-27T00:00:00+00:00",
+   "commence_time": "2026-12-27T00:00:00+00:00",
+   "kickoff_msk": "27.12 03:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.89,
+    "away": 2.28,
+    "draw": 3.95
+   },
+   "totals": {
+    "ТБ (6.5)": 2.0,
+    "ТМ (6.5)": 1.8,
+    "ТБ (6.0)": 1.83,
+    "ТМ (6.0)": 2.0
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.78,
+      "П2": 2.16
+     },
+     "soft_best": {
+      "П1": 2.17,
+      "П2": 2.65,
+      "Х": 3.95
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Codere (IT)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 1.89,
+      "П2": 2.28,
+      "Х": 3.95
+     },
+     "books_count": 11
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 2.99,
+      "Ф2 (+1.5)": 1.43
+     },
+     "soft_best": {
+      "Ф1 (-1.5)": 2.85,
+      "Ф2 (+1.5)": 1.44
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "BetAnything",
+      "Ф2 (+1.5)": "William Hill"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.85,
+      "Ф2 (+1.5)": 1.44
+     },
+     "books_count": 6
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (6.5)": 2.0,
+      "ТМ (6.5)": 1.8
+     },
+     "soft_books": {
+      "ТБ (6.5)": "888sport",
+      "ТМ (6.5)": "William Hill"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 2.0,
+      "ТМ (6.5)": 1.8
+     },
+     "books_count": 3
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.86,
+      "ТМ (6.0)": 2.01
+     },
+     "soft_best": {
+      "ТБ (6.0)": 1.83,
+      "ТМ (6.0)": 2.0
+     },
+     "soft_books": {
+      "ТБ (6.0)": "Everygame",
+      "ТМ (6.0)": "Everygame"
+     },
+     "soft_median": {
+      "ТБ (6.0)": 1.83,
+      "ТМ (6.0)": 2.0
+     },
+     "books_count": 3
+    }
+   }
+  },
+  {
+   "event_id": "70b95f3850ff4ba8618fb4864097e523",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Buffalo Sabres",
+   "away": "New Jersey Devils",
+   "commence_utc": "2026-12-27T00:00:00+00:00",
+   "commence_time": "2026-12-27T00:00:00+00:00",
+   "kickoff_msk": "27.12 03:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.4,
+    "away": 1.86,
+    "draw": 4.0
+   },
+   "totals": {
+    "ТБ (6.5)": 1.91,
+    "ТМ (6.5)": 1.91
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.27,
+      "П2": 1.71
+     },
+     "soft_best": {
+      "П1": 2.75,
+      "П2": 2.08,
+      "Х": 4.0
+     },
+     "soft_books": {
+      "П1": "Winamax (DE)",
+      "П2": "Codere (IT)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 2.4,
+      "П2": 1.86,
+      "Х": 4.0
+     },
+     "books_count": 11
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.5,
+      "Ф2 (-1.5)": 2.74
+     },
+     "soft_best": {
+      "Ф1 (+1.5)": 1.5,
+      "Ф2 (-1.5)": 2.75
+     },
+     "soft_books": {
+      "Ф1 (+1.5)": "William Hill",
+      "Ф2 (-1.5)": "BetAnything"
+     },
+     "soft_median": {
+      "Ф1 (+1.5)": 1.49,
+      "Ф2 (-1.5)": 2.75
+     },
+     "books_count": 6
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.5)": 1.92,
+      "ТМ (6.5)": 1.95
+     },
+     "soft_best": {
+      "ТБ (6.5)": 1.91,
+      "ТМ (6.5)": 1.95
+     },
+     "soft_books": {
+      "ТБ (6.5)": "William Hill",
+      "ТМ (6.5)": "Everygame"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 1.91,
+      "ТМ (6.5)": 1.91
+     },
+     "books_count": 6
+    }
+   }
+  },
+  {
+   "event_id": "f691318dc906e602eb3d1a9e565f7923",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Carolina Hurricanes",
+   "away": "Pittsburgh Penguins",
+   "commence_utc": "2026-12-27T00:00:00+00:00",
+   "commence_time": "2026-12-27T00:00:00+00:00",
+   "kickoff_msk": "27.12 03:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.35,
+    "away": 4.22,
+    "draw": 4.7
+   },
+   "totals": {
+    "ТБ (6.5)": 1.87,
+    "ТМ (6.5)": 1.95
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.29,
+      "П2": 3.94
+     },
+     "soft_best": {
+      "П1": 1.46,
+      "П2": 5.15,
+      "Х": 4.75
+     },
+     "soft_books": {
+      "П1": "Winamax (DE)",
+      "П2": "Betclic (FR)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 1.35,
+      "П2": 4.22,
+      "Х": 4.7
+     },
+     "books_count": 11
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.5)": 1.86,
+      "ТМ (6.5)": 2.01
+     },
+     "soft_best": {
+      "ТБ (6.5)": 1.91,
+      "ТМ (6.5)": 1.95
+     },
+     "soft_books": {
+      "ТБ (6.5)": "William Hill",
+      "ТМ (6.5)": "BetAnything"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 1.87,
+      "ТМ (6.5)": 1.95
+     },
+     "books_count": 6
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 1.76,
+      "Ф2 (+1.5)": 2.16
+     },
+     "soft_best": {
+      "Ф1 (-1.5)": 1.77,
+      "Ф2 (+1.5)": 2.1
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "BetAnything",
+      "Ф2 (+1.5)": "BetAnything"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 1.77,
+      "Ф2 (+1.5)": 2.1
+     },
+     "books_count": 4
+    }
+   }
+  },
+  {
+   "event_id": "62a4b244f1e462dd282a30f5a2bf255d",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Nashville Predators",
+   "away": "Detroit Red Wings",
+   "commence_utc": "2026-12-27T00:00:00+00:00",
+   "commence_time": "2026-12-27T00:00:00+00:00",
+   "kickoff_msk": "27.12 03:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.84,
+    "away": 2.45,
+    "draw": 3.95
+   },
+   "totals": {
+    "ТБ (6.0)": 1.91,
+    "ТМ (6.0)": 1.91
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.23,
+      "П1": 1.74
+     },
+     "soft_best": {
+      "П2": 2.8,
+      "П1": 2.08,
+      "Х": 3.95
+     },
+     "soft_books": {
+      "П2": "Codere (IT)",
+      "П1": "Codere (IT)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П2": 2.45,
+      "П1": 1.84,
+      "Х": 3.95
+     },
+     "books_count": 11
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.49,
+      "Ф1 (-1.5)": 2.79
+     },
+     "soft_best": {
+      "Ф2 (+1.5)": 1.5,
+      "Ф1 (-1.5)": 2.7
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "William Hill",
+      "Ф1 (-1.5)": "BetAnything"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.5,
+      "Ф1 (-1.5)": 2.7
+     },
+     "books_count": 6
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.96,
+      "ТМ (6.0)": 1.91
+     },
+     "soft_best": {
+      "ТБ (6.0)": 1.91,
+      "ТМ (6.0)": 1.91
+     },
+     "soft_books": {
+      "ТБ (6.0)": "BetAnything",
+      "ТМ (6.0)": "BetAnything"
+     },
+     "soft_median": {
+      "ТБ (6.0)": 1.91,
+      "ТМ (6.0)": 1.91
+     },
+     "books_count": 4
+    }
+   }
+  },
+  {
+   "event_id": "7188f7b47ab2edcafc4395f30da31e56",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Minnesota Wild",
+   "away": "Winnipeg Jets",
+   "commence_utc": "2026-12-27T00:00:00+00:00",
+   "commence_time": "2026-12-27T00:00:00+00:00",
+   "kickoff_msk": "27.12 03:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.61,
+    "away": 3.0,
+    "draw": 4.15
+   },
+   "totals": {
+    "ТБ (6.5)": 2.1,
+    "ТМ (6.5)": 1.73,
+    "ТБ (6.0)": 1.83,
+    "ТМ (6.0)": 2.0
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.49,
+      "П2": 2.83
+     },
+     "soft_best": {
+      "П1": 1.78,
+      "П2": 3.45,
+      "Х": 4.2
+     },
+     "soft_books": {
+      "П1": "Winamax (DE)",
+      "П2": "Codere (IT)",
+      "Х": "Codere (IT)"
+     },
+     "soft_median": {
+      "П1": 1.61,
+      "П2": 3.0,
+      "Х": 4.15
+     },
+     "books_count": 11
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 2.26,
+      "Ф2 (+1.5)": 1.7
+     },
+     "soft_best": {
+      "Ф1 (-1.5)": 2.3,
+      "Ф2 (+1.5)": 1.67
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "GTbets",
+      "Ф2 (+1.5)": "William Hill"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.3,
+      "Ф2 (+1.5)": 1.67
+     },
+     "books_count": 6
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (6.5)": 2.1,
+      "ТМ (6.5)": 1.73
+     },
+     "soft_books": {
+      "ТБ (6.5)": "William Hill",
+      "ТМ (6.5)": "888sport"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 2.1,
+      "ТМ (6.5)": 1.73
+     },
+     "books_count": 3
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.86,
+      "ТМ (6.0)": 2.01
+     },
+     "soft_best": {
+      "ТБ (6.0)": 1.83,
+      "ТМ (6.0)": 2.0
+     },
+     "soft_books": {
+      "ТБ (6.0)": "Everygame",
+      "ТМ (6.0)": "Everygame"
+     },
+     "soft_median": {
+      "ТБ (6.0)": 1.83,
+      "ТМ (6.0)": 2.0
+     },
+     "books_count": 3
+    }
+   }
+  },
+  {
+   "event_id": "9128196a21d38371bc9caae9e2b5c446",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Montréal Canadiens",
+   "away": "Toronto Maple Leafs",
+   "commence_utc": "2026-12-27T00:00:00+00:00",
+   "commence_time": "2026-12-27T00:00:00+00:00",
+   "kickoff_msk": "27.12 03:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.64,
+    "away": 2.9,
+    "draw": 4.2
+   },
+   "totals": {
+    "ТБ (6.0)": 1.87,
+    "ТМ (6.0)": 1.95
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.57,
+      "П2": 2.57
+     },
+     "soft_best": {
+      "П1": 1.79,
+      "П2": 3.4,
+      "Х": 4.2
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Codere (IT)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 1.64,
+      "П2": 2.9,
+      "Х": 4.2
+     },
+     "books_count": 11
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 2.44,
+      "Ф2 (+1.5)": 1.61
+     },
+     "soft_best": {
+      "Ф1 (-1.5)": 2.4,
+      "Ф2 (+1.5)": 1.67
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "BetAnything",
+      "Ф2 (+1.5)": "William Hill"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.4,
+      "Ф2 (+1.5)": 1.62
+     },
+     "books_count": 6
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.88,
+      "ТМ (6.0)": 2.0
+     },
+     "soft_best": {
+      "ТБ (6.0)": 1.87,
+      "ТМ (6.0)": 1.95
+     },
+     "soft_books": {
+      "ТБ (6.0)": "BetAnything",
+      "ТМ (6.0)": "BetAnything"
+     },
+     "soft_median": {
+      "ТБ (6.0)": 1.87,
+      "ТМ (6.0)": 1.95
+     },
+     "books_count": 4
+    }
+   }
+  },
+  {
+   "event_id": "4c52cf54dd18d7bfcf78e8a1dcab9f3f",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Washington Capitals",
+   "away": "Columbus Blue Jackets",
+   "commence_utc": "2026-12-27T01:00:00+00:00",
+   "commence_time": "2026-12-27T01:00:00+00:00",
+   "kickoff_msk": "27.12 04:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.65,
+    "away": 2.9,
+    "draw": 4.1
+   },
+   "totals": {
+    "ТБ (6.5)": 2.02,
+    "ТМ (6.5)": 1.8,
+    "ТБ (6.0)": 1.85,
+    "ТМ (6.0)": 2.03
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.73,
+      "П1": 1.52
+     },
+     "soft_best": {
+      "П2": 3.4,
+      "П1": 1.8,
+      "Х": 4.15
+     },
+     "soft_books": {
+      "П2": "Codere (IT)",
+      "П1": "Betclic (FR)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П2": 2.9,
+      "П1": 1.65,
+      "Х": 4.1
+     },
+     "books_count": 11
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.66,
+      "Ф1 (-1.5)": 2.35
+     },
+     "soft_best": {
+      "Ф2 (+1.5)": 1.67,
+      "Ф1 (-1.5)": 2.38
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "William Hill",
+      "Ф1 (-1.5)": "Everygame"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.63,
+      "Ф1 (-1.5)": 2.35
+     },
+     "books_count": 6
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (6.5)": 2.05,
+      "ТМ (6.5)": 1.8
+     },
+     "soft_books": {
+      "ТБ (6.5)": "BetAnything",
+      "ТМ (6.5)": "William Hill"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 2.02,
+      "ТМ (6.5)": 1.8
+     },
+     "books_count": 4
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.85,
+      "ТМ (6.0)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 2
+    }
+   }
+  },
+  {
+   "event_id": "20565efdaf22f0c9642cd9ff2475a188",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Calgary Flames",
+   "away": "Vancouver Canucks",
+   "commence_utc": "2026-12-27T03:00:00+00:00",
+   "commence_time": "2026-12-27T03:00:00+00:00",
+   "kickoff_msk": "27.12 06:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.7,
+    "away": 2.75,
+    "draw": 4.1
+   },
+   "totals": {
+    "ТБ (6.5)": 1.91,
+    "ТМ (6.5)": 1.91
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.6,
+      "П2": 2.5
+     },
+     "soft_best": {
+      "П1": 1.89,
+      "П2": 3.15,
+      "Х": 4.1
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Codere (IT)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 1.7,
+      "П2": 2.75,
+      "Х": 4.1
+     },
+     "books_count": 11
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 2.47,
+      "Ф2 (+1.5)": 1.6
+     },
+     "soft_best": {
+      "Ф1 (-1.5)": 2.4,
+      "Ф2 (+1.5)": 1.62
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "BetAnything",
+      "Ф2 (+1.5)": "BetAnything"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.4,
+      "Ф2 (+1.5)": 1.62
+     },
+     "books_count": 6
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.5)": 1.9,
+      "ТМ (6.5)": 1.97
+     },
+     "soft_best": {
+      "ТБ (6.5)": 1.95,
+      "ТМ (6.5)": 1.91
+     },
+     "soft_books": {
+      "ТБ (6.5)": "Everygame",
+      "ТМ (6.5)": "William Hill"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 1.91,
+      "ТМ (6.5)": 1.91
+     },
+     "books_count": 6
+    }
+   }
+  },
+  {
+   "event_id": "cc30631327306a79d55eefb6e8533254",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Los Angeles Kings",
+   "away": "Utah Mammoth",
+   "commence_utc": "2026-12-27T03:00:00+00:00",
+   "commence_time": "2026-12-27T03:00:00+00:00",
+   "kickoff_msk": "27.12 06:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.2,
+    "away": 1.99,
+    "draw": 3.95
+   },
+   "totals": {
+    "ТБ (6.5)": 2.02,
+    "ТМ (6.5)": 1.8,
+    "ТБ (6.0)": 1.85,
+    "ТМ (6.0)": 2.03
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.09,
+      "П2": 1.83
+     },
+     "soft_best": {
+      "П1": 2.52,
+      "П2": 2.25,
+      "Х": 3.95
+     },
+     "soft_books": {
+      "П1": "Betclic (FR)",
+      "П2": "Betclic (FR)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 2.2,
+      "П2": 1.99,
+      "Х": 3.95
+     },
+     "books_count": 11
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.41,
+      "Ф2 (-1.5)": 3.08
+     },
+     "soft_best": {
+      "Ф1 (+1.5)": 1.41,
+      "Ф2 (-1.5)": 3.05
+     },
+     "soft_books": {
+      "Ф1 (+1.5)": "Everygame",
+      "Ф2 (-1.5)": "Everygame"
+     },
+     "soft_median": {
+      "Ф1 (+1.5)": 1.4,
+      "Ф2 (-1.5)": 3.0
+     },
+     "books_count": 6
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (6.5)": 2.05,
+      "ТМ (6.5)": 1.8
+     },
+     "soft_books": {
+      "ТБ (6.5)": "BetAnything",
+      "ТМ (6.5)": "William Hill"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 2.02,
+      "ТМ (6.5)": 1.8
+     },
+     "books_count": 4
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.85,
+      "ТМ (6.0)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 2
+    }
+   }
+  },
+  {
+   "event_id": "5f1cdbe314b89155d9de7d41a4d30e41",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "San Jose Sharks",
+   "away": "Vegas Golden Knights",
+   "commence_utc": "2026-12-27T03:00:00+00:00",
+   "commence_time": "2026-12-27T03:00:00+00:00",
+   "kickoff_msk": "27.12 06:00 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.62,
+    "away": 1.75,
+    "draw": 4.0
+   },
+   "totals": {
+    "ТБ (6.5)": 1.91,
+    "ТМ (6.5)": 1.91
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.45,
+      "П2": 1.62
+     },
+     "soft_best": {
+      "П1": 3.05,
+      "П2": 1.95,
+      "Х": 4.0
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Codere (IT)",
+      "Х": "Betclic (FR)"
+     },
+     "soft_median": {
+      "П1": 2.62,
+      "П2": 1.75,
+      "Х": 4.0
+     },
+     "books_count": 11
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.57,
+      "Ф2 (-1.5)": 2.54
+     },
+     "soft_best": {
+      "Ф1 (+1.5)": 1.59,
+      "Ф2 (-1.5)": 2.45
+     },
+     "soft_books": {
+      "Ф1 (+1.5)": "BetAnything",
+      "Ф2 (-1.5)": "GTbets"
+     },
+     "soft_median": {
+      "Ф1 (+1.5)": 1.59,
+      "Ф2 (-1.5)": 2.45
+     },
+     "books_count": 6
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.5)": 1.95,
+      "ТМ (6.5)": 1.92
+     },
+     "soft_best": {
+      "ТБ (6.5)": 1.91,
+      "ТМ (6.5)": 1.91
+     },
+     "soft_books": {
+      "ТБ (6.5)": "888sport",
+      "ТМ (6.5)": "William Hill"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 1.91,
+      "ТМ (6.5)": 1.91
+     },
+     "books_count": 6
+    }
+   }
+  },
+  {
+   "event_id": "d6960161dbdfe13d4b295d973309d569",
+   "sport": "Футбол",
+   "league": "A-League",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "soccer_australia_aleague",
+   "time_scope": "regular_time",
+   "home": "Melbourne City",
+   "away": "Auckland FC",
+   "commence_utc": "2026-12-27T07:00:00+00:00",
+   "commence_time": "2026-12-27T07:00:00+00:00",
+   "kickoff_msk": "27.12 10:00 МСК",
+   "bookmakers": 19,
+   "h2h": {
+    "home": 1.96,
+    "away": 3.5,
+    "draw": 3.4
+   },
+   "totals": {
+    "ТБ (2.5)": 1.8,
+    "ТМ (2.5)": 1.92
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.7,
+      "П1": 2.02,
+      "Х": 3.68
+     },
+     "soft_best": {
+      "П2": 3.68,
+      "П1": 1.99,
+      "Х": 3.6
+     },
+     "soft_books": {
+      "П2": "GTbets",
+      "П1": "Codere (IT)",
+      "Х": "Marathon Bet"
+     },
+     "soft_median": {
+      "П2": 3.5,
+      "П1": 1.96,
+      "Х": 3.4
+     },
+     "books_count": 16
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.5)": 1.87,
+      "Ф1 (-0.5)": 2.02
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 2
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.87,
+      "ТМ (2.5)": 2.0
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.82,
+      "ТМ (2.5)": 1.99
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Betsson",
+      "ТМ (2.5)": "GTbets"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.8,
+      "ТМ (2.5)": 1.92
+     },
+     "books_count": 11
+    }
+   }
+  },
+  {
+   "event_id": "6dc50633a91ddbbf7646d0bad51ef962",
+   "sport": "Футбол",
+   "league": "A-League",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "soccer_australia_aleague",
+   "time_scope": "regular_time",
+   "home": "Adelaide United",
+   "away": "Central Coast Mariners",
+   "commence_utc": "2026-12-27T09:00:00+00:00",
+   "commence_time": "2026-12-27T09:00:00+00:00",
+   "kickoff_msk": "27.12 12:00 МСК",
+   "bookmakers": 19,
+   "h2h": {
+    "home": 1.71,
+    "away": 3.95,
+    "draw": 4.0
+   },
+   "totals": {
+    "ТБ (3.5)": 2.0,
+    "ТМ (3.5)": 1.71,
+    "ТБ (3.25)": 1.88,
+    "ТМ (3.25)": 1.97
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.77,
+      "П2": 3.84,
+      "Х": 4.46
+     },
+     "soft_best": {
+      "П1": 1.74,
+      "П2": 4.2,
+      "Х": 4.33
+     },
+     "soft_books": {
+      "П1": "GTbets",
+      "П2": "Unibet (SE)",
+      "Х": "GTbets"
+     },
+     "soft_median": {
+      "П1": 1.71,
+      "П2": 3.95,
+      "Х": 4.0
+     },
+     "books_count": 16
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.04,
+      "ТМ (3.5)": 1.76
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Marathon Bet",
+      "ТМ (3.5)": "Coolbet"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.0,
+      "ТМ (3.5)": 1.71
+     },
+     "books_count": 8
+    },
+    "spread:-0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.75)": 1.98,
+      "Ф2 (+0.75)": 1.89
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    },
+    "totals:3.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.25)": 1.88,
+      "ТМ (3.25)": 1.97
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "books_count": 1
+    }
+   }
+  }
+ ],
+ "critical_api_failure": false,
+ "failure_reason": ""
+}
