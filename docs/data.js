@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "27.12.2026 16:28 МСК",
+  "updated_at": "27.12.2026 20:10 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -445,9 +445,9 @@ window.PRO_SPORTIK_DATA = {
       "math_edge_pct": 7.82,
       "ewma_edge_pct": 21.2,
       "expected_total": 2.42,
-      "close_odds": null,
-      "odds_close": null,
-      "clv_pct": null,
+      "close_odds": 2.08,
+      "odds_close": 2.08,
+      "clv_pct": 3.37,
       "reg_score": null,
       "final_score": null,
       "profit_units": 0.0,
@@ -462,13 +462,14 @@ window.PRO_SPORTIK_DATA = {
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Рынок переоценивает атакующую мощь команд, опираясь на средние показатели лиги, однако модель EWMA указывает на высокую вероятность закрытого матча. В очном противостоянии претендентов на еврокубки приоритет будет отдан обороне, что делает ТМ (2.5) за 2.15 математически выгодным выбором.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-27T17:10+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 8,
-    "avg_clv_pct": 1.79,
-    "positive_clv_count": 4
+    "tracked_count": 9,
+    "avg_clv_pct": 1.97,
+    "positive_clv_count": 5
   },
   "learning_meta": {
     "updated_at": "22.12.2026 09:37 МСК",
