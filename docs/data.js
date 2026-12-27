@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "27.12.2026 20:10 МСК",
+  "updated_at": "28.12.2026 00:59 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -398,9 +398,9 @@ window.PRO_SPORTIK_DATA = {
       "close_odds": 1.76,
       "odds_close": 1.76,
       "clv_pct": 9.66,
-      "reg_score": null,
-      "final_score": null,
-      "profit_units": 0.0,
+      "reg_score": "2:5",
+      "final_score": "2:5",
+      "profit_units": 0.93,
       "triggers": [
         "pinnacle_no_vig"
       ],
@@ -410,10 +410,11 @@ window.PRO_SPORTIK_DATA = {
         "Кризис обороны Вестероса (EWMA подтверждает уязвимость)"
       ],
       "stake": 20,
-      "status": "PENDING",
+      "status": "WIN",
       "reasoning": "Оскарсхамн сохраняет статус одного из лидеров лиги с глубоким составом, в то время как Вестерос демонстрирует нестабильность в защитных построениях. Коэффициент 1.93 значительно завышен относительно расчетного 1.76, что создает отличный Value-момент на чистую победу гостей.",
       "published": true,
-      "clv_captured_at": "2026-12-27T13:28+00:00"
+      "clv_captured_at": "2026-12-27T13:28+00:00",
+      "score": "2:5"
     },
     {
       "id": "2026-12-27-02",
@@ -448,9 +449,9 @@ window.PRO_SPORTIK_DATA = {
       "close_odds": 2.08,
       "odds_close": 2.08,
       "clv_pct": 3.37,
-      "reg_score": null,
-      "final_score": null,
-      "profit_units": 0.0,
+      "reg_score": "3:0",
+      "final_score": "3:0",
+      "profit_units": -1.0,
       "triggers": [
         "ewma_market_liquid"
       ],
@@ -460,10 +461,12 @@ window.PRO_SPORTIK_DATA = {
         "Завышенные ожидания рынка на результативность (эффект лиги)"
       ],
       "stake": 20,
-      "status": "PENDING",
+      "status": "LOSS",
       "reasoning": "Рынок переоценивает атакующую мощь команд, опираясь на средние показатели лиги, однако модель EWMA указывает на высокую вероятность закрытого матча. В очном противостоянии претендентов на еврокубки приоритет будет отдан обороне, что делает ТМ (2.5) за 2.15 математически выгодным выбором.",
       "published": true,
-      "clv_captured_at": "2026-12-27T17:10+00:00"
+      "clv_captured_at": "2026-12-27T17:10+00:00",
+      "score": "3:0",
+      "match_est_xg": 3.94
     }
   ],
   "clv_summary": {
@@ -472,11 +475,8 @@ window.PRO_SPORTIK_DATA = {
     "positive_clv_count": 5
   },
   "learning_meta": {
-    "updated_at": "22.12.2026 09:37 МСК",
+    "updated_at": "28.12.2026 00:59 МСК",
     "min_samples": 15,
-    "paused_segments": [
-      "market::ТБ",
-      "odds::1.80-1.99"
-    ]
+    "paused_segments": []
   }
 };
