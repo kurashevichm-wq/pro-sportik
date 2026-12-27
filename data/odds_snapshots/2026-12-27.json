@@ -1,0 +1,3188 @@
+{
+ "schema_v": 2,
+ "date": "2026-12-27",
+ "fetched_at": "2026-12-27T11:11+03:00",
+ "markets": "h2h,spreads,totals",
+ "region": "eu",
+ "active_leagues_discovered": 6,
+ "discovered_league_names": [
+  "АХЛ [lower] (11)",
+  "PWHL [lower] (2)",
+  "Примейра Португалии [top] (1)",
+  "Allsvenskan (Швеция) [lower] (7)",
+  "Высшая лига Бельгии [lower] (4)",
+  "НХЛ [top] (7)"
+ ],
+ "leagues": [
+  "icehockey_nhl",
+  "soccer_belgium_first_div",
+  "icehockey_ahl",
+  "icehockey_sweden_allsvenskan"
+ ],
+ "credits_spent_stage1": 12,
+ "credits_remaining": 391,
+ "dynamic_daily_cap": 15,
+ "events": [
+  {
+   "event_id": "1e8d56ec5f70293f01479836b0851ced",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Chicago Blackhawks",
+   "away": "Philadelphia Flyers",
+   "commence_utc": "2026-12-27T20:10:00+00:00",
+   "commence_time": "2026-12-27T20:10:00+00:00",
+   "kickoff_msk": "27.12 23:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.2,
+    "away": 1.67
+   },
+   "totals": {
+    "ТБ (6.0)": 2.02,
+    "ТМ (6.0)": 1.85
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.35,
+      "П2": 1.67
+     },
+     "soft_best": {
+      "П1": 2.2,
+      "П2": 1.67
+     },
+     "soft_books": {
+      "П1": "888sport",
+      "П2": "William Hill"
+     },
+     "soft_median": {
+      "П1": 2.2,
+      "П2": 1.67
+     },
+     "soft_counts": {
+      "П1": 3,
+      "П2": 3
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Everygame": 2.3,
+       "888sport": 2.2,
+       "William Hill": 2.2
+      },
+      "П2": {
+       "888sport": 1.67,
+       "William Hill": 1.67,
+       "Everygame": 1.67
+      }
+     },
+     "books_count": 4
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.51,
+      "Ф2 (-1.5)": 2.73
+     },
+     "soft_best": {
+      "Ф1 (+1.5)": 1.5,
+      "Ф2 (-1.5)": 2.6
+     },
+     "soft_books": {
+      "Ф1 (+1.5)": "William Hill",
+      "Ф2 (-1.5)": "888sport"
+     },
+     "soft_median": {
+      "Ф1 (+1.5)": 1.5,
+      "Ф2 (-1.5)": 2.6
+     },
+     "soft_counts": {
+      "Ф1 (+1.5)": 3,
+      "Ф2 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф1 (+1.5)": {
+       "888sport": 1.5,
+       "William Hill": 1.5,
+       "Everygame": 1.5
+      },
+      "Ф2 (-1.5)": {
+       "Everygame": 2.7,
+       "888sport": 2.6,
+       "William Hill": 2.6
+      }
+     },
+     "books_count": 4
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 2.02,
+      "ТМ (6.0)": 1.85
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "355849e1e3a022cc75735a884a18499e",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "St Louis Blues",
+   "away": "New York Rangers",
+   "commence_utc": "2026-12-27T22:10:00+00:00",
+   "commence_time": "2026-12-27T22:10:00+00:00",
+   "kickoff_msk": "28.12 01:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 1.8,
+    "away": 2.0
+   },
+   "totals": {
+    "ТБ (6.0)": 1.84,
+    "ТМ (6.0)": 2.04
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.1,
+      "П1": 1.82
+     },
+     "soft_best": {
+      "П2": 2.0,
+      "П1": 1.8
+     },
+     "soft_books": {
+      "П2": "888sport",
+      "П1": "William Hill"
+     },
+     "soft_median": {
+      "П2": 2.0,
+      "П1": 1.8
+     },
+     "soft_counts": {
+      "П2": 3,
+      "П1": 3
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Everygame": 2.1,
+       "888sport": 2.0,
+       "William Hill": 2.0
+      },
+      "П1": {
+       "888sport": 1.8,
+       "William Hill": 1.8,
+       "Everygame": 1.77
+      }
+     },
+     "books_count": 4
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.43,
+      "Ф1 (-1.5)": 3.0
+     },
+     "soft_best": {
+      "Ф2 (+1.5)": 1.44,
+      "Ф1 (-1.5)": 2.75
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "William Hill",
+      "Ф1 (-1.5)": "888sport"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.44,
+      "Ф1 (-1.5)": 2.75
+     },
+     "soft_counts": {
+      "Ф2 (+1.5)": 3,
+      "Ф1 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.5)": {
+       "888sport": 1.44,
+       "William Hill": 1.44,
+       "Everygame": 1.43
+      },
+      "Ф1 (-1.5)": {
+       "Everygame": 2.9,
+       "888sport": 2.75,
+       "William Hill": 2.75
+      }
+     },
+     "books_count": 4
+    },
+    "totals:6.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.0)": 1.84,
+      "ТМ (6.0)": 2.04
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "33001d208175dc426f1199592aa64173",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Columbus Blue Jackets",
+   "away": "Edmonton Oilers",
+   "commence_utc": "2026-12-27T23:10:00+00:00",
+   "commence_time": "2026-12-27T23:10:00+00:00",
+   "kickoff_msk": "28.12 02:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.3,
+    "away": 1.61
+   },
+   "totals": {},
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {},
+     "soft_best": {
+      "П1": 2.3,
+      "П2": 1.61
+     },
+     "soft_books": {
+      "П1": "William Hill",
+      "П2": "888sport"
+     },
+     "soft_median": {
+      "П1": 2.3,
+      "П2": 1.61
+     },
+     "soft_counts": {
+      "П1": 3,
+      "П2": 3
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Everygame": 2.45,
+       "William Hill": 2.3,
+       "888sport": 2.3
+      },
+      "П2": {
+       "William Hill": 1.62,
+       "888sport": 1.61,
+       "Everygame": 1.61
+      }
+     },
+     "books_count": 3
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (+1.5)": 1.53,
+      "Ф2 (-1.5)": 2.5
+     },
+     "soft_books": {
+      "Ф1 (+1.5)": "William Hill",
+      "Ф2 (-1.5)": "William Hill"
+     },
+     "soft_median": {
+      "Ф1 (+1.5)": 1.53,
+      "Ф2 (-1.5)": 2.5
+     },
+     "soft_counts": {
+      "Ф1 (+1.5)": 3,
+      "Ф2 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф1 (+1.5)": {
+       "Everygame": 1.57,
+       "William Hill": 1.53,
+       "888sport": 1.53
+      },
+      "Ф2 (-1.5)": {
+       "Everygame": 2.55,
+       "William Hill": 2.5,
+       "888sport": 2.5
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "183d00f3b95fd677662f3e82848834a2",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "New Jersey Devils",
+   "away": "Boston Bruins",
+   "commence_utc": "2026-12-28T00:10:00+00:00",
+   "commence_time": "2026-12-28T00:10:00+00:00",
+   "kickoff_msk": "28.12 03:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.5,
+    "away": 2.6
+   },
+   "totals": {
+    "ТБ (6.5)": 1.73,
+    "ТМ (6.5)": 2.1
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {},
+     "soft_best": {
+      "П2": 2.6,
+      "П1": 1.5
+     },
+     "soft_books": {
+      "П2": "William Hill",
+      "П1": "888sport"
+     },
+     "soft_median": {
+      "П2": 2.6,
+      "П1": 1.5
+     },
+     "soft_counts": {
+      "П2": 3,
+      "П1": 3
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Everygame": 2.7,
+       "William Hill": 2.6,
+       "888sport": 2.6
+      },
+      "П1": {
+       "William Hill": 1.5,
+       "888sport": 1.5,
+       "Everygame": 1.5
+      }
+     },
+     "books_count": 3
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф2 (+1.5)": 1.73,
+      "Ф1 (-1.5)": 2.1
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "888sport",
+      "Ф1 (-1.5)": "William Hill"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.73,
+      "Ф1 (-1.5)": 2.1
+     },
+     "soft_counts": {
+      "Ф2 (+1.5)": 3,
+      "Ф1 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.5)": {
+       "William Hill": 1.73,
+       "888sport": 1.73,
+       "Everygame": 1.69
+      },
+      "Ф1 (-1.5)": {
+       "Everygame": 2.25,
+       "William Hill": 2.1,
+       "888sport": 2.1
+      }
+     },
+     "books_count": 3
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (6.5)": 1.73,
+      "ТМ (6.5)": 2.1
+     },
+     "soft_books": {
+      "ТБ (6.5)": "William Hill",
+      "ТМ (6.5)": "888sport"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 1.73,
+      "ТМ (6.5)": 2.1
+     },
+     "soft_counts": {
+      "ТБ (6.5)": 3,
+      "ТМ (6.5)": 3
+     },
+     "clean_soft_prices": {
+      "ТБ (6.5)": {
+       "Everygame": 1.8,
+       "William Hill": 1.73,
+       "888sport": 1.73
+      },
+      "ТМ (6.5)": {
+       "William Hill": 2.1,
+       "888sport": 2.1,
+       "Everygame": 2.05
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "bb2c0783274699f4f7bed41279165089",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Montréal Canadiens",
+   "away": "Dallas Stars",
+   "commence_utc": "2026-12-28T00:10:00+00:00",
+   "commence_time": "2026-12-28T00:10:00+00:00",
+   "kickoff_msk": "28.12 03:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.91,
+    "away": 1.91
+   },
+   "totals": {
+    "ТБ (5.5)": 2.0,
+    "ТМ (5.5)": 1.8
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {},
+     "soft_best": {
+      "П2": 1.91,
+      "П1": 1.91
+     },
+     "soft_books": {
+      "П2": "William Hill",
+      "П1": "888sport"
+     },
+     "soft_median": {
+      "П2": 1.91,
+      "П1": 1.91
+     },
+     "soft_counts": {
+      "П2": 3,
+      "П1": 3
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "888sport": 1.91,
+       "William Hill": 1.91,
+       "Everygame": 1.87
+      },
+      "П1": {
+       "Everygame": 1.95,
+       "888sport": 1.91,
+       "William Hill": 1.91
+      }
+     },
+     "books_count": 3
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф2 (-1.5)": 3.1,
+      "Ф1 (+1.5)": 1.36
+     },
+     "soft_books": {
+      "Ф2 (-1.5)": "888sport",
+      "Ф1 (+1.5)": "888sport"
+     },
+     "soft_median": {
+      "Ф2 (-1.5)": 3.1,
+      "Ф1 (+1.5)": 1.36
+     },
+     "soft_counts": {
+      "Ф2 (-1.5)": 3,
+      "Ф1 (+1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф2 (-1.5)": {
+       "Everygame": 3.3,
+       "888sport": 3.1,
+       "William Hill": 3.1
+      },
+      "Ф1 (+1.5)": {
+       "Everygame": 1.37,
+       "888sport": 1.36,
+       "William Hill": 1.36
+      }
+     },
+     "books_count": 3
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 2.0,
+      "ТМ (5.5)": 1.8
+     },
+     "soft_books": {
+      "ТБ (5.5)": "888sport",
+      "ТМ (5.5)": "William Hill"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 2.0,
+      "ТМ (5.5)": 1.8
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 3,
+      "ТМ (5.5)": 3
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Everygame": 2.05,
+       "888sport": 2.0,
+       "William Hill": 2.0
+      },
+      "ТМ (5.5)": {
+       "888sport": 1.8,
+       "William Hill": 1.8,
+       "Everygame": 1.8
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "fd30e84081191d7299710432b3f7ca7b",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "New York Islanders",
+   "away": "Ottawa Senators",
+   "commence_utc": "2026-12-28T00:10:00+00:00",
+   "commence_time": "2026-12-28T00:10:00+00:00",
+   "kickoff_msk": "28.12 03:10 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.5,
+    "away": 1.53
+   },
+   "totals": {
+    "ТБ (5.5)": 1.8,
+    "ТМ (5.5)": 2.0
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {},
+     "soft_best": {
+      "П1": 2.5,
+      "П2": 1.53
+     },
+     "soft_books": {
+      "П1": "888sport",
+      "П2": "William Hill"
+     },
+     "soft_median": {
+      "П1": 2.5,
+      "П2": 1.53
+     },
+     "soft_counts": {
+      "П1": 3,
+      "П2": 3
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Everygame": 2.65,
+       "888sport": 2.5,
+       "William Hill": 2.5
+      },
+      "П2": {
+       "888sport": 1.53,
+       "William Hill": 1.53,
+       "Everygame": 1.53
+      }
+     },
+     "books_count": 3
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (+1.5)": 1.62,
+      "Ф2 (-1.5)": 2.3
+     },
+     "soft_books": {
+      "Ф1 (+1.5)": "William Hill",
+      "Ф2 (-1.5)": "888sport"
+     },
+     "soft_median": {
+      "Ф1 (+1.5)": 1.62,
+      "Ф2 (-1.5)": 2.3
+     },
+     "soft_counts": {
+      "Ф1 (+1.5)": 3,
+      "Ф2 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф1 (+1.5)": {
+       "Everygame": 1.65,
+       "William Hill": 1.62,
+       "888sport": 1.61
+      },
+      "Ф2 (-1.5)": {
+       "Everygame": 2.35,
+       "888sport": 2.3,
+       "William Hill": 2.3
+      }
+     },
+     "books_count": 3
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.8,
+      "ТМ (5.5)": 2.0
+     },
+     "soft_books": {
+      "ТБ (5.5)": "William Hill",
+      "ТМ (5.5)": "888sport"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.8,
+      "ТМ (5.5)": 2.0
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 3,
+      "ТМ (5.5)": 3
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "888sport": 1.8,
+       "William Hill": 1.8,
+       "Everygame": 1.8
+      },
+      "ТМ (5.5)": {
+       "Everygame": 2.05,
+       "888sport": 2.0,
+       "William Hill": 2.0
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "903eac20c92f817eacf35a864df3740e",
+   "sport": "Хоккей",
+   "league": "НХЛ",
+   "tier": "top",
+   "espn_path": "hockey/nhl",
+   "sport_key": "icehockey_nhl",
+   "time_scope": "incl_ot",
+   "home": "Anaheim Ducks",
+   "away": "Colorado Avalanche",
+   "commence_utc": "2026-12-28T01:10:00+00:00",
+   "commence_time": "2026-12-28T01:10:00+00:00",
+   "kickoff_msk": "28.12 04:10 МСК",
+   "bookmakers": 23,
+   "h2h": {
+    "home": 2.38,
+    "away": 1.57
+   },
+   "totals": {
+    "ТБ (6.5)": 1.73,
+    "ТМ (6.5)": 2.1
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.51,
+      "П2": 1.6
+     },
+     "soft_best": {
+      "П1": 2.38,
+      "П2": 1.57
+     },
+     "soft_books": {
+      "П1": "888sport",
+      "П2": "888sport"
+     },
+     "soft_median": {
+      "П1": 2.38,
+      "П2": 1.57
+     },
+     "soft_counts": {
+      "П1": 3,
+      "П2": 3
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Everygame": 2.5,
+       "888sport": 2.38,
+       "William Hill": 2.38
+      },
+      "П2": {
+       "Everygame": 1.59,
+       "888sport": 1.57,
+       "William Hill": 1.57
+      }
+     },
+     "books_count": 4
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.61,
+      "Ф2 (-1.5)": 2.44
+     },
+     "soft_best": {
+      "Ф1 (+1.5)": 1.61,
+      "Ф2 (-1.5)": 2.3
+     },
+     "soft_books": {
+      "Ф1 (+1.5)": "888sport",
+      "Ф2 (-1.5)": "888sport"
+     },
+     "soft_median": {
+      "Ф1 (+1.5)": 1.61,
+      "Ф2 (-1.5)": 2.3
+     },
+     "soft_counts": {
+      "Ф1 (+1.5)": 3,
+      "Ф2 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф1 (+1.5)": {
+       "William Hill": 1.62,
+       "888sport": 1.61,
+       "Everygame": 1.61
+      },
+      "Ф2 (-1.5)": {
+       "Everygame": 2.45,
+       "888sport": 2.3,
+       "William Hill": 2.3
+      }
+     },
+     "books_count": 4
+    },
+    "totals:6.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (6.5)": 1.78,
+      "ТМ (6.5)": 2.12
+     },
+     "soft_best": {
+      "ТБ (6.5)": 1.73,
+      "ТМ (6.5)": 2.1
+     },
+     "soft_books": {
+      "ТБ (6.5)": "888sport",
+      "ТМ (6.5)": "William Hill"
+     },
+     "soft_median": {
+      "ТБ (6.5)": 1.73,
+      "ТМ (6.5)": 2.1
+     },
+     "soft_counts": {
+      "ТБ (6.5)": 3,
+      "ТМ (6.5)": 3
+     },
+     "clean_soft_prices": {
+      "ТБ (6.5)": {
+       "Everygame": 1.77,
+       "888sport": 1.73,
+       "William Hill": 1.73
+      },
+      "ТМ (6.5)": {
+       "888sport": 2.1,
+       "William Hill": 2.1,
+       "Everygame": 2.1
+      }
+     },
+     "books_count": 4
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "006f403d9c9e9fa3b26adeff75ad3051",
+   "sport": "Футбол",
+   "league": "Высшая лига Бельгии",
+   "tier": "lower",
+   "espn_path": "soccer/bel.1",
+   "sport_key": "soccer_belgium_first_div",
+   "time_scope": "regular_time",
+   "home": "Anderlecht",
+   "away": "Sint Truiden",
+   "commence_utc": "2026-12-27T12:30:00+00:00",
+   "commence_time": "2026-12-27T12:30:00+00:00",
+   "kickoff_msk": "27.12 15:30 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 1.79,
+    "away": 3.8,
+    "draw": 3.8
+   },
+   "totals": {
+    "ТБ (3.5)": 2.32,
+    "ТМ (3.5)": 1.56,
+    "ТБ (3.0)": 1.85,
+    "ТМ (3.0)": 2.04
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.85,
+      "П2": 4.18,
+      "Х": 3.93
+     },
+     "soft_best": {
+      "П1": 1.82,
+      "П2": 4.0,
+      "Х": 4.0
+     },
+     "soft_books": {
+      "П1": "Nordic Bet",
+      "П2": "Tipico",
+      "Х": "Coolbet"
+     },
+     "soft_median": {
+      "П1": 1.79,
+      "П2": 3.8,
+      "Х": 3.8
+     },
+     "soft_counts": {
+      "П1": 16,
+      "П2": 16,
+      "Х": 16
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "1xBet": 1.85,
+       "Nordic Bet": 1.82,
+       "Betsson": 1.82,
+       "Marathon Bet": 1.8,
+       "888sport": 1.8,
+       "William Hill": 1.8,
+       "Coolbet": 1.8,
+       "Betclic (FR)": 1.79
+      },
+      "П2": {
+       "Unibet (SE)": 4.0,
+       "Tipico": 4.0,
+       "Unibet (NL)": 3.9,
+       "Nordic Bet": 3.9,
+       "Betsson": 3.9,
+       "Coolbet": 3.85,
+       "1xBet": 3.84,
+       "LeoVegas (SE)": 3.8
+      },
+      "Х": {
+       "1xBet": 4.07,
+       "Coolbet": 4.0,
+       "Marathon Bet": 3.96,
+       "Tipico": 3.9,
+       "Unibet (SE)": 3.85,
+       "Nordic Bet": 3.8,
+       "Betsson": 3.8,
+       "Winamax (DE)": 3.8
+      }
+     },
+     "books_count": 17
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.38,
+      "ТМ (3.5)": 1.6
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Unibet (SE)",
+      "ТМ (3.5)": "Tipico"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.32,
+      "ТМ (3.5)": 1.56
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 7,
+      "ТМ (3.5)": 7
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "Unibet (NL)": 2.38,
+       "Unibet (SE)": 2.38,
+       "1xBet": 2.34,
+       "LeoVegas (SE)": 2.32,
+       "Marathon Bet": 2.29,
+       "PMU (FR)": 2.23,
+       "Tipico": 2.2
+      },
+      "ТМ (3.5)": {
+       "1xBet": 1.61,
+       "Tipico": 1.6,
+       "Marathon Bet": 1.58,
+       "Unibet (NL)": 1.56,
+       "Unibet (SE)": 1.56,
+       "LeoVegas (SE)": 1.51,
+       "PMU (FR)": 1.45
+      }
+     },
+     "books_count": 7
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.5)": 1.86,
+      "Ф2 (+0.5)": 2.05
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.85,
+      "ТМ (3.0)": 2.04
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
+   "sport": "Футбол",
+   "league": "Высшая лига Бельгии",
+   "tier": "lower",
+   "espn_path": "soccer/bel.1",
+   "sport_key": "soccer_belgium_first_div",
+   "time_scope": "regular_time",
+   "home": "Genk",
+   "away": "Lommel SK",
+   "commence_utc": "2026-12-27T15:00:00+00:00",
+   "commence_time": "2026-12-27T15:00:00+00:00",
+   "kickoff_msk": "27.12 18:00 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 1.33,
+    "away": 7.2,
+    "draw": 5.2
+   },
+   "totals": {
+    "ТБ (3.5)": 1.9,
+    "ТМ (3.5)": 1.81
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.38,
+      "П2": 7.64,
+      "Х": 5.62
+     },
+     "soft_best": {
+      "П1": 1.36,
+      "П2": 7.8,
+      "Х": 5.56
+     },
+     "soft_books": {
+      "П1": "Betsson",
+      "П2": "1xBet",
+      "Х": "1xBet"
+     },
+     "soft_median": {
+      "П1": 1.33,
+      "П2": 7.2,
+      "Х": 5.2
+     },
+     "soft_counts": {
+      "П1": 16,
+      "П2": 16,
+      "Х": 16
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Nordic Bet": 1.36,
+       "Betsson": 1.36,
+       "888sport": 1.36,
+       "William Hill": 1.36,
+       "Winamax (DE)": 1.35,
+       "1xBet": 1.35,
+       "Coolbet": 1.35,
+       "Betclic (FR)": 1.34
+      },
+      "П2": {
+       "Unibet (SE)": 8.0,
+       "1xBet": 7.8,
+       "Marathon Bet": 7.6,
+       "LeoVegas (SE)": 7.5,
+       "Unibet (NL)": 7.5,
+       "Coolbet": 7.25,
+       "Nordic Bet": 7.2,
+       "Betsson": 7.2
+      },
+      "Х": {
+       "Tipico": 5.7,
+       "1xBet": 5.56,
+       "Unibet (SE)": 5.4,
+       "Marathon Bet": 5.4,
+       "Coolbet": 5.25,
+       "Unibet (NL)": 5.2,
+       "Nordic Bet": 5.2,
+       "Betsson": 5.2
+      }
+     },
+     "books_count": 17
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.5)": 2.05,
+      "ТМ (3.5)": 1.85
+     },
+     "soft_best": {
+      "ТБ (3.5)": 1.98,
+      "ТМ (3.5)": 1.87
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Marathon Bet",
+      "ТМ (3.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 1.9,
+      "ТМ (3.5)": 1.81
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 8,
+      "ТМ (3.5)": 8
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "1xBet": 2.02,
+       "Marathon Bet": 1.98,
+       "Coolbet": 1.97,
+       "Tipico": 1.9,
+       "Unibet (NL)": 1.89,
+       "Unibet (SE)": 1.89,
+       "LeoVegas (SE)": 1.85,
+       "PMU (FR)": 1.78
+      },
+      "ТМ (3.5)": {
+       "Unibet (NL)": 1.87,
+       "Unibet (SE)": 1.87,
+       "Tipico": 1.83,
+       "LeoVegas (SE)": 1.82,
+       "1xBet": 1.81,
+       "Coolbet": 1.78,
+       "Marathon Bet": 1.77,
+       "PMU (FR)": 1.74
+      }
+     },
+     "books_count": 9
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 2.03,
+      "Ф2 (+1.5)": 1.88
+     },
+     "soft_best": {
+      "Ф1 (-1.5)": 1.9,
+      "Ф2 (+1.5)": 1.83
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Marathon Bet",
+      "Ф2 (+1.5)": "Marathon Bet"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 1.9,
+      "Ф2 (+1.5)": 1.83
+     },
+     "soft_counts": {
+      "Ф1 (-1.5)": 3,
+      "Ф2 (+1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф1 (-1.5)": {
+       "1xBet": 1.95,
+       "Marathon Bet": 1.9,
+       "Coolbet": 1.88
+      },
+      "Ф2 (+1.5)": {
+       "1xBet": 1.88,
+       "Marathon Bet": 1.83,
+       "Coolbet": 1.82
+      }
+     },
+     "books_count": 4
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "8e03f0fcdadeb3b84faedaf069b4bad5",
+   "sport": "Футбол",
+   "league": "Высшая лига Бельгии",
+   "tier": "lower",
+   "espn_path": "soccer/bel.1",
+   "sport_key": "soccer_belgium_first_div",
+   "time_scope": "regular_time",
+   "home": "Gent",
+   "away": "Royal Antwerp",
+   "commence_utc": "2026-12-27T17:30:00+00:00",
+   "commence_time": "2026-12-27T17:30:00+00:00",
+   "kickoff_msk": "27.12 20:30 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 1.59,
+    "away": 4.9,
+    "draw": 4.0
+   },
+   "totals": {
+    "ТБ (2.5)": 1.67,
+    "ТМ (2.5)": 2.13,
+    "ТБ (2.75)": 1.92,
+    "ТМ (2.75)": 1.97
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.65,
+      "П2": 5.25,
+      "Х": 4.21
+     },
+     "soft_best": {
+      "П1": 1.62,
+      "П2": 5.25,
+      "Х": 4.15
+     },
+     "soft_books": {
+      "П1": "Betsson",
+      "П2": "Unibet (NL)",
+      "Х": "1xBet"
+     },
+     "soft_median": {
+      "П1": 1.59,
+      "П2": 4.9,
+      "Х": 4.0
+     },
+     "soft_counts": {
+      "П1": 16,
+      "П2": 16,
+      "Х": 16
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "1xBet": 1.64,
+       "Betsson": 1.62,
+       "Nordic Bet": 1.62,
+       "William Hill": 1.62,
+       "Coolbet": 1.62,
+       "888sport": 1.61,
+       "Marathon Bet": 1.6,
+       "Tipico": 1.6
+      },
+      "П2": {
+       "Unibet (SE)": 5.5,
+       "Unibet (NL)": 5.25,
+       "LeoVegas (SE)": 5.2,
+       "PMU (FR)": 5.1,
+       "1xBet": 5.07,
+       "Tipico": 5.0,
+       "Coolbet": 5.0,
+       "Marathon Bet": 4.95
+      },
+      "Х": {
+       "Unibet (SE)": 4.2,
+       "1xBet": 4.15,
+       "Betsson": 4.1,
+       "Nordic Bet": 4.1,
+       "Tipico": 4.1,
+       "Marathon Bet": 4.05,
+       "Unibet (NL)": 4.0,
+       "Winamax (DE)": 4.0
+      }
+     },
+     "books_count": 17
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.69,
+      "ТМ (2.5)": 2.15
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Marathon Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.67,
+      "ТМ (2.5)": 2.13
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 9,
+      "ТМ (2.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 1.73,
+       "Marathon Bet": 1.69,
+       "Betsson": 1.68,
+       "Nordic Bet": 1.68,
+       "Unibet (SE)": 1.67,
+       "Unibet (NL)": 1.67,
+       "Tipico": 1.67,
+       "LeoVegas (SE)": 1.63
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 2.15,
+       "Unibet (NL)": 2.15,
+       "Tipico": 2.15,
+       "1xBet": 2.14,
+       "Betsson": 2.13,
+       "Nordic Bet": 2.13,
+       "LeoVegas (SE)": 2.1,
+       "Marathon Bet": 2.09
+      }
+     },
+     "books_count": 9
+    },
+    "spread:-0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.75)": 1.83,
+      "Ф2 (+0.75)": 2.09
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.92,
+      "ТМ (2.75)": 1.97
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "2ee851b5ebd78b657ea5a33c4b05dfdc",
+   "sport": "Футбол",
+   "league": "Высшая лига Бельгии",
+   "tier": "lower",
+   "espn_path": "soccer/bel.1",
+   "sport_key": "soccer_belgium_first_div",
+   "time_scope": "regular_time",
+   "home": "KV Mechelen",
+   "away": "SV Zulte-Waregem",
+   "commence_utc": "2026-12-27T18:15:00+00:00",
+   "commence_time": "2026-12-27T18:15:00+00:00",
+   "kickoff_msk": "27.12 21:15 МСК",
+   "bookmakers": 21,
+   "h2h": {
+    "home": 2.88,
+    "away": 2.27,
+    "draw": 3.35
+   },
+   "totals": {
+    "ТБ (2.5)": 1.79,
+    "ТМ (2.5)": 1.96
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 3.11,
+      "П2": 2.39,
+      "Х": 3.45
+     },
+     "soft_best": {
+      "П1": 3.05,
+      "П2": 2.35,
+      "Х": 3.47
+     },
+     "soft_books": {
+      "П1": "Betsson",
+      "П2": "Unibet (NL)",
+      "Х": "1xBet"
+     },
+     "soft_median": {
+      "П1": 2.88,
+      "П2": 2.27,
+      "Х": 3.35
+     },
+     "soft_counts": {
+      "П1": 16,
+      "П2": 16,
+      "Х": 16
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Tipico": 3.1,
+       "Betsson": 3.05,
+       "Nordic Bet": 3.05,
+       "1xBet": 3.04,
+       "Marathon Bet": 2.97,
+       "Coolbet": 2.95,
+       "888sport": 2.9,
+       "William Hill": 2.9
+      },
+      "П2": {
+       "Unibet (SE)": 2.4,
+       "Unibet (NL)": 2.35,
+       "1xBet": 2.32,
+       "LeoVegas (SE)": 2.32,
+       "888sport": 2.3,
+       "William Hill": 2.3,
+       "Coolbet": 2.3,
+       "PMU (FR)": 2.28
+      },
+      "Х": {
+       "Unibet (SE)": 3.5,
+       "1xBet": 3.47,
+       "Winamax (DE)": 3.4,
+       "Unibet (NL)": 3.4,
+       "Coolbet": 3.4,
+       "Marathon Bet": 3.38,
+       "Betclic (FR)": 3.37,
+       "Betsson": 3.35
+      }
+     },
+     "books_count": 17
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.91,
+      "ТМ (2.5)": 1.97
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.86,
+      "ТМ (2.5)": 2.05
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.79,
+      "ТМ (2.5)": 1.96
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 1.86,
+       "Nordic Bet": 1.86,
+       "Coolbet": 1.82,
+       "1xBet": 1.81,
+       "Tipico": 1.8,
+       "Marathon Bet": 1.77,
+       "Unibet (SE)": 1.74,
+       "Unibet (NL)": 1.74
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 2.05,
+       "Unibet (NL)": 2.05,
+       "1xBet": 2.02,
+       "LeoVegas (SE)": 2.0,
+       "Marathon Bet": 1.98,
+       "Tipico": 1.95,
+       "Coolbet": 1.92,
+       "PMU (FR)": 1.91
+      }
+     },
+     "books_count": 11
+    },
+    "spread:+0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+0.25)": 1.85,
+      "Ф2 (-0.25)": 2.06
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "70491066544cee3245ddee8e9b9d9eac",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Toronto Marlies",
+   "away": "Belleville Senators",
+   "commence_utc": "2026-12-27T19:00:00+00:00",
+   "commence_time": "2026-12-27T19:00:00+00:00",
+   "kickoff_msk": "27.12 22:00 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 1.66,
+    "away": 2.24
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 2.03
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.24,
+      "П1": 1.66
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.43,
+      "Ф1 (-1.5)": 2.64
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.73,
+      "ТМ (5.5)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "9973806da9e4d0031643ea0fe6096a87",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Utica Comets",
+   "away": "Laval Rocket",
+   "commence_utc": "2026-12-27T20:00:00+00:00",
+   "commence_time": "2026-12-27T20:00:00+00:00",
+   "kickoff_msk": "27.12 23:00 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 1.88,
+    "away": 1.93
+   },
+   "totals": {
+    "ТБ (5.5)": 1.94,
+    "ТМ (5.5)": 1.8
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.93,
+      "П1": 1.88
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.34,
+      "Ф1 (-1.5)": 2.98
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.94,
+      "ТМ (5.5)": 1.8
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "ff298c39fe0a2d14145e9d36c80361e8",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Lehigh Valley Phantoms",
+   "away": "Hartford Wolf Pack",
+   "commence_utc": "2026-12-27T20:05:00+00:00",
+   "commence_time": "2026-12-27T20:05:00+00:00",
+   "kickoff_msk": "27.12 23:05 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 1.87,
+    "away": 1.95
+   },
+   "totals": {
+    "ТБ (5.5)": 1.81,
+    "ТМ (5.5)": 1.93
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.95,
+      "П1": 1.87
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.34,
+      "Ф1 (-1.5)": 2.99
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.81,
+      "ТМ (5.5)": 1.93
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "1769e65c13991d4bed93db1f4407ddcc",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "W-B/Scranton Penguins",
+   "away": "Hershey Bears",
+   "commence_utc": "2026-12-27T20:05:00+00:00",
+   "commence_time": "2026-12-27T20:05:00+00:00",
+   "kickoff_msk": "27.12 23:05 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 2.01,
+    "away": 1.81
+   },
+   "totals": {
+    "ТБ (5.5)": 1.78,
+    "ТМ (5.5)": 1.97
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.81,
+      "П1": 2.01
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-1.5)": 2.83,
+      "Ф1 (+1.5)": 1.38
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.78,
+      "ТМ (5.5)": 1.97
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "2b6b4ecff214b477a1426e8db89fb534",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Springfield Thunderbirds",
+   "away": "Providence Bruins",
+   "commence_utc": "2026-12-27T20:05:00+00:00",
+   "commence_time": "2026-12-27T20:05:00+00:00",
+   "kickoff_msk": "27.12 23:05 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 2.15,
+    "away": 1.71
+   },
+   "totals": {
+    "ТБ (5.5)": 1.93,
+    "ТМ (5.5)": 1.81
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.71,
+      "П1": 2.15
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-1.5)": 2.68,
+      "Ф1 (+1.5)": 1.42
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.93,
+      "ТМ (5.5)": 1.81
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "3798c73e6b31172694ab5bdb3966c81c",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Rochester Americans",
+   "away": "Syracuse Crunch",
+   "commence_utc": "2026-12-27T20:05:00+00:00",
+   "commence_time": "2026-12-27T20:05:00+00:00",
+   "kickoff_msk": "27.12 23:05 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 1.6,
+    "away": 2.36
+   },
+   "totals": {
+    "ТБ (5.5)": 1.9,
+    "ТМ (5.5)": 1.84
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.6,
+      "П2": 2.36
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 2.49,
+      "Ф2 (+1.5)": 1.48
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.9,
+      "ТМ (5.5)": 1.84
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "ea4eb5b838304437e9bd6d60cc37f601",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Chicago Wolves",
+   "away": "Grand Rapids Griffins",
+   "commence_utc": "2026-12-27T21:00:00+00:00",
+   "commence_time": "2026-12-27T21:00:00+00:00",
+   "kickoff_msk": "28.12 00:00 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 2.15,
+    "away": 1.71
+   },
+   "totals": {
+    "ТБ (5.5)": 1.79,
+    "ТМ (5.5)": 1.95
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.15,
+      "П2": 1.71
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.43,
+      "Ф2 (-1.5)": 2.65
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.79,
+      "ТМ (5.5)": 1.95
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "ab8e01abc9e10de0c71c722658c2cab0",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Rockford IceHogs",
+   "away": "Iowa Wild",
+   "commence_utc": "2026-12-27T22:00:00+00:00",
+   "commence_time": "2026-12-27T22:00:00+00:00",
+   "kickoff_msk": "28.12 01:00 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 1.82,
+    "away": 2.01
+   },
+   "totals": {
+    "ТБ (5.5)": 1.94,
+    "ТМ (5.5)": 1.8
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.01,
+      "П1": 1.82
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.36,
+      "Ф1 (-1.5)": 2.9
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.94,
+      "ТМ (5.5)": 1.8
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "0308eddbec02ce4748b0c47761de6fd7",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Coachella Valley Firebirds",
+   "away": "Ontario Reign",
+   "commence_utc": "2026-12-27T23:00:00+00:00",
+   "commence_time": "2026-12-27T23:00:00+00:00",
+   "kickoff_msk": "28.12 02:00 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 1.87,
+    "away": 1.94
+   },
+   "totals": {
+    "ТБ (5.5)": 1.83,
+    "ТМ (5.5)": 1.91
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.87,
+      "П2": 1.94
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-1.5)": 2.96,
+      "Ф2 (+1.5)": 1.34
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.83,
+      "ТМ (5.5)": 1.91
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "744173ff0fb961a8938d15ddf85eb03f",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "San Diego Gulls",
+   "away": "Tucson Roadrunners",
+   "commence_utc": "2026-12-28T01:00:00+00:00",
+   "commence_time": "2026-12-28T01:00:00+00:00",
+   "kickoff_msk": "28.12 04:00 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 2.13,
+    "away": 1.72
+   },
+   "totals": {
+    "ТБ (5.5)": 1.83,
+    "ТМ (5.5)": 1.9
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.13,
+      "П2": 1.72
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.41,
+      "Ф2 (-1.5)": 2.7
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.83,
+      "ТМ (5.5)": 1.9
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "b3a5d0180160660d6ff3ba141a5e4a99",
+   "sport": "Хоккей",
+   "league": "АХЛ",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_ahl",
+   "time_scope": "incl_ot",
+   "home": "Bakersfield Condors",
+   "away": "San Jose Barracuda",
+   "commence_utc": "2026-12-28T01:10:00+00:00",
+   "commence_time": "2026-12-28T01:10:00+00:00",
+   "kickoff_msk": "28.12 04:10 МСК",
+   "bookmakers": 11,
+   "h2h": {
+    "home": 2.34,
+    "away": 1.61
+   },
+   "totals": {
+    "ТБ (5.5)": 1.65,
+    "ТМ (5.5)": 2.15
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.34,
+      "П2": 1.61
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+1.5)": 1.53,
+      "Ф2 (-1.5)": 2.38
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (5.5)": 1.65,
+      "ТМ (5.5)": 2.15
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "03cd624992ca6956a3f0b504a47df172",
+   "sport": "Хоккей",
+   "league": "Allsvenskan (Швеция)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_sweden_allsvenskan",
+   "time_scope": "regular_time",
+   "home": "Södertälje SK",
+   "away": "Almtuna IS",
+   "commence_utc": "2026-12-27T14:00:00+00:00",
+   "commence_time": "2026-12-27T14:00:00+00:00",
+   "kickoff_msk": "27.12 17:00 МСК",
+   "bookmakers": 10,
+   "h2h": {
+    "home": 1.4,
+    "away": 3.54,
+    "draw": 4.95
+   },
+   "totals": {
+    "ТБ (5.5)": 2.06,
+    "ТМ (5.5)": 1.76
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.52,
+      "П1": 1.24
+     },
+     "soft_best": {
+      "П2": 3.54,
+      "П1": 1.48,
+      "Х": 5.1
+     },
+     "soft_books": {
+      "П2": "Betsson",
+      "П1": "LeoVegas (SE)",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П2": 3.54,
+      "П1": 1.4,
+      "Х": 4.95
+     },
+     "soft_counts": {
+      "П2": 2,
+      "П1": 8,
+      "Х": 7
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Nordic Bet": 3.54,
+       "Betsson": 3.54
+      },
+      "П1": {
+       "Unibet (SE)": 1.48,
+       "LeoVegas (SE)": 1.48,
+       "Unibet (NL)": 1.44,
+       "Codere (IT)": 1.43,
+       "1xBet": 1.37,
+       "Marathon Bet": 1.36,
+       "Nordic Bet": 1.3,
+       "Betsson": 1.3
+      },
+      "Х": {
+       "Unibet (SE)": 5.1,
+       "LeoVegas (SE)": 5.1,
+       "Unibet (NL)": 5.0,
+       "Marathon Bet": 4.95,
+       "1xBet": 4.95,
+       "Coolbet": 4.9,
+       "Codere (IT)": 4.6
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф2 (+1.5)": 2.01,
+      "Ф1 (-1.5)": 1.8
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "Betsson",
+      "Ф1 (-1.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 2.0,
+      "Ф1 (-1.5)": 1.8
+     },
+     "soft_counts": {
+      "Ф2 (+1.5)": 7,
+      "Ф1 (-1.5)": 7
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.5)": {
+       "Nordic Bet": 2.01,
+       "Betsson": 2.01,
+       "Unibet (NL)": 2.0,
+       "Coolbet": 2.0,
+       "Unibet (SE)": 2.0,
+       "LeoVegas (SE)": 2.0,
+       "1xBet": 1.96
+      },
+      "Ф1 (-1.5)": {
+       "Coolbet": 1.82,
+       "Unibet (NL)": 1.8,
+       "Unibet (SE)": 1.8,
+       "LeoVegas (SE)": 1.8,
+       "Nordic Bet": 1.75,
+       "Betsson": 1.75,
+       "1xBet": 1.68
+      }
+     },
+     "books_count": 7
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 2.06,
+      "ТМ (5.5)": 1.76
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (SE)",
+      "ТМ (5.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 2.06,
+      "ТМ (5.5)": 1.76
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 5,
+      "ТМ (5.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Unibet (NL)": 2.06,
+       "Unibet (SE)": 2.06,
+       "LeoVegas (SE)": 2.06,
+       "Marathon Bet": 1.96,
+       "1xBet": 1.96
+      },
+      "ТМ (5.5)": {
+       "Unibet (NL)": 1.76,
+       "Unibet (SE)": 1.76,
+       "LeoVegas (SE)": 1.76,
+       "Marathon Bet": 1.71,
+       "1xBet": 1.66
+      }
+     },
+     "books_count": 5
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "9d849e7610efc37c58743a017038c7d5",
+   "sport": "Хоккей",
+   "league": "Allsvenskan (Швеция)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_sweden_allsvenskan",
+   "time_scope": "regular_time",
+   "home": "Västerås IK",
+   "away": "IK Oskarshamn",
+   "commence_utc": "2026-12-27T14:00:00+00:00",
+   "commence_time": "2026-12-27T14:00:00+00:00",
+   "kickoff_msk": "27.12 17:00 МСК",
+   "bookmakers": 10,
+   "h2h": {
+    "home": 2.27,
+    "away": 1.9,
+    "draw": 4.35
+   },
+   "totals": {},
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.64,
+      "П1": 2.17
+     },
+     "soft_best": {
+      "П2": 1.93,
+      "П1": 2.27,
+      "Х": 4.5
+     },
+     "soft_books": {
+      "П2": "Codere (IT)",
+      "П1": "Betsson",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П2": 1.9,
+      "П1": 2.27,
+      "Х": 4.35
+     },
+     "soft_counts": {
+      "П2": 6,
+      "П1": 2,
+      "Х": 7
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (NL)": 1.93,
+       "Codere (IT)": 1.93,
+       "1xBet": 1.91,
+       "Marathon Bet": 1.89,
+       "Nordic Bet": 1.63,
+       "Betsson": 1.63
+      },
+      "П1": {
+       "Nordic Bet": 2.27,
+       "Betsson": 2.27
+      },
+      "Х": {
+       "Unibet (SE)": 4.5,
+       "LeoVegas (SE)": 4.5,
+       "Unibet (NL)": 4.4,
+       "Coolbet": 4.35,
+       "Codere (IT)": 4.0,
+       "Marathon Bet": 3.96,
+       "1xBet": 3.96
+      }
+     },
+     "books_count": 10
+    },
+    "spread:+1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф2 (-1.5)": 2.55,
+      "Ф1 (+1.5)": 1.51
+     },
+     "soft_books": {
+      "Ф2 (-1.5)": "Nordic Bet",
+      "Ф1 (+1.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "Ф2 (-1.5)": 2.55,
+      "Ф1 (+1.5)": 1.51
+     },
+     "soft_counts": {
+      "Ф2 (-1.5)": 5,
+      "Ф1 (+1.5)": 5
+     },
+     "clean_soft_prices": {
+      "Ф2 (-1.5)": {
+       "Unibet (NL)": 2.55,
+       "Nordic Bet": 2.55,
+       "Unibet (SE)": 2.55,
+       "LeoVegas (SE)": 2.55,
+       "Betsson": 2.55
+      },
+      "Ф1 (+1.5)": {
+       "Unibet (NL)": 1.51,
+       "Unibet (SE)": 1.51,
+       "LeoVegas (SE)": 1.51,
+       "Nordic Bet": 1.48,
+       "Betsson": 1.48
+      }
+     },
+     "books_count": 5
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "1d59e0972c2ae2beb23623669bfbe46b",
+   "sport": "Хоккей",
+   "league": "Allsvenskan (Швеция)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_sweden_allsvenskan",
+   "time_scope": "regular_time",
+   "home": "Nybro Vikings IF",
+   "away": "Visby/Roma HK",
+   "commence_utc": "2026-12-27T14:00:00+00:00",
+   "commence_time": "2026-12-27T14:00:00+00:00",
+   "kickoff_msk": "27.12 17:00 МСК",
+   "bookmakers": 10,
+   "h2h": {
+    "home": 1.58,
+    "away": 2.75,
+    "draw": 4.35
+   },
+   "totals": {
+    "ТБ (5.5)": 1.94,
+    "ТМ (5.5)": 1.85
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.38,
+      "П2": 2.8
+     },
+     "soft_best": {
+      "П1": 1.6,
+      "П2": 2.75,
+      "Х": 4.5
+     },
+     "soft_books": {
+      "П1": "1xBet",
+      "П2": "Betsson",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П1": 1.58,
+      "П2": 2.75,
+      "Х": 4.35
+     },
+     "soft_counts": {
+      "П1": 5,
+      "П2": 2,
+      "Х": 7
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Codere (IT)": 1.63,
+       "1xBet": 1.6,
+       "Marathon Bet": 1.58,
+       "Nordic Bet": 1.45,
+       "Betsson": 1.45
+      },
+      "П2": {
+       "Nordic Bet": 2.75,
+       "Betsson": 2.75
+      },
+      "Х": {
+       "Unibet (SE)": 4.5,
+       "LeoVegas (SE)": 4.5,
+       "Unibet (NL)": 4.4,
+       "Coolbet": 4.35,
+       "Marathon Bet": 4.33,
+       "1xBet": 4.33,
+       "Codere (IT)": 4.3
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (-1.5)": 2.16,
+      "Ф2 (+1.5)": 1.71
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Unibet (SE)",
+      "Ф2 (+1.5)": "Betsson"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.11,
+      "Ф2 (+1.5)": 1.7
+     },
+     "soft_counts": {
+      "Ф1 (-1.5)": 6,
+      "Ф2 (+1.5)": 6
+     },
+     "clean_soft_prices": {
+      "Ф1 (-1.5)": {
+       "Unibet (NL)": 2.16,
+       "Unibet (SE)": 2.16,
+       "LeoVegas (SE)": 2.16,
+       "Nordic Bet": 2.06,
+       "Betsson": 2.06,
+       "1xBet": 2.0
+      },
+      "Ф2 (+1.5)": {
+       "Nordic Bet": 1.71,
+       "Betsson": 1.71,
+       "Unibet (NL)": 1.7,
+       "Unibet (SE)": 1.7,
+       "LeoVegas (SE)": 1.7,
+       "1xBet": 1.65
+      }
+     },
+     "books_count": 6
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.94,
+      "ТМ (5.5)": 1.85
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (NL)",
+      "ТМ (5.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.94,
+      "ТМ (5.5)": 1.85
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 6,
+      "ТМ (5.5)": 6
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Coolbet": 1.95,
+       "Unibet (NL)": 1.94,
+       "Unibet (SE)": 1.94,
+       "LeoVegas (SE)": 1.94,
+       "Marathon Bet": 1.87,
+       "1xBet": 1.87
+      },
+      "ТМ (5.5)": {
+       "Coolbet": 1.86,
+       "Unibet (NL)": 1.85,
+       "Unibet (SE)": 1.85,
+       "LeoVegas (SE)": 1.85,
+       "Marathon Bet": 1.79,
+       "1xBet": 1.74
+      }
+     },
+     "books_count": 6
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "d0ea34770fda79025f6af0e8ae82afc8",
+   "sport": "Хоккей",
+   "league": "Allsvenskan (Швеция)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_sweden_allsvenskan",
+   "time_scope": "regular_time",
+   "home": "AIK",
+   "away": "Leksands IF",
+   "commence_utc": "2026-12-27T17:00:00+00:00",
+   "commence_time": "2026-12-27T17:00:00+00:00",
+   "kickoff_msk": "27.12 20:00 МСК",
+   "bookmakers": 10,
+   "h2h": {
+    "home": 1.59,
+    "away": 2.36,
+    "draw": 4.4
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 2.08
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.62,
+      "П2": 2.21
+     },
+     "soft_best": {
+      "П1": 1.59,
+      "П2": 2.36,
+      "Х": 4.7
+     },
+     "soft_books": {
+      "П1": "Nordic Bet",
+      "П2": "Betsson",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П1": 1.59,
+      "П2": 2.36,
+      "Х": 4.4
+     },
+     "soft_counts": {
+      "П1": 3,
+      "П2": 2,
+      "Х": 7
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (NL)": 1.88,
+       "Nordic Bet": 1.59,
+       "Betsson": 1.59
+      },
+      "П2": {
+       "Nordic Bet": 2.36,
+       "Betsson": 2.36
+      },
+      "Х": {
+       "Unibet (SE)": 4.7,
+       "LeoVegas (SE)": 4.7,
+       "Unibet (NL)": 4.6,
+       "Coolbet": 4.4,
+       "Codere (IT)": 4.2,
+       "Marathon Bet": 4.1,
+       "1xBet": 4.1
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (-1.5)": 2.49,
+      "Ф2 (+1.5)": 1.56
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Betsson",
+      "Ф2 (+1.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.43,
+      "Ф2 (+1.5)": 1.56
+     },
+     "soft_counts": {
+      "Ф1 (-1.5)": 5,
+      "Ф2 (+1.5)": 5
+     },
+     "clean_soft_prices": {
+      "Ф1 (-1.5)": {
+       "Nordic Bet": 2.49,
+       "Betsson": 2.49,
+       "Unibet (NL)": 2.43,
+       "Unibet (SE)": 2.43,
+       "LeoVegas (SE)": 2.43
+      },
+      "Ф2 (+1.5)": {
+       "Unibet (NL)": 1.56,
+       "Unibet (SE)": 1.56,
+       "LeoVegas (SE)": 1.56,
+       "Nordic Bet": 1.5,
+       "Betsson": 1.5
+      }
+     },
+     "books_count": 5
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.73,
+      "ТМ (5.5)": 2.1
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (NL)",
+      "ТМ (5.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.73,
+      "ТМ (5.5)": 2.08
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 6,
+      "ТМ (5.5)": 6
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Coolbet": 1.78,
+       "Unibet (NL)": 1.73,
+       "Unibet (SE)": 1.73,
+       "LeoVegas (SE)": 1.73,
+       "Marathon Bet": 1.7,
+       "1xBet": 1.7
+      },
+      "ТМ (5.5)": {
+       "Unibet (NL)": 2.1,
+       "Unibet (SE)": 2.1,
+       "LeoVegas (SE)": 2.1,
+       "Coolbet": 2.05,
+       "Marathon Bet": 1.98,
+       "1xBet": 1.91
+      }
+     },
+     "books_count": 6
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "f4ae2d3d1d19405e6fbf5cf984c836da",
+   "sport": "Хоккей",
+   "league": "Allsvenskan (Швеция)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_sweden_allsvenskan",
+   "time_scope": "regular_time",
+   "home": "Mora IK",
+   "away": "BIK Karlskoga",
+   "commence_utc": "2026-12-27T17:00:00+00:00",
+   "commence_time": "2026-12-27T17:00:00+00:00",
+   "kickoff_msk": "27.12 20:00 МСК",
+   "bookmakers": 10,
+   "h2h": {
+    "home": 1.69,
+    "away": 2.17,
+    "draw": 3.95
+   },
+   "totals": {},
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.16,
+      "П1": 1.65
+     },
+     "soft_best": {
+      "П2": 2.17,
+      "П1": 1.69,
+      "Х": 4.0
+     },
+     "soft_books": {
+      "П2": "Betsson",
+      "П1": "Betsson",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П2": 2.17,
+      "П1": 1.69,
+      "Х": 3.95
+     },
+     "soft_counts": {
+      "П2": 2,
+      "П1": 2,
+      "Х": 7
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Nordic Bet": 2.17,
+       "Betsson": 2.17
+      },
+      "П1": {
+       "Nordic Bet": 1.69,
+       "Betsson": 1.69
+      },
+      "Х": {
+       "Coolbet": 4.05,
+       "Unibet (SE)": 4.0,
+       "LeoVegas (SE)": 4.0,
+       "Unibet (NL)": 3.95,
+       "Codere (IT)": 3.9,
+       "Marathon Bet": 3.82,
+       "1xBet": 3.82
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф2 (+1.5)": 1.4,
+      "Ф1 (-1.5)": 2.95
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "Unibet (SE)",
+      "Ф1 (-1.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.4,
+      "Ф1 (-1.5)": 2.95
+     },
+     "soft_counts": {
+      "Ф2 (+1.5)": 3,
+      "Ф1 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.5)": {
+       "Unibet (NL)": 1.4,
+       "Unibet (SE)": 1.4,
+       "LeoVegas (SE)": 1.4
+      },
+      "Ф1 (-1.5)": {
+       "Unibet (NL)": 2.95,
+       "Unibet (SE)": 2.95,
+       "LeoVegas (SE)": 2.95
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "cdff3cbc48bb2ddee8d49c7b367c4469",
+   "sport": "Хоккей",
+   "league": "Allsvenskan (Швеция)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_sweden_allsvenskan",
+   "time_scope": "regular_time",
+   "home": "Kalmar HC",
+   "away": "Vimmerby HC",
+   "commence_utc": "2026-12-27T17:00:00+00:00",
+   "commence_time": "2026-12-27T17:00:00+00:00",
+   "kickoff_msk": "27.12 20:00 МСК",
+   "bookmakers": 10,
+   "h2h": {
+    "home": 1.38,
+    "away": 3.7,
+    "draw": 5.05
+   },
+   "totals": {
+    "ТБ (5.5)": 1.8,
+    "ТМ (5.5)": 2.02
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.23,
+      "П2": 3.62
+     },
+     "soft_best": {
+      "П1": 1.43,
+      "П2": 3.7,
+      "Х": 5.6
+     },
+     "soft_books": {
+      "П1": "LeoVegas (SE)",
+      "П2": "Betsson",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П1": 1.38,
+      "П2": 3.7,
+      "Х": 5.05
+     },
+     "soft_counts": {
+      "П1": 8,
+      "П2": 2,
+      "Х": 7
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (SE)": 1.43,
+       "LeoVegas (SE)": 1.43,
+       "Unibet (NL)": 1.4,
+       "Codere (IT)": 1.39,
+       "1xBet": 1.37,
+       "Marathon Bet": 1.36,
+       "Nordic Bet": 1.28,
+       "Betsson": 1.28
+      },
+      "П2": {
+       "Nordic Bet": 3.7,
+       "Betsson": 3.7
+      },
+      "Х": {
+       "Unibet (SE)": 5.6,
+       "LeoVegas (SE)": 5.6,
+       "Unibet (NL)": 5.4,
+       "Marathon Bet": 5.05,
+       "1xBet": 5.05,
+       "Coolbet": 5.0,
+       "Codere (IT)": 4.8
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (-1.5)": 1.71,
+      "Ф2 (+1.5)": 2.17
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Betsson",
+      "Ф2 (+1.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 1.68,
+      "Ф2 (+1.5)": 2.12
+     },
+     "soft_counts": {
+      "Ф1 (-1.5)": 6,
+      "Ф2 (+1.5)": 6
+     },
+     "clean_soft_prices": {
+      "Ф1 (-1.5)": {
+       "Nordic Bet": 1.71,
+       "Betsson": 1.71,
+       "Unibet (NL)": 1.68,
+       "Unibet (SE)": 1.68,
+       "LeoVegas (SE)": 1.68,
+       "1xBet": 1.65
+      },
+      "Ф2 (+1.5)": {
+       "Unibet (NL)": 2.17,
+       "Unibet (SE)": 2.17,
+       "LeoVegas (SE)": 2.17,
+       "Nordic Bet": 2.07,
+       "Betsson": 2.07,
+       "1xBet": 2.0
+      }
+     },
+     "books_count": 6
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.8,
+      "ТМ (5.5)": 2.02
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Coolbet",
+      "ТМ (5.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.8,
+      "ТМ (5.5)": 2.02
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 6,
+      "ТМ (5.5)": 6
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Unibet (NL)": 1.8,
+       "Coolbet": 1.8,
+       "Unibet (SE)": 1.8,
+       "LeoVegas (SE)": 1.8,
+       "Marathon Bet": 1.75,
+       "1xBet": 1.75
+      },
+      "ТМ (5.5)": {
+       "Coolbet": 2.03,
+       "Unibet (NL)": 2.02,
+       "Unibet (SE)": 2.02,
+       "LeoVegas (SE)": 2.02,
+       "Marathon Bet": 1.91,
+       "1xBet": 1.84
+      }
+     },
+     "books_count": 6
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "c41e6498b3d38dcbb832fa904ceb9f3f",
+   "sport": "Хоккей",
+   "league": "Allsvenskan (Швеция)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_sweden_allsvenskan",
+   "time_scope": "regular_time",
+   "home": "Modo Hockey",
+   "away": "Östersunds IK",
+   "commence_utc": "2026-12-27T17:00:00+00:00",
+   "commence_time": "2026-12-27T17:00:00+00:00",
+   "kickoff_msk": "27.12 20:00 МСК",
+   "bookmakers": 10,
+   "h2h": {
+    "home": 1.54,
+    "away": 2.72,
+    "draw": 4.4
+   },
+   "totals": {
+    "ТБ (5.5)": 2.2,
+    "ТМ (5.5)": 1.67
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.41,
+      "П2": 2.72
+     },
+     "soft_best": {
+      "П1": 1.63,
+      "П2": 2.72,
+      "Х": 4.5
+     },
+     "soft_books": {
+      "П1": "Marathon Bet",
+      "П2": "Betsson",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П1": 1.54,
+      "П2": 2.72,
+      "Х": 4.4
+     },
+     "soft_counts": {
+      "П1": 4,
+      "П2": 2,
+      "Х": 7
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "1xBet": 1.65,
+       "Marathon Bet": 1.63,
+       "Nordic Bet": 1.46,
+       "Betsson": 1.46
+      },
+      "П2": {
+       "Nordic Bet": 2.72,
+       "Betsson": 2.72
+      },
+      "Х": {
+       "Unibet (SE)": 4.5,
+       "LeoVegas (SE)": 4.5,
+       "Unibet (NL)": 4.4,
+       "Coolbet": 4.4,
+       "Marathon Bet": 4.2,
+       "1xBet": 4.2,
+       "Codere (IT)": 4.2
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (-1.5)": 2.28,
+      "Ф2 (+1.5)": 1.68
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Unibet (SE)",
+      "Ф2 (+1.5)": "Betsson"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.19,
+      "Ф2 (+1.5)": 1.63
+     },
+     "soft_counts": {
+      "Ф1 (-1.5)": 6,
+      "Ф2 (+1.5)": 6
+     },
+     "clean_soft_prices": {
+      "Ф1 (-1.5)": {
+       "Unibet (NL)": 2.28,
+       "Unibet (SE)": 2.28,
+       "LeoVegas (SE)": 2.28,
+       "Nordic Bet": 2.11,
+       "Betsson": 2.11,
+       "1xBet": 2.08
+      },
+      "Ф2 (+1.5)": {
+       "Nordic Bet": 1.68,
+       "Betsson": 1.68,
+       "Unibet (NL)": 1.63,
+       "Unibet (SE)": 1.63,
+       "LeoVegas (SE)": 1.63,
+       "1xBet": 1.6
+      }
+     },
+     "books_count": 6
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 2.2,
+      "ТМ (5.5)": 1.67
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (SE)",
+      "ТМ (5.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 2.2,
+      "ТМ (5.5)": 1.67
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 5,
+      "ТМ (5.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Unibet (NL)": 2.2,
+       "Unibet (SE)": 2.2,
+       "LeoVegas (SE)": 2.2,
+       "Marathon Bet": 1.99,
+       "1xBet": 1.99
+      },
+      "ТМ (5.5)": {
+       "Marathon Bet": 1.69,
+       "Unibet (NL)": 1.67,
+       "Unibet (SE)": 1.67,
+       "LeoVegas (SE)": 1.67,
+       "1xBet": 1.64
+      }
+     },
+     "books_count": 5
+    }
+   },
+   "_has_team_stats": false
+  }
+ ],
+ "critical_api_failure": false,
+ "failure_reason": "",
+ "credits_spent_stage2": 0
+}
