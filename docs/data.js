@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "29.12.2026 22:30 МСК",
+  "updated_at": "30.12.2026 01:03 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -501,9 +501,9 @@ window.PRO_SPORTIK_DATA = {
       "close_odds": 2.12,
       "odds_close": 2.12,
       "clv_pct": -3.3,
-      "reg_score": null,
-      "final_score": null,
-      "profit_units": 0.0,
+      "reg_score": "1:0",
+      "final_score": "1:0",
+      "profit_units": 1.05,
       "triggers": [
         "ewma_market_liquid"
       ],
@@ -513,10 +513,12 @@ window.PRO_SPORTIK_DATA = {
         "Математический перевес над линией 8.29% при справедливом коэффициенте 1.89"
       ],
       "stake": 20,
-      "status": "PENDING",
+      "status": "WIN",
       "reasoning": "Модель фиксирует ожидаемый тотал на отметке 2.30 гола, тогда как рынок Tipico предлагает завышенные 2.05. Обе команды страдают от нехватки созидателей в финальной трети, а накопленная усталость в Boxing Day-отрезке минимизирует высокий прессинг и интенсивность.",
       "published": true,
-      "clv_captured_at": "2026-12-29T19:30+00:00"
+      "clv_captured_at": "2026-12-29T19:30+00:00",
+      "score": "1:0",
+      "match_est_xg": 2.47
     },
     {
       "id": "2026-12-29-02",
@@ -551,9 +553,9 @@ window.PRO_SPORTIK_DATA = {
       "close_odds": 2.02,
       "odds_close": 2.02,
       "clv_pct": 0.99,
-      "reg_score": null,
-      "final_score": null,
-      "profit_units": 0.0,
+      "reg_score": "0:3",
+      "final_score": "0:3",
+      "profit_units": 1.04,
       "triggers": [
         "ewma_market_liquid",
         "off_table_factor"
@@ -564,10 +566,12 @@ window.PRO_SPORTIK_DATA = {
         "Открытый вертикальный стиль Сток Сити с регулярными провалами в переходных фазах"
       ],
       "stake": 20,
-      "status": "PENDING",
+      "status": "WIN",
       "reasoning": "Коэффициент 2.04 содержит чистый перевес относительно расчетной вероятности (справедливый кэф 1.95, Пуассон 1.78). Неопределенность в тренерском штабе хозяев бьет прежде всего по слаженности оборонительных редутов, что в матче с контратакующим Сток Сити создаст пространство для верхового сценария.",
       "published": true,
-      "clv_captured_at": "2026-12-29T19:30+00:00"
+      "clv_captured_at": "2026-12-29T19:30+00:00",
+      "score": "0:3",
+      "match_est_xg": 2.89
     }
   ],
   "clv_summary": {
@@ -576,7 +580,7 @@ window.PRO_SPORTIK_DATA = {
     "positive_clv_count": 6
   },
   "learning_meta": {
-    "updated_at": "28.12.2026 00:59 МСК",
+    "updated_at": "30.12.2026 01:03 МСК",
     "min_samples": 15,
     "paused_segments": []
   }

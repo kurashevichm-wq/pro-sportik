@@ -1,5 +1,5 @@
 {
-  "updated_at": "28.12.2026 00:59 МСК",
+  "updated_at": "30.12.2026 01:03 МСК",
   "min_samples_rule": 15,
   "segments": {
     "league::НХЛ": {
@@ -123,21 +123,21 @@
       "required_edge_pct": 1.5
     },
     "trigger::off_table_factor": {
-      "count": 4,
-      "wins": 0,
+      "count": 5,
+      "wins": 1,
       "losses": 4,
-      "roi_pct": -100.0,
-      "avg_clv_pct": 0.84,
+      "roi_pct": -59.2,
+      "avg_clv_pct": 0.87,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
     },
     "odds::2.00+": {
-      "count": 4,
-      "wins": 0,
+      "count": 6,
+      "wins": 2,
       "losses": 4,
-      "roi_pct": -100.0,
-      "avg_clv_pct": 0.0,
+      "roi_pct": -31.83,
+      "avg_clv_pct": -0.38,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
@@ -243,11 +243,11 @@
       "required_edge_pct": 1.5
     },
     "market::Тотал": {
-      "count": 1,
-      "wins": 0,
+      "count": 3,
+      "wins": 2,
       "losses": 1,
-      "roi_pct": -100.0,
-      "avg_clv_pct": 3.37,
+      "roi_pct": 36.33,
+      "avg_clv_pct": 0.35,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
@@ -263,11 +263,51 @@
       "required_edge_pct": 1.5
     },
     "trigger::ewma_market_liquid": {
-      "count": 1,
-      "wins": 0,
+      "count": 3,
+      "wins": 2,
       "losses": 1,
-      "roi_pct": -100.0,
-      "avg_clv_pct": 3.37,
+      "roi_pct": 36.33,
+      "avg_clv_pct": 0.35,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 1.5
+    },
+    "league::Вторая лига Англии": {
+      "count": 1,
+      "wins": 1,
+      "losses": 0,
+      "roi_pct": 105.0,
+      "avg_clv_pct": -3.3,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 1.5
+    },
+    "combo::Вторая лига Англии::Тотал": {
+      "count": 1,
+      "wins": 1,
+      "losses": 0,
+      "roi_pct": 105.0,
+      "avg_clv_pct": -3.3,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 1.5
+    },
+    "league::Чемпионшип (Англия)": {
+      "count": 1,
+      "wins": 1,
+      "losses": 0,
+      "roi_pct": 104.0,
+      "avg_clv_pct": 0.99,
+      "status": "NEUTRAL_LEARNING",
+      "priority_weight": 1.0,
+      "required_edge_pct": 1.5
+    },
+    "combo::Чемпионшип (Англия)::Тотал": {
+      "count": 1,
+      "wins": 1,
+      "losses": 0,
+      "roi_pct": 104.0,
+      "avg_clv_pct": 0.99,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
