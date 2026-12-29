@@ -2,7 +2,7 @@
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "29.12.2026 11:28 МСК",
+  "updated_at": "29.12.2026 22:30 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -498,9 +498,9 @@
       "math_edge_pct": 8.29,
       "ewma_edge_pct": 22.32,
       "expected_total": 2.3,
-      "close_odds": null,
-      "odds_close": null,
-      "clv_pct": null,
+      "close_odds": 2.12,
+      "odds_close": 2.12,
+      "clv_pct": -3.3,
       "reg_score": null,
       "final_score": null,
       "profit_units": 0.0,
@@ -515,7 +515,8 @@
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Модель фиксирует ожидаемый тотал на отметке 2.30 гола, тогда как рынок Tipico предлагает завышенные 2.05. Обе команды страдают от нехватки созидателей в финальной трети, а накопленная усталость в Boxing Day-отрезке минимизирует высокий прессинг и интенсивность.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-29T19:30+00:00"
     },
     {
       "id": "2026-12-29-02",
@@ -547,9 +548,9 @@
       "math_edge_pct": 4.67,
       "ewma_edge_pct": 14.41,
       "expected_total": 2.93,
-      "close_odds": null,
-      "odds_close": null,
-      "clv_pct": null,
+      "close_odds": 2.02,
+      "odds_close": 2.02,
+      "clv_pct": 0.99,
       "reg_score": null,
       "final_score": null,
       "profit_units": 0.0,
@@ -565,13 +566,14 @@
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Коэффициент 2.04 содержит чистый перевес относительно расчетной вероятности (справедливый кэф 1.95, Пуассон 1.78). Неопределенность в тренерском штабе хозяев бьет прежде всего по слаженности оборонительных редутов, что в матче с контратакующим Сток Сити создаст пространство для верхового сценария.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-29T19:30+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 9,
-    "avg_clv_pct": 1.97,
-    "positive_clv_count": 5
+    "tracked_count": 11,
+    "avg_clv_pct": 1.4,
+    "positive_clv_count": 6
   },
   "learning_meta": {
     "updated_at": "28.12.2026 00:59 МСК",
