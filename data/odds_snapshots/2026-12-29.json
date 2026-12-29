@@ -1,0 +1,6466 @@
+{
+ "schema_v": 2,
+ "date": "2026-12-29",
+ "fetched_at": "2026-12-29T11:26+03:00",
+ "markets": "h2h,spreads,totals",
+ "region": "eu",
+ "active_leagues_discovered": 6,
+ "discovered_league_names": [
+  "Mestis (Финляндия) [lower] (4)",
+  "PWHL [lower] (2)",
+  "Чемпионшип (Англия) [lower] (12)",
+  "Первая лига Англии [lower] (12)",
+  "АПЛ [top] (3)",
+  "Вторая лига Англии [lower] (12)"
+ ],
+ "leagues": [
+  "icehockey_mestis",
+  "soccer_efl_champ",
+  "soccer_england_league1",
+  "soccer_england_league2"
+ ],
+ "credits_spent_stage1": 12,
+ "credits_remaining": 360,
+ "dynamic_daily_cap": 15,
+ "events": [
+  {
+   "event_id": "45e7ec1fdb917ee46228ace9678560b9",
+   "sport": "Хоккей",
+   "league": "Mestis (Финляндия)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_mestis",
+   "time_scope": "regular_time",
+   "home": "Hermes",
+   "away": "RoKi",
+   "commence_utc": "2026-12-29T16:30:00+00:00",
+   "commence_time": "2026-12-29T16:30:00+00:00",
+   "kickoff_msk": "29.12 19:30 МСК",
+   "bookmakers": 8,
+   "h2h": {
+    "home": 1.81,
+    "away": 1.93,
+    "draw": 4.2
+   },
+   "totals": {
+    "ТБ (5.5)": 1.82,
+    "ТМ (5.5)": 1.87
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.81,
+      "П2": 1.93
+     },
+     "soft_best": {
+      "П1": 1.81,
+      "П2": 1.93,
+      "Х": 4.2
+     },
+     "soft_books": {
+      "П1": "Nordic Bet",
+      "П2": "Nordic Bet",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П1": 1.81,
+      "П2": 1.93,
+      "Х": 4.2
+     },
+     "soft_counts": {
+      "П1": 3,
+      "П2": 3,
+      "Х": 3
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Betsson": 1.81,
+       "Nordic Bet": 1.81,
+       "888sport": 1.8
+      },
+      "П2": {
+       "Betsson": 1.93,
+       "Nordic Bet": 1.93,
+       "888sport": 1.91
+      },
+      "Х": {
+       "Unibet (NL)": 4.2,
+       "Unibet (SE)": 4.2,
+       "1xBet": 3.96
+      }
+     },
+     "books_count": 7
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.82,
+      "ТМ (5.5)": 1.91
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (NL)",
+      "ТМ (5.5)": "888sport"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.82,
+      "ТМ (5.5)": 1.87
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 5,
+      "ТМ (5.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "LeoVegas (SE)": 1.83,
+       "Unibet (NL)": 1.82,
+       "Unibet (SE)": 1.82,
+       "888sport": 1.8,
+       "1xBet": 1.79
+      },
+      "ТМ (5.5)": {
+       "LeoVegas (SE)": 1.92,
+       "888sport": 1.91,
+       "Unibet (NL)": 1.87,
+       "Unibet (SE)": 1.87,
+       "1xBet": 1.81
+      }
+     },
+     "books_count": 5
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (-1.5)": 3.0,
+      "Ф2 (+1.5)": 1.33
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Unibet (NL)",
+      "Ф2 (+1.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 3.0,
+      "Ф2 (+1.5)": 1.33
+     },
+     "soft_counts": {
+      "Ф1 (-1.5)": 3,
+      "Ф2 (+1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф1 (-1.5)": {
+       "888sport": 3.0,
+       "Unibet (NL)": 3.0,
+       "Unibet (SE)": 3.0
+      },
+      "Ф2 (+1.5)": {
+       "888sport": 1.36,
+       "Unibet (NL)": 1.33,
+       "Unibet (SE)": 1.33
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "ebd6a28e3b7c45e63b5cade17c2cf40f",
+   "sport": "Хоккей",
+   "league": "Mestis (Финляндия)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_mestis",
+   "time_scope": "regular_time",
+   "home": "JoKP",
+   "away": "IPK",
+   "commence_utc": "2026-12-29T16:30:00+00:00",
+   "commence_time": "2026-12-29T16:30:00+00:00",
+   "kickoff_msk": "29.12 19:30 МСК",
+   "bookmakers": 8,
+   "h2h": {
+    "home": 1.65,
+    "away": 2.15,
+    "draw": 4.25
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 1.93
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.13,
+      "П1": 1.66
+     },
+     "soft_best": {
+      "П2": 2.15,
+      "П1": 1.65,
+      "Х": 4.25
+     },
+     "soft_books": {
+      "П2": "Nordic Bet",
+      "П1": "Betsson",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П2": 2.15,
+      "П1": 1.65,
+      "Х": 4.25
+     },
+     "soft_counts": {
+      "П2": 3,
+      "П1": 3,
+      "Х": 3
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Betsson": 2.15,
+       "Nordic Bet": 2.15,
+       "888sport": 2.1
+      },
+      "П1": {
+       "888sport": 1.67,
+       "Betsson": 1.65,
+       "Nordic Bet": 1.65
+      },
+      "Х": {
+       "Unibet (NL)": 4.25,
+       "Unibet (SE)": 4.25,
+       "1xBet": 4.05
+      }
+     },
+     "books_count": 7
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.77,
+      "ТМ (5.5)": 2.0
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (SE)",
+      "ТМ (5.5)": "888sport"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.73,
+      "ТМ (5.5)": 1.93
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 5,
+      "ТМ (5.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Unibet (NL)": 1.77,
+       "Unibet (SE)": 1.77,
+       "888sport": 1.73,
+       "LeoVegas (SE)": 1.72,
+       "1xBet": 1.7
+      },
+      "ТМ (5.5)": {
+       "LeoVegas (SE)": 2.02,
+       "888sport": 2.0,
+       "Unibet (NL)": 1.93,
+       "Unibet (SE)": 1.93,
+       "1xBet": 1.91
+      }
+     },
+     "books_count": 5
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф2 (+1.5)": 1.41,
+      "Ф1 (-1.5)": 2.65
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "Unibet (NL)",
+      "Ф1 (-1.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.41,
+      "Ф1 (-1.5)": 2.65
+     },
+     "soft_counts": {
+      "Ф2 (+1.5)": 3,
+      "Ф1 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.5)": {
+       "888sport": 1.44,
+       "Unibet (NL)": 1.41,
+       "Unibet (SE)": 1.41
+      },
+      "Ф1 (-1.5)": {
+       "Unibet (NL)": 2.65,
+       "Unibet (SE)": 2.65,
+       "888sport": 2.62
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "8c2a0db43011dfcf1dfdce7118d8c7f1",
+   "sport": "Хоккей",
+   "league": "Mestis (Финляндия)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_mestis",
+   "time_scope": "regular_time",
+   "home": "Ketterä",
+   "away": "Pyry",
+   "commence_utc": "2026-12-29T16:30:00+00:00",
+   "commence_time": "2026-12-29T16:30:00+00:00",
+   "kickoff_msk": "29.12 19:30 МСК",
+   "bookmakers": 8,
+   "h2h": {
+    "home": 1.53,
+    "away": 2.4,
+    "draw": 4.1
+   },
+   "totals": {
+    "ТБ (5.5)": 1.73,
+    "ТМ (5.5)": 1.97
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.55,
+      "П2": 2.33
+     },
+     "soft_best": {
+      "П1": 1.53,
+      "П2": 2.4,
+      "Х": 4.1
+     },
+     "soft_books": {
+      "П1": "Betsson",
+      "П2": "Nordic Bet",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П1": 1.53,
+      "П2": 2.4,
+      "Х": 4.1
+     },
+     "soft_counts": {
+      "П1": 4,
+      "П2": 3,
+      "Х": 3
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "1xBet": 1.79,
+       "Betsson": 1.53,
+       "Nordic Bet": 1.53,
+       "888sport": 1.53
+      },
+      "П2": {
+       "Betsson": 2.4,
+       "Nordic Bet": 2.4,
+       "888sport": 2.38
+      },
+      "Х": {
+       "1xBet": 4.15,
+       "Unibet (NL)": 4.1,
+       "Unibet (SE)": 4.1
+      }
+     },
+     "books_count": 7
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф1 (-1.5)": 2.38,
+      "Ф2 (+1.5)": 1.51
+     },
+     "soft_books": {
+      "Ф1 (-1.5)": "Unibet (NL)",
+      "Ф2 (+1.5)": "1xBet"
+     },
+     "soft_median": {
+      "Ф1 (-1.5)": 2.38,
+      "Ф2 (+1.5)": 1.5
+     },
+     "soft_counts": {
+      "Ф1 (-1.5)": 4,
+      "Ф2 (+1.5)": 4
+     },
+     "clean_soft_prices": {
+      "Ф1 (-1.5)": {
+       "888sport": 2.38,
+       "Unibet (NL)": 2.38,
+       "Unibet (SE)": 2.38,
+       "1xBet": 2.26
+      },
+      "Ф2 (+1.5)": {
+       "888sport": 1.53,
+       "1xBet": 1.51,
+       "Unibet (NL)": 1.5,
+       "Unibet (SE)": 1.5
+      }
+     },
+     "books_count": 4
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.73,
+      "ТМ (5.5)": 2.0
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (NL)",
+      "ТМ (5.5)": "888sport"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.73,
+      "ТМ (5.5)": 1.97
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 5,
+      "ТМ (5.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "888sport": 1.73,
+       "Unibet (NL)": 1.73,
+       "Unibet (SE)": 1.73,
+       "LeoVegas (SE)": 1.72,
+       "1xBet": 1.7
+      },
+      "ТМ (5.5)": {
+       "LeoVegas (SE)": 2.02,
+       "888sport": 2.0,
+       "Unibet (NL)": 1.97,
+       "Unibet (SE)": 1.97,
+       "1xBet": 1.91
+      }
+     },
+     "books_count": 5
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "84786e3aa7d8c411e22b89a9fb989cca",
+   "sport": "Хоккей",
+   "league": "Mestis (Финляндия)",
+   "tier": "lower",
+   "espn_path": null,
+   "sport_key": "icehockey_mestis",
+   "time_scope": "regular_time",
+   "home": "TUTO Hockey",
+   "away": "Kiekko-Vantaa",
+   "commence_utc": "2026-12-29T16:30:00+00:00",
+   "commence_time": "2026-12-29T16:30:00+00:00",
+   "kickoff_msk": "29.12 19:30 МСК",
+   "bookmakers": 8,
+   "h2h": {
+    "home": 1.62,
+    "away": 2.2,
+    "draw": 4.25
+   },
+   "totals": {
+    "ТБ (5.5)": 1.85,
+    "ТМ (5.5)": 1.82
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.22,
+      "П1": 1.61
+     },
+     "soft_best": {
+      "П2": 2.2,
+      "П1": 1.62,
+      "Х": 4.25
+     },
+     "soft_books": {
+      "П2": "Nordic Bet",
+      "П1": "Nordic Bet",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П2": 2.2,
+      "П1": 1.62,
+      "Х": 4.25
+     },
+     "soft_counts": {
+      "П2": 3,
+      "П1": 3,
+      "Х": 3
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Betsson": 2.2,
+       "Nordic Bet": 2.2,
+       "888sport": 2.2
+      },
+      "П1": {
+       "Betsson": 1.62,
+       "Nordic Bet": 1.62,
+       "888sport": 1.61
+      },
+      "Х": {
+       "Unibet (NL)": 4.25,
+       "Unibet (SE)": 4.25,
+       "1xBet": 4.05
+      }
+     },
+     "books_count": 7
+    },
+    "totals:5.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (5.5)": 1.87,
+      "ТМ (5.5)": 1.85
+     },
+     "soft_books": {
+      "ТБ (5.5)": "Unibet (SE)",
+      "ТМ (5.5)": "888sport"
+     },
+     "soft_median": {
+      "ТБ (5.5)": 1.85,
+      "ТМ (5.5)": 1.82
+     },
+     "soft_counts": {
+      "ТБ (5.5)": 5,
+      "ТМ (5.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (5.5)": {
+       "Unibet (NL)": 1.87,
+       "Unibet (SE)": 1.87,
+       "888sport": 1.85,
+       "LeoVegas (SE)": 1.85,
+       "1xBet": 1.82
+      },
+      "ТМ (5.5)": {
+       "LeoVegas (SE)": 1.88,
+       "888sport": 1.85,
+       "Unibet (NL)": 1.82,
+       "Unibet (SE)": 1.82,
+       "1xBet": 1.77
+      }
+     },
+     "books_count": 5
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {},
+     "soft_best": {
+      "Ф2 (+1.5)": 1.44,
+      "Ф1 (-1.5)": 2.55
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "Unibet (NL)",
+      "Ф1 (-1.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.44,
+      "Ф1 (-1.5)": 2.55
+     },
+     "soft_counts": {
+      "Ф2 (+1.5)": 3,
+      "Ф1 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.5)": {
+       "888sport": 1.44,
+       "Unibet (NL)": 1.44,
+       "Unibet (SE)": 1.44
+      },
+      "Ф1 (-1.5)": {
+       "888sport": 2.62,
+       "Unibet (NL)": 2.55,
+       "Unibet (SE)": 2.55
+      }
+     },
+     "books_count": 3
+    }
+   },
+   "_has_team_stats": false
+  },
+  {
+   "event_id": "e071b095b2c65b9f2657cef50f475b7b",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Wrexham AFC",
+   "away": "Blackburn Rovers",
+   "commence_utc": "2026-12-29T18:00:00+00:00",
+   "commence_time": "2026-12-29T18:00:00+00:00",
+   "kickoff_msk": "29.12 21:00 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.78,
+    "away": 4.4,
+    "draw": 3.5
+   },
+   "totals": {
+    "ТБ (2.5)": 1.98,
+    "ТМ (2.5)": 1.75,
+    "ТБ (2.25)": 1.87,
+    "ТМ (2.25)": 2.03
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 4.8,
+      "П1": 1.82,
+      "Х": 3.63
+     },
+     "soft_best": {
+      "П2": 4.7,
+      "П1": 1.8,
+      "Х": 3.6
+     },
+     "soft_books": {
+      "П2": "Nordic Bet",
+      "П1": "Codere (IT)",
+      "Х": "Coolbet"
+     },
+     "soft_median": {
+      "П2": 4.4,
+      "П1": 1.78,
+      "Х": 3.5
+     },
+     "soft_counts": {
+      "П2": 17,
+      "П1": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Tipico": 4.7,
+       "Nordic Bet": 4.7,
+       "Betsson": 4.65,
+       "LeoVegas (SE)": 4.6,
+       "Codere (IT)": 4.6,
+       "Unibet (SE)": 4.5,
+       "Coolbet": 4.5,
+       "Betclic (FR)": 4.45
+      },
+      "П1": {
+       "LeoVegas (SE)": 1.8,
+       "Codere (IT)": 1.8,
+       "1xBet": 1.8,
+       "888sport": 1.8,
+       "William Hill": 1.8,
+       "Nordic Bet": 1.79,
+       "Unibet (SE)": 1.78,
+       "Betsson": 1.78
+      },
+      "Х": {
+       "LeoVegas (SE)": 3.65,
+       "Coolbet": 3.6,
+       "1xBet": 3.52,
+       "Marathon Bet": 3.52,
+       "Unibet (SE)": 3.5,
+       "Codere (IT)": 3.5,
+       "Winamax (DE)": 3.5,
+       "Tipico": 3.5
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 2.08,
+      "ТМ (2.5)": 1.77
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.98,
+      "ТМ (2.5)": 1.75
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 11,
+      "ТМ (2.5)": 11
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 2.09,
+       "Nordic Bet": 2.08,
+       "Coolbet": 2.03,
+       "1xBet": 1.99,
+       "Marathon Bet": 1.99,
+       "LeoVegas (SE)": 1.98,
+       "Codere (IT)": 1.97,
+       "Unibet (SE)": 1.95
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 1.77,
+       "Unibet (NL)": 1.77,
+       "1xBet": 1.76,
+       "Coolbet": 1.76,
+       "Marathon Bet": 1.76,
+       "LeoVegas (SE)": 1.75,
+       "Tipico": 1.75,
+       "Betsson": 1.74
+      }
+     },
+     "books_count": 11
+    },
+    "spread:-0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.75)": 1.83,
+      "Ф1 (-0.75)": 2.09
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.87,
+      "ТМ (2.25)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "1464e5b2d666925ef7cf20fdc9540e0e",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Middlesbrough",
+   "away": "Bolton Wanderers",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.35,
+    "away": 7.09,
+    "draw": 5.15
+   },
+   "totals": {
+    "ТБ (3.5)": 2.05,
+    "ТМ (3.5)": 1.69,
+    "ТБ (3.25)": 2.02,
+    "ТМ (3.25)": 1.88
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 7.35,
+      "П1": 1.39,
+      "Х": 5.53
+     },
+     "soft_best": {
+      "П2": 7.71,
+      "П1": 1.4,
+      "Х": 5.3
+     },
+     "soft_books": {
+      "П2": "Nordic Bet",
+      "П1": "Codere (IT)",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П2": 7.09,
+      "П1": 1.35,
+      "Х": 5.15
+     },
+     "soft_counts": {
+      "П2": 17,
+      "П1": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (SE)": 8.0,
+       "Nordic Bet": 7.71,
+       "Betsson": 7.6,
+       "PMU (FR)": 7.5,
+       "Unibet (NL)": 7.5,
+       "Coolbet": 7.5,
+       "Tipico": 7.2,
+       "Marathon Bet": 7.1
+      },
+      "П1": {
+       "LeoVegas (SE)": 1.4,
+       "Codere (IT)": 1.4,
+       "Coolbet": 1.37,
+       "1xBet": 1.36,
+       "Nordic Bet": 1.36,
+       "888sport": 1.36,
+       "William Hill": 1.36,
+       "Betclic (FR)": 1.35
+      },
+      "Х": {
+       "LeoVegas (SE)": 5.4,
+       "Unibet (SE)": 5.3,
+       "Winamax (DE)": 5.3,
+       "Tipico": 5.3,
+       "Coolbet": 5.25,
+       "Nordic Bet": 5.2,
+       "1xBet": 5.15,
+       "Betsson": 5.15
+      }
+     },
+     "books_count": 18
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.09,
+      "ТМ (3.5)": 1.7
+     },
+     "soft_books": {
+      "ТБ (3.5)": "1xBet",
+      "ТМ (3.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.05,
+      "ТМ (3.5)": 1.69
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 9,
+      "ТМ (3.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "Coolbet": 2.12,
+       "1xBet": 2.09,
+       "Marathon Bet": 2.09,
+       "Unibet (SE)": 2.05,
+       "LeoVegas (SE)": 2.05,
+       "Unibet (NL)": 2.05,
+       "Codere (IT)": 2.05,
+       "Tipico": 1.97
+      },
+      "ТМ (3.5)": {
+       "Unibet (SE)": 1.7,
+       "Unibet (NL)": 1.7,
+       "Tipico": 1.7,
+       "Coolbet": 1.7,
+       "1xBet": 1.69,
+       "Marathon Bet": 1.69,
+       "LeoVegas (SE)": 1.68,
+       "Codere (IT)": 1.66
+      }
+     },
+     "books_count": 9
+    },
+    "spread:-1.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.5)": 1.85,
+      "Ф1 (-1.5)": 2.07
+     },
+     "soft_best": {
+      "Ф2 (+1.5)": 1.77,
+      "Ф1 (-1.5)": 1.96
+     },
+     "soft_books": {
+      "Ф2 (+1.5)": "1xBet",
+      "Ф1 (-1.5)": "1xBet"
+     },
+     "soft_median": {
+      "Ф2 (+1.5)": 1.77,
+      "Ф1 (-1.5)": 1.96
+     },
+     "soft_counts": {
+      "Ф2 (+1.5)": 3,
+      "Ф1 (-1.5)": 3
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.5)": {
+       "Coolbet": 1.8,
+       "1xBet": 1.77,
+       "Marathon Bet": 1.77
+      },
+      "Ф1 (-1.5)": {
+       "Coolbet": 1.98,
+       "1xBet": 1.96,
+       "Marathon Bet": 1.96
+      }
+     },
+     "books_count": 4
+    },
+    "totals:3.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.25)": 2.02,
+      "ТМ (3.25)": 1.88
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "d81204c5ccbb5c398f828485430bd212",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Bristol City",
+   "away": "Stoke City",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 3.05,
+    "away": 2.25,
+    "draw": 3.3
+   },
+   "totals": {
+    "ТБ (2.5)": 2.0,
+    "ТМ (2.5)": 1.74,
+    "ТБ (2.25)": 1.88,
+    "ТМ (2.25)": 2.01
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 3.15,
+      "П2": 2.36,
+      "Х": 3.45
+     },
+     "soft_best": {
+      "П1": 3.1,
+      "П2": 2.33,
+      "Х": 3.35
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Nordic Bet",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П1": 3.05,
+      "П2": 2.25,
+      "Х": 3.3
+     },
+     "soft_counts": {
+      "П1": 17,
+      "П2": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Tipico": 3.2,
+       "Codere (IT)": 3.1,
+       "Coolbet": 3.1,
+       "888sport": 3.1,
+       "William Hill": 3.1,
+       "Nordic Bet": 3.07,
+       "Unibet (SE)": 3.05,
+       "LeoVegas (SE)": 3.05
+      },
+      "П2": {
+       "LeoVegas (SE)": 2.35,
+       "Nordic Bet": 2.33,
+       "Betsson": 2.32,
+       "1xBet": 2.3,
+       "Coolbet": 2.3,
+       "Marathon Bet": 2.28,
+       "Codere (IT)": 2.27,
+       "888sport": 2.25
+      },
+      "Х": {
+       "Codere (IT)": 3.4,
+       "Unibet (SE)": 3.35,
+       "LeoVegas (SE)": 3.35,
+       "Nordic Bet": 3.31,
+       "Tipico": 3.3,
+       "Betsson": 3.3,
+       "Coolbet": 3.3,
+       "888sport": 3.3
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 2.04,
+      "ТМ (2.5)": 1.75
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Betsson",
+      "ТМ (2.5)": "Tipico"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 2.0,
+      "ТМ (2.5)": 1.74
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 11,
+      "ТМ (2.5)": 11
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Coolbet": 2.06,
+       "Betsson": 2.04,
+       "1xBet": 2.03,
+       "Marathon Bet": 2.03,
+       "Nordic Bet": 2.02,
+       "Unibet (SE)": 2.0,
+       "Unibet (NL)": 2.0,
+       "Codere (IT)": 1.99
+      },
+      "ТМ (2.5)": {
+       "Betsson": 1.77,
+       "Tipico": 1.75,
+       "Nordic Bet": 1.75,
+       "Unibet (SE)": 1.74,
+       "Unibet (NL)": 1.74,
+       "Coolbet": 1.74,
+       "LeoVegas (SE)": 1.73,
+       "1xBet": 1.73
+      }
+     },
+     "books_count": 11
+    },
+    "spread:+0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+0.25)": 1.88,
+      "Ф2 (-0.25)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.88,
+      "ТМ (2.25)": 2.01
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "99af2e7079e930122d2be1d425da4bb7",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Burnley",
+   "away": "Lincoln City",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.2,
+    "away": 3.15,
+    "draw": 3.3
+   },
+   "totals": {
+    "ТБ (2.5)": 1.85,
+    "ТМ (2.5)": 1.88
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.27,
+      "П2": 3.37,
+      "Х": 3.4
+     },
+     "soft_best": {
+      "П1": 2.26,
+      "П2": 3.26,
+      "Х": 3.4
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Nordic Bet",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П1": 2.2,
+      "П2": 3.15,
+      "Х": 3.3
+     },
+     "soft_counts": {
+      "П1": 17,
+      "П2": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "LeoVegas (SE)": 2.3,
+       "Codere (IT)": 2.26,
+       "Nordic Bet": 2.23,
+       "1xBet": 2.22,
+       "Betsson": 2.22,
+       "Coolbet": 2.2,
+       "Marathon Bet": 2.2,
+       "888sport": 2.2
+      },
+      "П2": {
+       "Tipico": 3.3,
+       "Nordic Bet": 3.26,
+       "Betsson": 3.25,
+       "Codere (IT)": 3.2,
+       "888sport": 3.2,
+       "William Hill": 3.2,
+       "Unibet (SE)": 3.15,
+       "LeoVegas (SE)": 3.15
+      },
+      "Х": {
+       "Unibet (SE)": 3.4,
+       "LeoVegas (SE)": 3.4,
+       "Coolbet": 3.4,
+       "1xBet": 3.35,
+       "Marathon Bet": 3.35,
+       "Nordic Bet": 3.31,
+       "Unibet (NL)": 3.3,
+       "Winamax (DE)": 3.3
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.94,
+      "ТМ (2.5)": 1.94
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.9,
+      "ТМ (2.5)": 1.88
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.85,
+      "ТМ (2.5)": 1.88
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 11,
+      "ТМ (2.5)": 11
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 1.92,
+       "Nordic Bet": 1.9,
+       "Coolbet": 1.89,
+       "1xBet": 1.86,
+       "Marathon Bet": 1.86,
+       "LeoVegas (SE)": 1.85,
+       "Codere (IT)": 1.85,
+       "Unibet (SE)": 1.83
+      },
+      "ТМ (2.5)": {
+       "Coolbet": 1.89,
+       "Unibet (SE)": 1.88,
+       "Unibet (NL)": 1.88,
+       "1xBet": 1.88,
+       "Betsson": 1.88,
+       "Marathon Bet": 1.88,
+       "Tipico": 1.87,
+       "LeoVegas (SE)": 1.85
+      }
+     },
+     "books_count": 12
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.25)": 1.95,
+      "Ф2 (+0.25)": 1.95
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "329f6584171248cf65e86ad42b7934fb",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Norwich City",
+   "away": "Charlton Athletic",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.52,
+    "away": 5.25,
+    "draw": 4.3
+   },
+   "totals": {
+    "ТБ (2.5)": 1.56,
+    "ТМ (2.5)": 2.26,
+    "ТБ (2.75)": 1.83,
+    "ТМ (2.75)": 2.08
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 5.61,
+      "П1": 1.57,
+      "Х": 4.51
+     },
+     "soft_best": {
+      "П2": 5.8,
+      "П1": 1.56,
+      "Х": 4.4
+     },
+     "soft_books": {
+      "П2": "Unibet (SE)",
+      "П1": "Codere (IT)",
+      "Х": "Codere (IT)"
+     },
+     "soft_median": {
+      "П2": 5.25,
+      "П1": 1.52,
+      "Х": 4.3
+     },
+     "soft_counts": {
+      "П2": 17,
+      "П1": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Nordic Bet": 5.84,
+       "Unibet (SE)": 5.8,
+       "Betsson": 5.8,
+       "Unibet (NL)": 5.6,
+       "Marathon Bet": 5.55,
+       "Tipico": 5.5,
+       "1xBet": 5.44,
+       "PMU (FR)": 5.4
+      },
+      "П1": {
+       "LeoVegas (SE)": 1.57,
+       "Codere (IT)": 1.56,
+       "Coolbet": 1.55,
+       "William Hill": 1.55,
+       "1xBet": 1.53,
+       "Nordic Bet": 1.53,
+       "888sport": 1.53,
+       "Winamax (DE)": 1.52
+      },
+      "Х": {
+       "LeoVegas (SE)": 4.4,
+       "Codere (IT)": 4.4,
+       "Tipico": 4.4,
+       "Coolbet": 4.4,
+       "Unibet (SE)": 4.35,
+       "Nordic Bet": 4.31,
+       "1xBet": 4.3,
+       "Betsson": 4.3
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.62,
+      "ТМ (2.5)": 2.3
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.56,
+      "ТМ (2.5)": 2.26
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 1.65,
+       "Nordic Bet": 1.62,
+       "1xBet": 1.59,
+       "Marathon Bet": 1.59,
+       "LeoVegas (SE)": 1.57,
+       "Unibet (SE)": 1.56,
+       "Unibet (NL)": 1.56,
+       "Codere (IT)": 1.56
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 2.3,
+       "Unibet (NL)": 2.3,
+       "Tipico": 2.3,
+       "1xBet": 2.27,
+       "Marathon Bet": 2.27,
+       "LeoVegas (SE)": 2.25,
+       "Betsson": 2.25,
+       "Codere (IT)": 2.22
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-1.00": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.0)": 1.94,
+      "Ф1 (-1.0)": 1.96
+     },
+     "soft_best": {
+      "Ф2 (+1.0)": 1.89,
+      "Ф1 (-1.0)": 1.84
+     },
+     "soft_books": {
+      "Ф2 (+1.0)": "Marathon Bet",
+      "Ф1 (-1.0)": "Marathon Bet"
+     },
+     "soft_median": {
+      "Ф2 (+1.0)": 1.89,
+      "Ф1 (-1.0)": 1.86
+     },
+     "soft_counts": {
+      "Ф2 (+1.0)": 2,
+      "Ф1 (-1.0)": 2
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.0)": {
+       "Coolbet": 1.89,
+       "Marathon Bet": 1.89
+      },
+      "Ф1 (-1.0)": {
+       "Coolbet": 1.89,
+       "Marathon Bet": 1.84
+      }
+     },
+     "books_count": 3
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.83,
+      "ТМ (2.75)": 2.08
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "052cf565c951029b5c3a3fb75ba31b62",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Derby County",
+   "away": "Sheffield United",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 3.3,
+    "away": 2.14,
+    "draw": 3.25
+   },
+   "totals": {
+    "ТБ (2.5)": 1.94,
+    "ТМ (2.5)": 1.77,
+    "ТБ (2.25)": 1.84,
+    "ТМ (2.25)": 2.06
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 3.52,
+      "П2": 2.24,
+      "Х": 3.33
+     },
+     "soft_best": {
+      "П1": 3.4,
+      "П2": 2.2,
+      "Х": 3.32
+     },
+     "soft_books": {
+      "П1": "Coolbet",
+      "П2": "Codere (IT)",
+      "Х": "1xBet"
+     },
+     "soft_median": {
+      "П1": 3.3,
+      "П2": 2.14,
+      "Х": 3.25
+     },
+     "soft_counts": {
+      "П1": 17,
+      "П2": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Tipico": 3.4,
+       "Coolbet": 3.4,
+       "Nordic Bet": 3.37,
+       "Codere (IT)": 3.35,
+       "Betsson": 3.35,
+       "1xBet": 3.33,
+       "Marathon Bet": 3.32,
+       "Unibet (SE)": 3.3
+      },
+      "П2": {
+       "LeoVegas (SE)": 2.2,
+       "Codere (IT)": 2.2,
+       "Betsson": 2.18,
+       "Nordic Bet": 2.18,
+       "Coolbet": 2.17,
+       "888sport": 2.15,
+       "William Hill": 2.15,
+       "Unibet (SE)": 2.14
+      },
+      "Х": {
+       "LeoVegas (SE)": 3.4,
+       "1xBet": 3.32,
+       "Marathon Bet": 3.32,
+       "Nordic Bet": 3.31,
+       "Unibet (SE)": 3.3,
+       "Winamax (DE)": 3.3,
+       "Betsson": 3.3,
+       "Betclic (FR)": 3.25
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 2.02,
+      "ТМ (2.5)": 1.8
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Marathon Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.94,
+      "ТМ (2.5)": 1.77
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 11,
+      "ТМ (2.5)": 11
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 2.04,
+       "Nordic Bet": 2.02,
+       "Coolbet": 2.01,
+       "LeoVegas (SE)": 1.95,
+       "Codere (IT)": 1.95,
+       "1xBet": 1.94,
+       "Marathon Bet": 1.94,
+       "Unibet (SE)": 1.93
+      },
+      "ТМ (2.5)": {
+       "1xBet": 1.8,
+       "Marathon Bet": 1.8,
+       "Unibet (SE)": 1.79,
+       "Unibet (NL)": 1.79,
+       "Coolbet": 1.78,
+       "LeoVegas (SE)": 1.77,
+       "Betsson": 1.77,
+       "Tipico": 1.75
+      }
+     },
+     "books_count": 11
+    },
+    "spread:+0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+0.25)": 1.99,
+      "Ф2 (-0.25)": 1.92
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.84,
+      "ТМ (2.25)": 2.06
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "4ab02caf3f250a3f93f2bef187c94082",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Millwall",
+   "away": "Portsmouth",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.95,
+    "away": 3.8,
+    "draw": 3.34
+   },
+   "totals": {
+    "ТБ (2.5)": 2.02,
+    "ТМ (2.5)": 1.73,
+    "ТБ (2.25)": 1.84,
+    "ТМ (2.25)": 2.06
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.96,
+      "П2": 4.18,
+      "Х": 3.52
+     },
+     "soft_best": {
+      "П1": 1.99,
+      "П2": 3.92,
+      "Х": 3.4
+     },
+     "soft_books": {
+      "П1": "Codere (IT)",
+      "П2": "Nordic Bet",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П1": 1.95,
+      "П2": 3.8,
+      "Х": 3.34
+     },
+     "soft_counts": {
+      "П1": 17,
+      "П2": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (SE)": 2.02,
+       "Codere (IT)": 1.99,
+       "LeoVegas (SE)": 1.98,
+       "Coolbet": 1.98,
+       "Unibet (NL)": 1.97,
+       "1xBet": 1.97,
+       "Nordic Bet": 1.97,
+       "Betsson": 1.95
+      },
+      "П2": {
+       "Tipico": 4.0,
+       "Nordic Bet": 3.92,
+       "Betsson": 3.9,
+       "888sport": 3.9,
+       "William Hill": 3.9,
+       "LeoVegas (SE)": 3.85,
+       "Coolbet": 3.85,
+       "Codere (IT)": 3.8
+      },
+      "Х": {
+       "LeoVegas (SE)": 3.45,
+       "Unibet (SE)": 3.4,
+       "Codere (IT)": 3.4,
+       "Tipico": 3.4,
+       "Coolbet": 3.4,
+       "Nordic Bet": 3.38,
+       "Winamax (DE)": 3.35,
+       "Betsson": 3.35
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 2.08,
+      "ТМ (2.5)": 1.78
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 2.02,
+      "ТМ (2.5)": 1.73
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 11,
+      "ТМ (2.5)": 11
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 2.09,
+       "Nordic Bet": 2.08,
+       "Coolbet": 2.06,
+       "1xBet": 2.04,
+       "Marathon Bet": 2.04,
+       "LeoVegas (SE)": 2.02,
+       "Codere (IT)": 2.02,
+       "Unibet (SE)": 1.94
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 1.78,
+       "Unibet (NL)": 1.78,
+       "Betsson": 1.74,
+       "Coolbet": 1.74,
+       "1xBet": 1.73,
+       "Marathon Bet": 1.73,
+       "Tipico": 1.72,
+       "Nordic Bet": 1.72
+      }
+     },
+     "books_count": 11
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.5)": 1.97,
+      "Ф2 (+0.5)": 1.93
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.84,
+      "ТМ (2.25)": 2.06
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "9ff1eae910f9d622906b6d019f1a6569",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "West Bromwich Albion",
+   "away": "Preston North End",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.4,
+    "away": 6.95,
+    "draw": 4.5
+   },
+   "totals": {
+    "ТБ (2.5)": 1.68,
+    "ТМ (2.5)": 2.08,
+    "ТБ (2.75)": 1.98,
+    "ТМ (2.75)": 1.91
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 7.36,
+      "П1": 1.45,
+      "Х": 4.78
+     },
+     "soft_best": {
+      "П2": 7.5,
+      "П1": 1.45,
+      "Х": 4.7
+     },
+     "soft_books": {
+      "П2": "Unibet (NL)",
+      "П1": "Codere (IT)",
+      "Х": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "П2": 6.95,
+      "П1": 1.4,
+      "Х": 4.5
+     },
+     "soft_counts": {
+      "П2": 17,
+      "П1": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (SE)": 8.0,
+       "Unibet (NL)": 7.5,
+       "Nordic Bet": 7.32,
+       "Betsson": 7.3,
+       "Coolbet": 7.25,
+       "Tipico": 7.2,
+       "PMU (FR)": 7.0,
+       "1xBet": 6.96
+      },
+      "П1": {
+       "LeoVegas (SE)": 1.45,
+       "Codere (IT)": 1.45,
+       "Coolbet": 1.43,
+       "1xBet": 1.42,
+       "Betsson": 1.42,
+       "Nordic Bet": 1.42,
+       "Winamax (DE)": 1.41,
+       "Marathon Bet": 1.41
+      },
+      "Х": {
+       "Unibet (SE)": 4.7,
+       "LeoVegas (SE)": 4.7,
+       "Tipico": 4.6,
+       "Nordic Bet": 4.56,
+       "Betsson": 4.55,
+       "Unibet (NL)": 4.5,
+       "Codere (IT)": 4.5,
+       "1xBet": 4.5
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.74,
+      "ТМ (2.5)": 2.09
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Coolbet",
+      "ТМ (2.5)": "Betsson"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.68,
+      "ТМ (2.5)": 2.08
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 11,
+      "ТМ (2.5)": 11
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 1.74,
+       "Coolbet": 1.74,
+       "Nordic Bet": 1.72,
+       "1xBet": 1.7,
+       "Marathon Bet": 1.7,
+       "Unibet (SE)": 1.68,
+       "LeoVegas (SE)": 1.68,
+       "Unibet (NL)": 1.68
+      },
+      "ТМ (2.5)": {
+       "Tipico": 2.1,
+       "Betsson": 2.09,
+       "LeoVegas (SE)": 2.08,
+       "1xBet": 2.08,
+       "Nordic Bet": 2.08,
+       "Marathon Bet": 2.08,
+       "Unibet (SE)": 2.07,
+       "Unibet (NL)": 2.07
+      }
+     },
+     "books_count": 11
+    },
+    "spread:-1.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.25)": 1.9,
+      "Ф1 (-1.25)": 2.01
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.98,
+      "ТМ (2.75)": 1.91
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "4e17fad141a9395cd652d186d98607ea",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Swansea City",
+   "away": "Queens Park Rangers",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.02,
+    "away": 3.3,
+    "draw": 3.58
+   },
+   "totals": {
+    "ТБ (2.5)": 1.62,
+    "ТМ (2.5)": 2.17,
+    "ТБ (2.75)": 1.86,
+    "ТМ (2.75)": 2.04
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.53,
+      "П1": 2.08,
+      "Х": 3.75
+     },
+     "soft_best": {
+      "П2": 3.45,
+      "П1": 2.06,
+      "Х": 3.65
+     },
+     "soft_books": {
+      "П2": "Nordic Bet",
+      "П1": "Codere (IT)",
+      "Х": "Codere (IT)"
+     },
+     "soft_median": {
+      "П2": 3.3,
+      "П1": 2.02,
+      "Х": 3.58
+     },
+     "soft_counts": {
+      "П2": 17,
+      "П1": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Tipico": 3.5,
+       "Nordic Bet": 3.45,
+       "Betsson": 3.45,
+       "Unibet (SE)": 3.35,
+       "LeoVegas (SE)": 3.35,
+       "Codere (IT)": 3.35,
+       "1xBet": 3.33,
+       "Marathon Bet": 3.32
+      },
+      "П1": {
+       "LeoVegas (SE)": 2.08,
+       "Codere (IT)": 2.06,
+       "Coolbet": 2.05,
+       "888sport": 2.05,
+       "William Hill": 2.05,
+       "1xBet": 2.04,
+       "Nordic Bet": 2.03,
+       "Unibet (SE)": 2.02
+      },
+      "Х": {
+       "LeoVegas (SE)": 3.7,
+       "Codere (IT)": 3.65,
+       "Nordic Bet": 3.63,
+       "Unibet (SE)": 3.6,
+       "Winamax (DE)": 3.6,
+       "Tipico": 3.6,
+       "Betsson": 3.6,
+       "Coolbet": 3.6
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.71,
+      "ТМ (2.5)": 2.22
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (NL)",
+      "ТМ (2.5)": "Nordic Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.62,
+      "ТМ (2.5)": 2.17
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (SE)": 1.71,
+       "Unibet (NL)": 1.71,
+       "Betsson": 1.65,
+       "1xBet": 1.63,
+       "Marathon Bet": 1.63,
+       "LeoVegas (SE)": 1.62,
+       "PMU (FR)": 1.62,
+       "Nordic Bet": 1.62
+      },
+      "ТМ (2.5)": {
+       "Betsson": 2.25,
+       "Nordic Bet": 2.22,
+       "Tipico": 2.2,
+       "1xBet": 2.19,
+       "Marathon Bet": 2.19,
+       "LeoVegas (SE)": 2.15,
+       "Codere (IT)": 2.14,
+       "Unibet (SE)": 2.04
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.5)": 1.83,
+      "Ф1 (-0.5)": 2.08
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.86,
+      "ТМ (2.75)": 2.04
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "dd1720cb77d181b17fd0b9da9685f471",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Watford",
+   "away": "Wolverhampton Wanderers",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 4.8,
+    "away": 1.61,
+    "draw": 4.0
+   },
+   "totals": {
+    "ТБ (2.5)": 1.64,
+    "ТМ (2.5)": 2.15,
+    "ТБ (2.75)": 1.86,
+    "ТМ (2.75)": 2.03
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 5.03,
+      "П2": 1.66,
+      "Х": 4.32
+     },
+     "soft_best": {
+      "П1": 5.0,
+      "П2": 1.65,
+      "Х": 4.2
+     },
+     "soft_books": {
+      "П1": "Coolbet",
+      "П2": "Codere (IT)",
+      "Х": "Coolbet"
+     },
+     "soft_median": {
+      "П1": 4.8,
+      "П2": 1.61,
+      "Х": 4.0
+     },
+     "soft_counts": {
+      "П1": 17,
+      "П2": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (SE)": 5.1,
+       "Coolbet": 5.0,
+       "Unibet (NL)": 4.9,
+       "Codere (IT)": 4.9,
+       "Tipico": 4.9,
+       "Nordic Bet": 4.9,
+       "Betsson": 4.85,
+       "Marathon Bet": 4.85
+      },
+      "П2": {
+       "LeoVegas (SE)": 1.67,
+       "Codere (IT)": 1.65,
+       "1xBet": 1.63,
+       "Nordic Bet": 1.63,
+       "Betsson": 1.62,
+       "Coolbet": 1.62,
+       "William Hill": 1.62,
+       "Marathon Bet": 1.61
+      },
+      "Х": {
+       "LeoVegas (SE)": 4.2,
+       "Coolbet": 4.2,
+       "Nordic Bet": 4.16,
+       "Betsson": 4.15,
+       "Unibet (SE)": 4.1,
+       "Winamax (DE)": 4.1,
+       "1xBet": 4.05,
+       "Marathon Bet": 4.05
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.66,
+      "ТМ (2.5)": 2.22
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (NL)",
+      "ТМ (2.5)": "Nordic Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.64,
+      "ТМ (2.5)": 2.15
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (SE)": 1.66,
+       "Unibet (NL)": 1.66,
+       "1xBet": 1.65,
+       "Betsson": 1.65,
+       "Marathon Bet": 1.65,
+       "Nordic Bet": 1.62,
+       "Codere (IT)": 1.61,
+       "LeoVegas (SE)": 1.6
+      },
+      "ТМ (2.5)": {
+       "Betsson": 2.25,
+       "Nordic Bet": 2.22,
+       "Tipico": 2.2,
+       "LeoVegas (SE)": 2.18,
+       "1xBet": 2.15,
+       "Marathon Bet": 2.15,
+       "Codere (IT)": 2.14,
+       "Unibet (SE)": 2.12
+      }
+     },
+     "books_count": 10
+    },
+    "spread:+0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+0.75)": 2.08,
+      "Ф2 (-0.75)": 1.84
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.86,
+      "ТМ (2.75)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "da614c397d7e606863247ea98b998b13",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Birmingham City",
+   "away": "Cardiff City",
+   "commence_utc": "2026-12-29T20:00:00+00:00",
+   "commence_time": "2026-12-29T20:00:00+00:00",
+   "kickoff_msk": "29.12 23:00 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 1.8,
+    "away": 3.55,
+    "draw": 4.0
+   },
+   "totals": {
+    "ТБ (3.5)": 1.87,
+    "ТМ (3.5)": 1.86
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.89,
+      "П2": 3.66,
+      "Х": 4.34
+     },
+     "soft_best": {
+      "П1": 1.88,
+      "П2": 3.65,
+      "Х": 4.2
+     },
+     "soft_books": {
+      "П1": "Betsson",
+      "П2": "Unibet (NL)",
+      "Х": "Codere (IT)"
+     },
+     "soft_median": {
+      "П1": 1.8,
+      "П2": 3.55,
+      "Х": 4.0
+     },
+     "soft_counts": {
+      "П1": 17,
+      "П2": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "LeoVegas (SE)": 1.9,
+       "Betsson": 1.88,
+       "Nordic Bet": 1.88,
+       "Coolbet": 1.87,
+       "Codere (IT)": 1.86,
+       "888sport": 1.83,
+       "William Hill": 1.83,
+       "1xBet": 1.82
+      },
+      "П2": {
+       "Unibet (SE)": 3.8,
+       "Unibet (NL)": 3.65,
+       "Tipico": 3.6,
+       "Coolbet": 3.6,
+       "Marathon Bet": 3.6,
+       "1xBet": 3.58,
+       "Nordic Bet": 3.56,
+       "PMU (FR)": 3.55
+      },
+      "Х": {
+       "LeoVegas (SE)": 4.2,
+       "Codere (IT)": 4.2,
+       "Tipico": 4.2,
+       "1xBet": 4.15,
+       "Marathon Bet": 4.15,
+       "Unibet (SE)": 4.1,
+       "Nordic Bet": 4.07,
+       "Betsson": 4.05
+      }
+     },
+     "books_count": 18
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.5)": 1.91,
+      "ТМ (3.5)": 1.98
+     },
+     "soft_best": {
+      "ТБ (3.5)": 1.97,
+      "ТМ (3.5)": 1.88
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Unibet (NL)",
+      "ТМ (3.5)": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 1.87,
+      "ТМ (3.5)": 1.86
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 9,
+      "ТМ (3.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "Unibet (SE)": 1.97,
+       "Unibet (NL)": 1.97,
+       "PMU (FR)": 1.87,
+       "Tipico": 1.87,
+       "Coolbet": 1.87,
+       "1xBet": 1.86,
+       "Marathon Bet": 1.86,
+       "LeoVegas (SE)": 1.83
+      },
+      "ТМ (3.5)": {
+       "Coolbet": 1.9,
+       "LeoVegas (SE)": 1.88,
+       "1xBet": 1.88,
+       "Marathon Bet": 1.88,
+       "Codere (IT)": 1.86,
+       "Tipico": 1.77,
+       "Unibet (SE)": 1.76,
+       "Unibet (NL)": 1.76
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.5)": 1.89,
+      "Ф2 (+0.5)": 2.01
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "3cbc4bf7f4501bec1088b15aa1fd19e7",
+   "sport": "Футбол",
+   "league": "Чемпионшип (Англия)",
+   "tier": "lower",
+   "espn_path": "soccer/eng.2",
+   "sport_key": "soccer_efl_champ",
+   "time_scope": "regular_time",
+   "home": "Southampton",
+   "away": "West Ham United",
+   "commence_utc": "2026-12-29T20:15:00+00:00",
+   "commence_time": "2026-12-29T20:15:00+00:00",
+   "kickoff_msk": "29.12 23:15 МСК",
+   "bookmakers": 22,
+   "h2h": {
+    "home": 2.55,
+    "away": 2.43,
+    "draw": 3.62
+   },
+   "totals": {
+    "ТБ (2.5)": 1.56,
+    "ТМ (2.5)": 2.3,
+    "ТБ (3.5)": 2.3,
+    "ТМ (3.5)": 1.55,
+    "ТБ (3.0)": 1.95,
+    "ТМ (3.0)": 1.92
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.56,
+      "П2": 2.6,
+      "Х": 3.82
+     },
+     "soft_best": {
+      "П1": 2.58,
+      "П2": 2.55,
+      "Х": 3.75
+     },
+     "soft_books": {
+      "П1": "1xBet",
+      "П2": "LeoVegas (SE)",
+      "Х": "Coolbet"
+     },
+     "soft_median": {
+      "П1": 2.55,
+      "П2": 2.43,
+      "Х": 3.62
+     },
+     "soft_counts": {
+      "П1": 17,
+      "П2": 17,
+      "Х": 17
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (SE)": 2.6,
+       "1xBet": 2.58,
+       "Marathon Bet": 2.58,
+       "Nordic Bet": 2.56,
+       "LeoVegas (SE)": 2.55,
+       "Unibet (NL)": 2.55,
+       "Tipico": 2.55,
+       "Betsson": 2.55
+      },
+      "П2": {
+       "Nordic Bet": 2.56,
+       "LeoVegas (SE)": 2.55,
+       "Betsson": 2.55,
+       "Codere (IT)": 2.55,
+       "Coolbet": 2.5,
+       "Unibet (SE)": 2.48,
+       "888sport": 2.45,
+       "William Hill": 2.45
+      },
+      "Х": {
+       "LeoVegas (SE)": 3.8,
+       "Coolbet": 3.75,
+       "Tipico": 3.7,
+       "1xBet": 3.66,
+       "Marathon Bet": 3.66,
+       "Winamax (DE)": 3.65,
+       "Codere (IT)": 3.65,
+       "Betclic (FR)": 3.63
+      }
+     },
+     "books_count": 18
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.56,
+      "ТМ (2.5)": 2.38
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (SE)",
+      "ТМ (2.5)": "Nordic Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.56,
+      "ТМ (2.5)": 2.3
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 5,
+      "ТМ (2.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 1.58,
+       "Unibet (SE)": 1.56,
+       "Unibet (NL)": 1.56,
+       "Nordic Bet": 1.55,
+       "PMU (FR)": 1.48
+      },
+      "ТМ (2.5)": {
+       "Betsson": 2.39,
+       "Nordic Bet": 2.38,
+       "Unibet (SE)": 2.3,
+       "Unibet (NL)": 2.3,
+       "PMU (FR)": 2.18
+      }
+     },
+     "books_count": 5
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.33,
+      "ТМ (3.5)": 1.56
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Marathon Bet",
+      "ТМ (3.5)": "Marathon Bet"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.3,
+      "ТМ (3.5)": 1.55
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 5,
+      "ТМ (3.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "1xBet": 2.33,
+       "Marathon Bet": 2.33,
+       "LeoVegas (SE)": 2.3,
+       "Codere (IT)": 2.28,
+       "Tipico": 2.2
+      },
+      "ТМ (3.5)": {
+       "1xBet": 1.56,
+       "Marathon Bet": 1.56,
+       "LeoVegas (SE)": 1.55,
+       "Tipico": 1.55,
+       "Codere (IT)": 1.53
+      }
+     },
+     "books_count": 5
+    },
+    "spread:+0.00": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (0.0)": 1.93,
+      "Ф2 (-0.0)": 1.96
+     },
+     "soft_best": {
+      "Ф1 (0.0)": 1.93
+     },
+     "soft_books": {
+      "Ф1 (0.0)": "Marathon Bet"
+     },
+     "soft_median": {
+      "Ф1 (0.0)": 1.93
+     },
+     "soft_counts": {
+      "Ф1 (0.0)": 2
+     },
+     "clean_soft_prices": {
+      "Ф1 (0.0)": {
+       "1xBet": 1.93,
+       "Marathon Bet": 1.93
+      }
+     },
+     "books_count": 3
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.95,
+      "ТМ (3.0)": 1.92
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "82567fe1436e139667efff5f30db3485",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Barnsley",
+   "away": "Burton Albion",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 1.69,
+    "away": 4.15,
+    "draw": 4.03
+   },
+   "totals": {
+    "ТБ (3.5)": 2.26,
+    "ТМ (3.5)": 1.54,
+    "ТБ (3.0)": 1.92,
+    "ТМ (3.0)": 1.95
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.74,
+      "П2": 4.25,
+      "Х": 4.34
+     },
+     "soft_best": {
+      "П1": 1.77,
+      "П2": 4.25,
+      "Х": 4.1
+     },
+     "soft_books": {
+      "П1": "Unibet (SE)",
+      "П2": "Nordic Bet",
+      "Х": "Tipico"
+     },
+     "soft_median": {
+      "П1": 1.69,
+      "П2": 4.15,
+      "Х": 4.03
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (NL)": 1.77,
+       "Unibet (SE)": 1.77,
+       "1xBet": 1.71,
+       "Coolbet": 1.7,
+       "888sport": 1.7,
+       "William Hill": 1.7,
+       "Marathon Bet": 1.69,
+       "LeoVegas (SE)": 1.68
+      },
+      "П2": {
+       "Betsson": 4.25,
+       "Nordic Bet": 4.25,
+       "Marathon Bet": 4.25,
+       "1xBet": 4.21,
+       "Coolbet": 4.2,
+       "Tipico": 4.2,
+       "LeoVegas (SE)": 4.1,
+       "Unibet (NL)": 4.0
+      },
+      "Х": {
+       "Coolbet": 4.2,
+       "Tipico": 4.1,
+       "1xBet": 4.05,
+       "Betsson": 4.05,
+       "Nordic Bet": 4.05,
+       "Marathon Bet": 4.05,
+       "LeoVegas (SE)": 4.0,
+       "888sport": 4.0
+      }
+     },
+     "books_count": 13
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.3,
+      "ТМ (3.5)": 1.6
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Unibet (NL)",
+      "ТМ (3.5)": "Marathon Bet"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.26,
+      "ТМ (3.5)": 1.54
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 7,
+      "ТМ (3.5)": 7
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "Tipico": 2.35,
+       "Unibet (NL)": 2.3,
+       "Unibet (SE)": 2.3,
+       "Codere (IT)": 2.26,
+       "LeoVegas (SE)": 2.25,
+       "1xBet": 2.25,
+       "Marathon Bet": 2.25
+      },
+      "ТМ (3.5)": {
+       "1xBet": 1.6,
+       "Marathon Bet": 1.6,
+       "LeoVegas (SE)": 1.55,
+       "Unibet (NL)": 1.54,
+       "Unibet (SE)": 1.54,
+       "Codere (IT)": 1.54,
+       "Tipico": 1.5
+      }
+     },
+     "books_count": 7
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.92,
+      "ТМ (3.0)": 1.95
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.75)": 1.94,
+      "Ф2 (+0.75)": 1.94
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "3a8a0327a6a585cdd3db6edda80b856c",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Blackpool",
+   "away": "Bradford City",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 3.55,
+    "away": 2.0,
+    "draw": 3.38
+   },
+   "totals": {
+    "ТБ (2.5)": 1.88,
+    "ТМ (2.5)": 1.83
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 3.82,
+      "П2": 2.04,
+      "Х": 3.51
+     },
+     "soft_best": {
+      "П1": 3.7,
+      "П2": 2.02,
+      "Х": 3.48
+     },
+     "soft_books": {
+      "П1": "Betsson",
+      "П2": "Unibet (SE)",
+      "Х": "Marathon Bet"
+     },
+     "soft_median": {
+      "П1": 3.55,
+      "П2": 2.0,
+      "Х": 3.38
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Tipico": 3.8,
+       "Betsson": 3.7,
+       "Nordic Bet": 3.7,
+       "Coolbet": 3.6,
+       "888sport": 3.6,
+       "William Hill": 3.6,
+       "Unibet (NL)": 3.5,
+       "Unibet (SE)": 3.5
+      },
+      "П2": {
+       "Unibet (NL)": 2.02,
+       "Unibet (SE)": 2.02,
+       "1xBet": 2.01,
+       "Coolbet": 2.0,
+       "888sport": 2.0,
+       "William Hill": 2.0,
+       "Marathon Bet": 1.99,
+       "LeoVegas (SE)": 1.98
+      },
+      "Х": {
+       "1xBet": 3.48,
+       "Marathon Bet": 3.48,
+       "Unibet (NL)": 3.45,
+       "Unibet (SE)": 3.45,
+       "LeoVegas (SE)": 3.4,
+       "Coolbet": 3.4,
+       "Codere (IT)": 3.35,
+       "Betsson": 3.3
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 2.03,
+      "ТМ (2.5)": 1.85
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.92,
+      "ТМ (2.5)": 1.87
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Unibet (SE)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.88,
+      "ТМ (2.5)": 1.83
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 1.92,
+       "Nordic Bet": 1.92,
+       "Coolbet": 1.92,
+       "LeoVegas (SE)": 1.88,
+       "Codere (IT)": 1.88,
+       "1xBet": 1.87,
+       "Marathon Bet": 1.87,
+       "Tipico": 1.83
+      },
+      "ТМ (2.5)": {
+       "Unibet (NL)": 1.87,
+       "Unibet (SE)": 1.87,
+       "1xBet": 1.87,
+       "Marathon Bet": 1.87,
+       "Tipico": 1.83,
+       "Betsson": 1.82,
+       "Nordic Bet": 1.82,
+       "Coolbet": 1.82
+      }
+     },
+     "books_count": 11
+    },
+    "spread:+0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+0.5)": 1.85,
+      "Ф2 (-0.5)": 2.04
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "18c6942e93dc792e72e38fa194dd645c",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Bromley FC",
+   "away": "Oxford United",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 4.41,
+    "away": 1.7,
+    "draw": 3.85
+   },
+   "totals": {
+    "ТБ (2.5)": 1.69,
+    "ТМ (2.5)": 2.07,
+    "ТБ (2.75)": 1.93,
+    "ТМ (2.75)": 1.93
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 4.6,
+      "П2": 1.75,
+      "Х": 4.02
+     },
+     "soft_best": {
+      "П1": 4.6,
+      "П2": 1.73,
+      "Х": 3.88
+     },
+     "soft_books": {
+      "П1": "Unibet (SE)",
+      "П2": "William Hill",
+      "Х": "Marathon Bet"
+     },
+     "soft_median": {
+      "П1": 4.41,
+      "П2": 1.7,
+      "Х": 3.85
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Tipico": 4.7,
+       "Unibet (SE)": 4.6,
+       "Unibet (NL)": 4.6,
+       "Coolbet": 4.5,
+       "Marathon Bet": 4.45,
+       "1xBet": 4.42,
+       "Nordic Bet": 4.4,
+       "Betsson": 4.4
+      },
+      "П2": {
+       "888sport": 1.73,
+       "William Hill": 1.73,
+       "1xBet": 1.71,
+       "LeoVegas (SE)": 1.7,
+       "Unibet (SE)": 1.7,
+       "Unibet (NL)": 1.7,
+       "Nordic Bet": 1.7,
+       "Betsson": 1.7
+      },
+      "Х": {
+       "1xBet": 3.88,
+       "Marathon Bet": 3.88,
+       "Unibet (SE)": 3.85,
+       "Unibet (NL)": 3.85,
+       "Nordic Bet": 3.85,
+       "Betsson": 3.85,
+       "Coolbet": 3.85,
+       "LeoVegas (SE)": 3.7
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.71,
+      "ТМ (2.5)": 2.1
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Coolbet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.69,
+      "ТМ (2.5)": 2.07
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 1.71,
+       "Coolbet": 1.71,
+       "Marathon Bet": 1.71,
+       "Nordic Bet": 1.7,
+       "Betsson": 1.7,
+       "LeoVegas (SE)": 1.67,
+       "Codere (IT)": 1.66,
+       "Unibet (SE)": 1.64
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 2.1,
+       "Unibet (NL)": 2.1,
+       "Tipico": 2.1,
+       "Nordic Bet": 2.08,
+       "Betsson": 2.08,
+       "1xBet": 2.06,
+       "Coolbet": 2.06,
+       "Marathon Bet": 2.06
+      }
+     },
+     "books_count": 10
+    },
+    "spread:+0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+0.75)": 1.93,
+      "Ф2 (-0.75)": 1.95
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.93,
+      "ТМ (2.75)": 1.93
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "77de62c6f50fc463f0a6d65aa851be7c",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Cambridge United",
+   "away": "Doncaster Rovers",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 2.05,
+    "away": 3.45,
+    "draw": 3.3
+   },
+   "totals": {
+    "ТБ (2.5)": 1.92,
+    "ТМ (2.5)": 1.81
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.11,
+      "П2": 3.69,
+      "Х": 3.43
+     },
+     "soft_best": {
+      "П1": 2.08,
+      "П2": 3.5,
+      "Х": 3.45
+     },
+     "soft_books": {
+      "П1": "Nordic Bet",
+      "П2": "888sport",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П1": 2.05,
+      "П2": 3.45,
+      "Х": 3.3
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Coolbet": 2.1,
+       "Nordic Bet": 2.08,
+       "Betsson": 2.08,
+       "Unibet (SE)": 2.07,
+       "Unibet (NL)": 2.07,
+       "1xBet": 2.06,
+       "LeoVegas (SE)": 2.05,
+       "888sport": 2.05
+      },
+      "П2": {
+       "Tipico": 3.6,
+       "888sport": 3.5,
+       "William Hill": 3.5,
+       "1xBet": 3.48,
+       "Marathon Bet": 3.48,
+       "Unibet (SE)": 3.45,
+       "Unibet (NL)": 3.45,
+       "Nordic Bet": 3.45
+      },
+      "Х": {
+       "Unibet (SE)": 3.45,
+       "Unibet (NL)": 3.45,
+       "1xBet": 3.36,
+       "Marathon Bet": 3.36,
+       "LeoVegas (SE)": 3.3,
+       "Nordic Bet": 3.3,
+       "Betsson": 3.3,
+       "Coolbet": 3.3
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 2.04,
+      "ТМ (2.5)": 1.83
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.93,
+      "ТМ (2.5)": 1.85
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Codere (IT)",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.92,
+      "ТМ (2.5)": 1.81
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Coolbet": 1.94,
+       "Codere (IT)": 1.93,
+       "1xBet": 1.93,
+       "Marathon Bet": 1.93,
+       "LeoVegas (SE)": 1.92,
+       "Nordic Bet": 1.92,
+       "Betsson": 1.92,
+       "Tipico": 1.85
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 1.85,
+       "Unibet (NL)": 1.85,
+       "Nordic Bet": 1.82,
+       "Betsson": 1.82,
+       "1xBet": 1.81,
+       "Marathon Bet": 1.81,
+       "Coolbet": 1.8,
+       "Tipico": 1.8
+      }
+     },
+     "books_count": 11
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.25)": 1.82,
+      "Ф2 (+0.25)": 2.09
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "5065b7466733d365dd75ec87f88653c8",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Stockport County FC",
+   "away": "Huddersfield Town",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 2.09,
+    "away": 3.25,
+    "draw": 3.45
+   },
+   "totals": {
+    "ТБ (2.5)": 1.73,
+    "ТМ (2.5)": 1.99,
+    "ТБ (2.75)": 2.04,
+    "ТМ (2.75)": 1.84
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.42,
+      "П1": 2.17,
+      "Х": 3.54
+     },
+     "soft_best": {
+      "П2": 3.32,
+      "П1": 2.1,
+      "Х": 3.6
+     },
+     "soft_books": {
+      "П2": "Marathon Bet",
+      "П1": "Unibet (NL)",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П2": 3.25,
+      "П1": 2.09,
+      "Х": 3.45
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "1xBet": 3.33,
+       "Marathon Bet": 3.32,
+       "Tipico": 3.3,
+       "Betsson": 3.25,
+       "Nordic Bet": 3.25,
+       "Coolbet": 3.25,
+       "888sport": 3.25,
+       "William Hill": 3.25
+      },
+      "П1": {
+       "Unibet (SE)": 2.1,
+       "Unibet (NL)": 2.1,
+       "1xBet": 2.1,
+       "Coolbet": 2.1,
+       "888sport": 2.1,
+       "William Hill": 2.1,
+       "LeoVegas (SE)": 2.08,
+       "Betsson": 2.08
+      },
+      "Х": {
+       "Unibet (SE)": 3.6,
+       "Unibet (NL)": 3.6,
+       "Coolbet": 3.5,
+       "Tipico": 3.5,
+       "LeoVegas (SE)": 3.45,
+       "Betsson": 3.45,
+       "Nordic Bet": 3.45,
+       "1xBet": 3.42
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.76,
+      "ТМ (2.5)": 2.08
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Marathon Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.73,
+      "ТМ (2.5)": 1.99
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 1.76,
+       "Marathon Bet": 1.76,
+       "Betsson": 1.75,
+       "Nordic Bet": 1.75,
+       "Coolbet": 1.74,
+       "LeoVegas (SE)": 1.73,
+       "Codere (IT)": 1.73,
+       "Tipico": 1.67
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 2.08,
+       "Unibet (NL)": 2.08,
+       "Coolbet": 2.02,
+       "Tipico": 2.0,
+       "1xBet": 1.99,
+       "Marathon Bet": 1.99,
+       "LeoVegas (SE)": 1.98,
+       "Betsson": 1.98
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.25)": 2.02,
+      "Ф1 (-0.25)": 1.88
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 2.04,
+      "ТМ (2.75)": 1.84
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "a56b6d52e248a9b7b2acaa56c5ce6654",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Leyton Orient",
+   "away": "Leicester City",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 3.9,
+    "away": 1.8,
+    "draw": 3.82
+   },
+   "totals": {
+    "ТБ (3.5)": 2.22,
+    "ТМ (3.5)": 1.58,
+    "ТБ (2.5)": 1.5,
+    "ТМ (2.5)": 2.41,
+    "ТБ (3.0)": 1.84,
+    "ТМ (3.0)": 2.04
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.79,
+      "П1": 4.15,
+      "Х": 4.14
+     },
+     "soft_best": {
+      "П2": 1.83,
+      "П1": 3.95,
+      "Х": 3.9
+     },
+     "soft_books": {
+      "П2": "Unibet (NL)",
+      "П1": "Betsson",
+      "Х": "Tipico"
+     },
+     "soft_median": {
+      "П2": 1.8,
+      "П1": 3.9,
+      "Х": 3.82
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (SE)": 1.83,
+       "Unibet (NL)": 1.83,
+       "1xBet": 1.83,
+       "Coolbet": 1.82,
+       "Marathon Bet": 1.81,
+       "Betsson": 1.8,
+       "Nordic Bet": 1.8,
+       "Codere (IT)": 1.78
+      },
+      "П1": {
+       "Tipico": 4.1,
+       "Betsson": 3.95,
+       "Nordic Bet": 3.95,
+       "Unibet (SE)": 3.9,
+       "Unibet (NL)": 3.9,
+       "888sport": 3.9,
+       "William Hill": 3.9,
+       "Marathon Bet": 3.84
+      },
+      "Х": {
+       "Coolbet": 4.0,
+       "Tipico": 3.9,
+       "Unibet (SE)": 3.85,
+       "Unibet (NL)": 3.85,
+       "1xBet": 3.84,
+       "Marathon Bet": 3.84,
+       "LeoVegas (SE)": 3.8,
+       "888sport": 3.8
+      }
+     },
+     "books_count": 13
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.29,
+      "ТМ (3.5)": 1.58
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Marathon Bet",
+      "ТМ (3.5)": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.22,
+      "ТМ (3.5)": 1.58
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 5,
+      "ТМ (3.5)": 5
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "1xBet": 2.29,
+       "Marathon Bet": 2.29,
+       "Codere (IT)": 2.22,
+       "LeoVegas (SE)": 2.2,
+       "Tipico": 2.1
+      },
+      "ТМ (3.5)": {
+       "Tipico": 1.62,
+       "LeoVegas (SE)": 1.58,
+       "1xBet": 1.58,
+       "Marathon Bet": 1.58,
+       "Codere (IT)": 1.56
+      }
+     },
+     "books_count": 5
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.51,
+      "ТМ (2.5)": 2.48
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (NL)",
+      "ТМ (2.5)": "Nordic Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.5,
+      "ТМ (2.5)": 2.41
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 4,
+      "ТМ (2.5)": 4
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (SE)": 1.51,
+       "Unibet (NL)": 1.51,
+       "Betsson": 1.5,
+       "Nordic Bet": 1.5
+      },
+      "ТМ (2.5)": {
+       "Betsson": 2.48,
+       "Nordic Bet": 2.48,
+       "Unibet (SE)": 2.33,
+       "Unibet (NL)": 2.33
+      }
+     },
+     "books_count": 4
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.84,
+      "ТМ (3.0)": 2.04
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.75)": 2.02,
+      "Ф1 (+0.75)": 1.87
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "a2fe10836e22b8611da84a956a8f0564",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Wimbledon",
+   "away": "Luton",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 6.0,
+    "away": 1.44,
+    "draw": 4.5
+   },
+   "totals": {
+    "ТБ (2.5)": 1.56,
+    "ТМ (2.5)": 2.29,
+    "ТБ (3.0)": 2.0,
+    "ТМ (3.0)": 1.87
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 1.49,
+      "П1": 5.99,
+      "Х": 4.97
+     },
+     "soft_best": {
+      "П2": 1.5,
+      "П1": 6.3,
+      "Х": 4.6
+     },
+     "soft_books": {
+      "П2": "Unibet (NL)",
+      "П1": "Nordic Bet",
+      "Х": "Marathon Bet"
+     },
+     "soft_median": {
+      "П2": 1.44,
+      "П1": 6.0,
+      "Х": 4.5
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (SE)": 1.5,
+       "Unibet (NL)": 1.5,
+       "Coolbet": 1.47,
+       "1xBet": 1.45,
+       "LeoVegas (SE)": 1.44,
+       "Codere (IT)": 1.44,
+       "Marathon Bet": 1.44,
+       "888sport": 1.44
+      },
+      "П1": {
+       "Betsson": 6.3,
+       "Nordic Bet": 6.3,
+       "1xBet": 6.06,
+       "Marathon Bet": 6.05,
+       "Unibet (SE)": 6.0,
+       "Unibet (NL)": 6.0,
+       "Coolbet": 6.0,
+       "Codere (IT)": 5.8
+      },
+      "Х": {
+       "1xBet": 4.6,
+       "Marathon Bet": 4.6,
+       "Tipico": 4.6,
+       "LeoVegas (SE)": 4.5,
+       "Coolbet": 4.5,
+       "888sport": 4.5,
+       "William Hill": 4.5,
+       "Codere (IT)": 4.4
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.58,
+      "ТМ (2.5)": 2.32
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Betsson",
+      "ТМ (2.5)": "Nordic Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.56,
+      "ТМ (2.5)": 2.29
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 9,
+      "ТМ (2.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 1.58,
+       "Betsson": 1.58,
+       "Nordic Bet": 1.58,
+       "Marathon Bet": 1.58,
+       "Codere (IT)": 1.56,
+       "LeoVegas (SE)": 1.55,
+       "Unibet (SE)": 1.54,
+       "Unibet (NL)": 1.54
+      },
+      "ТМ (2.5)": {
+       "Betsson": 2.32,
+       "Nordic Bet": 2.32,
+       "Tipico": 2.3,
+       "1xBet": 2.29,
+       "Marathon Bet": 2.29,
+       "Unibet (SE)": 2.28,
+       "Unibet (NL)": 2.28,
+       "LeoVegas (SE)": 2.25
+      }
+     },
+     "books_count": 9
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 2.0,
+      "ТМ (3.0)": 1.87
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+1.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-1.25)": 2.05,
+      "Ф1 (+1.25)": 1.85
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "5c1cf392f1288cdd5b70d384f4e8cc52",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Sheffield Wednesday",
+   "away": "Mansfield Town",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 14,
+   "h2h": {
+    "home": 2.17,
+    "away": 3.02,
+    "draw": 3.55
+   },
+   "totals": {
+    "ТБ (2.5)": 1.58,
+    "ТМ (2.5)": 2.18,
+    "ТБ (2.75)": 1.85,
+    "ТМ (2.75)": 2.02
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.21,
+      "П1": 2.16,
+      "Х": 3.8
+     },
+     "soft_best": {
+      "П2": 3.2,
+      "П1": 2.25,
+      "Х": 3.6
+     },
+     "soft_books": {
+      "П2": "Unibet (NL)",
+      "П1": "William Hill",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П2": 3.02,
+      "П1": 2.17,
+      "Х": 3.55
+     },
+     "soft_counts": {
+      "П2": 10,
+      "П1": 10,
+      "Х": 10
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (SE)": 3.2,
+       "Unibet (NL)": 3.2,
+       "Tipico": 3.1,
+       "1xBet": 3.05,
+       "Marathon Bet": 3.04,
+       "Coolbet": 3.0,
+       "888sport": 2.9,
+       "William Hill": 2.9
+      },
+      "П1": {
+       "888sport": 2.25,
+       "William Hill": 2.25,
+       "LeoVegas (SE)": 2.2,
+       "Codere (IT)": 2.18,
+       "1xBet": 2.17,
+       "Coolbet": 2.17,
+       "Marathon Bet": 2.15,
+       "Unibet (SE)": 2.0
+      },
+      "Х": {
+       "Unibet (SE)": 3.6,
+       "Unibet (NL)": 3.6,
+       "Coolbet": 3.6,
+       "Tipico": 3.6,
+       "1xBet": 3.55,
+       "Marathon Bet": 3.55,
+       "LeoVegas (SE)": 3.5,
+       "Codere (IT)": 3.45
+      }
+     },
+     "books_count": 11
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.64,
+      "ТМ (2.5)": 2.25
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Marathon Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.58,
+      "ТМ (2.5)": 2.18
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 7,
+      "ТМ (2.5)": 7
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 1.64,
+       "Marathon Bet": 1.64,
+       "Codere (IT)": 1.6,
+       "LeoVegas (SE)": 1.58,
+       "Unibet (SE)": 1.56,
+       "Unibet (NL)": 1.56,
+       "Tipico": 1.55
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 2.25,
+       "Unibet (NL)": 2.25,
+       "Tipico": 2.2,
+       "LeoVegas (SE)": 2.18,
+       "1xBet": 2.17,
+       "Marathon Bet": 2.17,
+       "Codere (IT)": 2.16
+      }
+     },
+     "books_count": 7
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.25)": 1.99,
+      "Ф1 (-0.25)": 1.89
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.85,
+      "ТМ (2.75)": 2.02
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "b5559cd60a00e4992f9654476d60330e",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Plymouth Argyle",
+   "away": "Milton Keynes Dons",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 2.3,
+    "away": 2.76,
+    "draw": 3.5
+   },
+   "totals": {
+    "ТБ (2.5)": 1.61,
+    "ТМ (2.5)": 2.18,
+    "ТБ (2.75)": 1.87,
+    "ТМ (2.75)": 2.0
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.84,
+      "П1": 2.37,
+      "Х": 3.82
+     },
+     "soft_best": {
+      "П2": 2.85,
+      "П1": 2.33,
+      "Х": 3.62
+     },
+     "soft_books": {
+      "П2": "Unibet (SE)",
+      "П1": "Unibet (SE)",
+      "Х": "Marathon Bet"
+     },
+     "soft_median": {
+      "П2": 2.76,
+      "П1": 2.3,
+      "Х": 3.5
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (NL)": 2.85,
+       "Unibet (SE)": 2.85,
+       "Coolbet": 2.85,
+       "Tipico": 2.85,
+       "1xBet": 2.79,
+       "Marathon Bet": 2.78,
+       "LeoVegas (SE)": 2.75,
+       "Betsson": 2.75
+      },
+      "П1": {
+       "Unibet (NL)": 2.33,
+       "Unibet (SE)": 2.33,
+       "Betsson": 2.32,
+       "Nordic Bet": 2.32,
+       "1xBet": 2.3,
+       "Coolbet": 2.3,
+       "888sport": 2.3,
+       "William Hill": 2.3
+      },
+      "Х": {
+       "1xBet": 3.62,
+       "Marathon Bet": 3.62,
+       "LeoVegas (SE)": 3.55,
+       "Unibet (NL)": 3.5,
+       "Unibet (SE)": 3.5,
+       "Codere (IT)": 3.5,
+       "Coolbet": 3.5,
+       "888sport": 3.5
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.65,
+      "ТМ (2.5)": 2.18
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.61,
+      "ТМ (2.5)": 2.18
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 9,
+      "ТМ (2.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Betsson": 1.65,
+       "Nordic Bet": 1.65,
+       "1xBet": 1.64,
+       "Marathon Bet": 1.64,
+       "Codere (IT)": 1.61,
+       "LeoVegas (SE)": 1.6,
+       "Unibet (NL)": 1.57,
+       "Unibet (SE)": 1.57
+      },
+      "ТМ (2.5)": {
+       "Tipico": 2.2,
+       "Unibet (NL)": 2.18,
+       "Unibet (SE)": 2.18,
+       "Betsson": 2.18,
+       "Nordic Bet": 2.18,
+       "1xBet": 2.17,
+       "Marathon Bet": 2.17,
+       "LeoVegas (SE)": 2.15
+      }
+     },
+     "books_count": 9
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.25)": 1.83,
+      "Ф1 (-0.25)": 2.08
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.87,
+      "ТМ (2.75)": 2.0
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "073f054909d778086a917d97d5300c07",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Wigan Athletic",
+   "away": "Notts County",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 2.95,
+    "away": 2.3,
+    "draw": 3.23
+   },
+   "totals": {
+    "ТБ (2.5)": 2.0,
+    "ТМ (2.5)": 1.73,
+    "ТБ (2.25)": 1.85,
+    "ТМ (2.25)": 2.02
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.39,
+      "П1": 3.1,
+      "Х": 3.4
+     },
+     "soft_best": {
+      "П2": 2.32,
+      "П1": 3.05,
+      "Х": 3.3
+     },
+     "soft_books": {
+      "П2": "Betsson",
+      "П1": "Unibet (NL)",
+      "Х": "1xBet"
+     },
+     "soft_median": {
+      "П2": 2.3,
+      "П1": 2.95,
+      "Х": 3.23
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Coolbet": 2.35,
+       "Betsson": 2.32,
+       "Nordic Bet": 2.32,
+       "1xBet": 2.31,
+       "LeoVegas (SE)": 2.3,
+       "Unibet (SE)": 2.3,
+       "Unibet (NL)": 2.3,
+       "Codere (IT)": 2.3
+      },
+      "П1": {
+       "Unibet (SE)": 3.05,
+       "Unibet (NL)": 3.05,
+       "1xBet": 2.99,
+       "Marathon Bet": 2.98,
+       "Betsson": 2.95,
+       "Nordic Bet": 2.95,
+       "Coolbet": 2.95,
+       "Tipico": 2.95
+      },
+      "Х": {
+       "LeoVegas (SE)": 3.3,
+       "1xBet": 3.3,
+       "Coolbet": 3.3,
+       "Marathon Bet": 3.3,
+       "Unibet (SE)": 3.25,
+       "Unibet (NL)": 3.25,
+       "Codere (IT)": 3.2,
+       "Betsson": 3.2
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 2.02,
+      "ТМ (2.5)": 1.74
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Betsson",
+      "ТМ (2.5)": "1xBet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 2.0,
+      "ТМ (2.5)": 1.73
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 2.02,
+       "Betsson": 2.02,
+       "Nordic Bet": 2.02,
+       "Coolbet": 2.02,
+       "Marathon Bet": 2.02,
+       "Codere (IT)": 1.98,
+       "LeoVegas (SE)": 1.95,
+       "Unibet (SE)": 1.95
+      },
+      "ТМ (2.5)": {
+       "Tipico": 1.75,
+       "1xBet": 1.74,
+       "Coolbet": 1.74,
+       "Marathon Bet": 1.74,
+       "LeoVegas (SE)": 1.73,
+       "Unibet (SE)": 1.73,
+       "Unibet (NL)": 1.73,
+       "Betsson": 1.72
+      }
+     },
+     "books_count": 10
+    },
+    "spread:+0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.25)": 2.05,
+      "Ф1 (+0.25)": 1.84
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.85,
+      "ТМ (2.25)": 2.02
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "2b332996ad5f320d9f0602acbd150457",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Wycombe Wanderers",
+   "away": "Stevenage",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 1.88,
+    "away": 3.88,
+    "draw": 3.45
+   },
+   "totals": {
+    "ТБ (2.5)": 1.87,
+    "ТМ (2.5)": 1.85
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 4.2,
+      "П1": 1.92,
+      "Х": 3.59
+     },
+     "soft_best": {
+      "П2": 4.0,
+      "П1": 1.92,
+      "Х": 3.55
+     },
+     "soft_books": {
+      "П2": "Unibet (SE)",
+      "П1": "Codere (IT)",
+      "Х": "Unibet (SE)"
+     },
+     "soft_median": {
+      "П2": 3.88,
+      "П1": 1.88,
+      "Х": 3.45
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (NL)": 4.0,
+       "Unibet (SE)": 4.0,
+       "Tipico": 4.0,
+       "Betsson": 3.95,
+       "Nordic Bet": 3.95,
+       "Marathon Bet": 3.88,
+       "1xBet": 3.87,
+       "Coolbet": 3.75
+      },
+      "П1": {
+       "LeoVegas (SE)": 1.95,
+       "Codere (IT)": 1.92,
+       "Coolbet": 1.92,
+       "888sport": 1.91,
+       "William Hill": 1.91,
+       "1xBet": 1.89,
+       "Betsson": 1.88,
+       "Nordic Bet": 1.88
+      },
+      "Х": {
+       "Unibet (NL)": 3.55,
+       "Unibet (SE)": 3.55,
+       "1xBet": 3.54,
+       "Marathon Bet": 3.54,
+       "Coolbet": 3.5,
+       "Tipico": 3.5,
+       "LeoVegas (SE)": 3.4,
+       "Betsson": 3.4
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.97,
+      "ТМ (2.5)": 1.9
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.88,
+      "ТМ (2.5)": 1.87
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (SE)",
+      "ТМ (2.5)": "Coolbet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.87,
+      "ТМ (2.5)": 1.85
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (NL)": 1.88,
+       "Unibet (SE)": 1.88,
+       "Betsson": 1.88,
+       "Nordic Bet": 1.88,
+       "1xBet": 1.87,
+       "Coolbet": 1.87,
+       "Marathon Bet": 1.87,
+       "Codere (IT)": 1.86
+      },
+      "ТМ (2.5)": {
+       "1xBet": 1.87,
+       "Coolbet": 1.87,
+       "Marathon Bet": 1.87,
+       "Betsson": 1.85,
+       "Nordic Bet": 1.85,
+       "Tipico": 1.85,
+       "LeoVegas (SE)": 1.83,
+       "Codere (IT)": 1.81
+      }
+     },
+     "books_count": 11
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.5)": 1.96,
+      "Ф1 (-0.5)": 1.93
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "64a854a1ac50c03eaac481b5ae6799e5",
+   "sport": "Футбол",
+   "league": "Первая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.3",
+   "sport_key": "soccer_england_league1",
+   "time_scope": "regular_time",
+   "home": "Reading",
+   "away": "Peterborough United",
+   "commence_utc": "2026-12-29T20:00:00+00:00",
+   "commence_time": "2026-12-29T20:00:00+00:00",
+   "kickoff_msk": "29.12 23:00 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 1.5,
+    "away": 5.38,
+    "draw": 4.4
+   },
+   "totals": {
+    "ТБ (3.5)": 2.1,
+    "ТМ (3.5)": 1.64,
+    "ТБ (3.25)": 2.0,
+    "ТМ (3.25)": 1.87
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 5.72,
+      "П1": 1.53,
+      "Х": 4.7
+     },
+     "soft_best": {
+      "П2": 5.5,
+      "П1": 1.53,
+      "Х": 4.5
+     },
+     "soft_books": {
+      "П2": "Unibet (SE)",
+      "П1": "Unibet (SE)",
+      "Х": "1xBet"
+     },
+     "soft_median": {
+      "П2": 5.38,
+      "П1": 1.5,
+      "Х": 4.4
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (NL)": 5.5,
+       "Unibet (SE)": 5.5,
+       "Coolbet": 5.5,
+       "Tipico": 5.5,
+       "Nordic Bet": 5.4,
+       "Betsson": 5.4,
+       "1xBet": 5.37,
+       "Marathon Bet": 5.35
+      },
+      "П1": {
+       "Unibet (NL)": 1.53,
+       "Unibet (SE)": 1.53,
+       "1xBet": 1.51,
+       "Coolbet": 1.5,
+       "Marathon Bet": 1.5,
+       "888sport": 1.5,
+       "Nordic Bet": 1.5,
+       "Betsson": 1.5
+      },
+      "Х": {
+       "LeoVegas (SE)": 4.6,
+       "1xBet": 4.5,
+       "Coolbet": 4.5,
+       "Marathon Bet": 4.5,
+       "Tipico": 4.5,
+       "Unibet (NL)": 4.4,
+       "Unibet (SE)": 4.4,
+       "Codere (IT)": 4.4
+      }
+     },
+     "books_count": 13
+    },
+    "totals:3.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (3.5)": 2.15,
+      "ТМ (3.5)": 1.65
+     },
+     "soft_books": {
+      "ТБ (3.5)": "Marathon Bet",
+      "ТМ (3.5)": "1xBet"
+     },
+     "soft_median": {
+      "ТБ (3.5)": 2.1,
+      "ТМ (3.5)": 1.64
+     },
+     "soft_counts": {
+      "ТБ (3.5)": 7,
+      "ТМ (3.5)": 7
+     },
+     "clean_soft_prices": {
+      "ТБ (3.5)": {
+       "1xBet": 2.15,
+       "Marathon Bet": 2.15,
+       "Codere (IT)": 2.12,
+       "Unibet (NL)": 2.1,
+       "Unibet (SE)": 2.1,
+       "LeoVegas (SE)": 2.1,
+       "Tipico": 2.0
+      },
+      "ТМ (3.5)": {
+       "Tipico": 1.67,
+       "1xBet": 1.65,
+       "Marathon Bet": 1.65,
+       "LeoVegas (SE)": 1.64,
+       "Unibet (NL)": 1.63,
+       "Unibet (SE)": 1.63,
+       "Codere (IT)": 1.62
+      }
+     },
+     "books_count": 7
+    },
+    "spread:-1.00": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+1.0)": 2.04,
+      "Ф1 (-1.0)": 1.85
+     },
+     "soft_best": {
+      "Ф2 (+1.0)": 1.94,
+      "Ф1 (-1.0)": 1.75
+     },
+     "soft_books": {
+      "Ф2 (+1.0)": "Marathon Bet",
+      "Ф1 (-1.0)": "Coolbet"
+     },
+     "soft_median": {
+      "Ф2 (+1.0)": 1.94,
+      "Ф1 (-1.0)": 1.77
+     },
+     "soft_counts": {
+      "Ф2 (+1.0)": 2,
+      "Ф1 (-1.0)": 2
+     },
+     "clean_soft_prices": {
+      "Ф2 (+1.0)": {
+       "Coolbet": 1.95,
+       "Marathon Bet": 1.94
+      },
+      "Ф1 (-1.0)": {
+       "Marathon Bet": 1.79,
+       "Coolbet": 1.75
+      }
+     },
+     "books_count": 3
+    },
+    "totals:3.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.25)": 2.0,
+      "ТМ (3.25)": 1.87
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "32b89ff2a640c0bb29c7e49d27ca4998",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Accrington Stanley",
+   "away": "Rotherham United",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 1.98,
+    "away": 3.47,
+    "draw": 3.38
+   },
+   "totals": {
+    "ТБ (2.5)": 1.87,
+    "ТМ (2.5)": 1.85
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.0,
+      "П2": 3.74,
+      "Х": 3.58
+     },
+     "soft_best": {
+      "П1": 2.02,
+      "П2": 3.6,
+      "Х": 3.5
+     },
+     "soft_books": {
+      "П1": "Unibet (SE)",
+      "П2": "Coolbet",
+      "Х": "Tipico"
+     },
+     "soft_median": {
+      "П1": 1.98,
+      "П2": 3.47,
+      "Х": 3.38
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (NL)": 2.02,
+       "Unibet (SE)": 2.02,
+       "LeoVegas (SE)": 2.02,
+       "888sport": 2.0,
+       "William Hill": 2.0,
+       "Codere (IT)": 1.98,
+       "Nordic Bet": 1.98,
+       "Betsson": 1.98
+      },
+      "П2": {
+       "1xBet": 3.62,
+       "Coolbet": 3.6,
+       "Marathon Bet": 3.6,
+       "Tipico": 3.6,
+       "Nordic Bet": 3.55,
+       "Betsson": 3.55,
+       "LeoVegas (SE)": 3.4,
+       "Codere (IT)": 3.4
+      },
+      "Х": {
+       "Coolbet": 3.5,
+       "Tipico": 3.5,
+       "1xBet": 3.42,
+       "Marathon Bet": 3.42,
+       "Nordic Bet": 3.4,
+       "Betsson": 3.4,
+       "LeoVegas (SE)": 3.35,
+       "Codere (IT)": 3.3
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.91,
+      "ТМ (2.5)": 1.93
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.88,
+      "ТМ (2.5)": 1.86
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Nordic Bet",
+      "ТМ (2.5)": "1xBet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.87,
+      "ТМ (2.5)": 1.85
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Coolbet": 1.89,
+       "Nordic Bet": 1.88,
+       "Betsson": 1.88,
+       "1xBet": 1.87,
+       "Marathon Bet": 1.87,
+       "Codere (IT)": 1.86,
+       "LeoVegas (SE)": 1.85,
+       "Unibet (NL)": 1.83
+      },
+      "ТМ (2.5)": {
+       "Tipico": 1.9,
+       "1xBet": 1.86,
+       "Marathon Bet": 1.86,
+       "Nordic Bet": 1.85,
+       "Betsson": 1.85,
+       "Coolbet": 1.85,
+       "Unibet (NL)": 1.83,
+       "Unibet (SE)": 1.83
+      }
+     },
+     "books_count": 11
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.5)": 2.01,
+      "Ф2 (+0.5)": 1.85
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "a2ccf5d97ad7b0395f8057e50d290323",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Gillingham",
+   "away": "Barnet",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 3.33,
+    "away": 2.0,
+    "draw": 3.45
+   },
+   "totals": {
+    "ТБ (2.5)": 1.74,
+    "ТМ (2.5)": 1.99,
+    "ТБ (2.75)": 2.01,
+    "ТМ (2.75)": 1.83
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.03,
+      "П1": 3.47,
+      "Х": 3.78
+     },
+     "soft_best": {
+      "П2": 2.02,
+      "П1": 3.45,
+      "Х": 3.6
+     },
+     "soft_books": {
+      "П2": "Coolbet",
+      "П1": "Betsson",
+      "Х": "Tipico"
+     },
+     "soft_median": {
+      "П2": 2.0,
+      "П1": 3.33,
+      "Х": 3.45
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "1xBet": 2.02,
+       "Coolbet": 2.02,
+       "Codere (IT)": 2.01,
+       "LeoVegas (SE)": 2.0,
+       "Marathon Bet": 2.0,
+       "888sport": 2.0,
+       "William Hill": 2.0,
+       "Betsson": 1.98
+      },
+      "П1": {
+       "Tipico": 3.5,
+       "Betsson": 3.45,
+       "Nordic Bet": 3.45,
+       "Coolbet": 3.4,
+       "Unibet (SE)": 3.35,
+       "Unibet (NL)": 3.35,
+       "1xBet": 3.32,
+       "Marathon Bet": 3.3
+      },
+      "Х": {
+       "Coolbet": 3.6,
+       "Tipico": 3.6,
+       "1xBet": 3.54,
+       "Marathon Bet": 3.54,
+       "LeoVegas (SE)": 3.5,
+       "Codere (IT)": 3.45,
+       "Betsson": 3.45,
+       "Nordic Bet": 3.45
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.76,
+      "ТМ (2.5)": 2.02
+     },
+     "soft_books": {
+      "ТБ (2.5)": "1xBet",
+      "ТМ (2.5)": "Nordic Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.74,
+      "ТМ (2.5)": 1.99
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Coolbet": 1.78,
+       "1xBet": 1.76,
+       "Marathon Bet": 1.76,
+       "Betsson": 1.75,
+       "Nordic Bet": 1.75,
+       "LeoVegas (SE)": 1.73,
+       "Codere (IT)": 1.73,
+       "Unibet (SE)": 1.71
+      },
+      "ТМ (2.5)": {
+       "Betsson": 2.02,
+       "Nordic Bet": 2.02,
+       "Unibet (SE)": 2.0,
+       "Unibet (NL)": 2.0,
+       "Tipico": 2.0,
+       "1xBet": 1.98,
+       "Marathon Bet": 1.98,
+       "Coolbet": 1.97
+      }
+     },
+     "books_count": 10
+    },
+    "spread:+0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.5)": 2.03,
+      "Ф1 (+0.5)": 1.83
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 2.01,
+      "ТМ (2.75)": 1.83
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "dd0253e2035aebe1d9a6f105c85701b4",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Port Vale",
+   "away": "Bristol Rovers",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 1.78,
+    "away": 4.17,
+    "draw": 3.45
+   },
+   "totals": {
+    "ТБ (2.5)": 1.98,
+    "ТМ (2.5)": 1.76,
+    "ТБ (2.25)": 1.81,
+    "ТМ (2.25)": 2.05
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 4.32,
+      "П1": 1.84,
+      "Х": 3.67
+     },
+     "soft_best": {
+      "П2": 4.4,
+      "П1": 1.8,
+      "Х": 3.5
+     },
+     "soft_books": {
+      "П2": "Marathon Bet",
+      "П1": "Coolbet",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П2": 4.17,
+      "П1": 1.78,
+      "Х": 3.45
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "1xBet": 4.4,
+       "Marathon Bet": 4.4,
+       "Tipico": 4.4,
+       "Coolbet": 4.3,
+       "Nordic Bet": 4.25,
+       "Betsson": 4.25,
+       "Unibet (SE)": 4.1,
+       "LeoVegas (SE)": 4.1
+      },
+      "П1": {
+       "LeoVegas (SE)": 1.8,
+       "Coolbet": 1.8,
+       "888sport": 1.8,
+       "William Hill": 1.8,
+       "Codere (IT)": 1.78,
+       "Nordic Bet": 1.78,
+       "Betsson": 1.78,
+       "1xBet": 1.77
+      },
+      "Х": {
+       "Unibet (SE)": 3.5,
+       "Unibet (NL)": 3.5,
+       "1xBet": 3.5,
+       "Coolbet": 3.5,
+       "Marathon Bet": 3.5,
+       "LeoVegas (SE)": 3.45,
+       "Nordic Bet": 3.45,
+       "Betsson": 3.45
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.98,
+      "ТМ (2.5)": 1.83
+     },
+     "soft_books": {
+      "ТБ (2.5)": "LeoVegas (SE)",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.98,
+      "ТМ (2.5)": 1.76
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Coolbet": 1.99,
+       "LeoVegas (SE)": 1.98,
+       "Codere (IT)": 1.98,
+       "1xBet": 1.98,
+       "Nordic Bet": 1.98,
+       "Betsson": 1.98,
+       "Marathon Bet": 1.98,
+       "Tipico": 1.87
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 1.83,
+       "Unibet (NL)": 1.83,
+       "Tipico": 1.77,
+       "1xBet": 1.76,
+       "Coolbet": 1.76,
+       "Marathon Bet": 1.76,
+       "Nordic Bet": 1.75,
+       "Betsson": 1.75
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.5)": 2.02,
+      "Ф1 (-0.5)": 1.85
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.81,
+      "ТМ (2.25)": 2.05
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "b3ab52ee1e5472b094a312d06e6d5b9e",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Northampton Town",
+   "away": "Cheltenham Town",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 16,
+   "h2h": {
+    "home": 2.0,
+    "away": 3.55,
+    "draw": 3.4
+   },
+   "totals": {
+    "ТБ (2.5)": 1.88,
+    "ТМ (2.5)": 1.85
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.7,
+      "П1": 2.03,
+      "Х": 3.54
+     },
+     "soft_best": {
+      "П2": 3.6,
+      "П1": 2.02,
+      "Х": 3.5
+     },
+     "soft_books": {
+      "П2": "Tipico",
+      "П1": "Betsson",
+      "Х": "Tipico"
+     },
+     "soft_median": {
+      "П2": 3.55,
+      "П1": 2.0,
+      "Х": 3.4
+     },
+     "soft_counts": {
+      "П2": 11,
+      "П1": 11,
+      "Х": 11
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Coolbet": 3.6,
+       "Tipico": 3.6,
+       "Unibet (SE)": 3.55,
+       "Unibet (NL)": 3.55,
+       "Betsson": 3.55,
+       "Nordic Bet": 3.55,
+       "1xBet": 3.52,
+       "Marathon Bet": 3.5
+      },
+      "П1": {
+       "LeoVegas (SE)": 2.02,
+       "Betsson": 2.02,
+       "Nordic Bet": 2.02,
+       "Unibet (SE)": 2.0,
+       "Unibet (NL)": 2.0,
+       "888sport": 2.0,
+       "William Hill": 2.0,
+       "1xBet": 1.98
+      },
+      "Х": {
+       "Coolbet": 3.5,
+       "Tipico": 3.5,
+       "1xBet": 3.44,
+       "Marathon Bet": 3.44,
+       "Unibet (SE)": 3.4,
+       "Unibet (NL)": 3.4,
+       "LeoVegas (SE)": 3.35,
+       "Betsson": 3.3
+      }
+     },
+     "books_count": 12
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.93,
+      "ТМ (2.5)": 1.91
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.91,
+      "ТМ (2.5)": 1.86
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (NL)",
+      "ТМ (2.5)": "1xBet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.88,
+      "ТМ (2.5)": 1.85
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 9,
+      "ТМ (2.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (SE)": 1.91,
+       "Unibet (NL)": 1.91,
+       "Coolbet": 1.89,
+       "Betsson": 1.88,
+       "Nordic Bet": 1.88,
+       "1xBet": 1.87,
+       "Marathon Bet": 1.87,
+       "LeoVegas (SE)": 1.85
+      },
+      "ТМ (2.5)": {
+       "Tipico": 1.9,
+       "1xBet": 1.86,
+       "Marathon Bet": 1.86,
+       "Betsson": 1.85,
+       "Nordic Bet": 1.85,
+       "Coolbet": 1.85,
+       "LeoVegas (SE)": 1.8,
+       "Unibet (SE)": 1.78
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.5)": 1.83,
+      "Ф1 (-0.5)": 2.03
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "067db1607abc4ca9e287b59fcabbcc3f",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Walsall",
+   "away": "Chesterfield FC",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 2.5,
+    "away": 2.49,
+    "draw": 3.5
+   },
+   "totals": {
+    "ТБ (2.5)": 1.55,
+    "ТМ (2.5)": 2.32,
+    "ТБ (3.0)": 1.9,
+    "ТМ (3.0)": 1.93
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.56,
+      "П1": 2.53,
+      "Х": 3.85
+     },
+     "soft_best": {
+      "П2": 2.52,
+      "П1": 2.52,
+      "Х": 3.6
+     },
+     "soft_books": {
+      "П2": "Nordic Bet",
+      "П1": "Nordic Bet",
+      "Х": "Tipico"
+     },
+     "soft_median": {
+      "П2": 2.49,
+      "П1": 2.5,
+      "Х": 3.5
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Tipico": 2.55,
+       "Nordic Bet": 2.52,
+       "Betsson": 2.52,
+       "Coolbet": 2.5,
+       "888sport": 2.5,
+       "William Hill": 2.5,
+       "1xBet": 2.48,
+       "Marathon Bet": 2.48
+      },
+      "П1": {
+       "Coolbet": 2.55,
+       "Nordic Bet": 2.52,
+       "Betsson": 2.52,
+       "Unibet (SE)": 2.5,
+       "Unibet (NL)": 2.5,
+       "888sport": 2.5,
+       "William Hill": 2.5,
+       "1xBet": 2.48
+      },
+      "Х": {
+       "Coolbet": 3.6,
+       "Tipico": 3.6,
+       "1xBet": 3.58,
+       "Marathon Bet": 3.58,
+       "LeoVegas (SE)": 3.55,
+       "Codere (IT)": 3.5,
+       "888sport": 3.5,
+       "William Hill": 3.5
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.62,
+      "ТМ (2.5)": 2.33
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (NL)",
+      "ТМ (2.5)": "1xBet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.55,
+      "ТМ (2.5)": 2.32
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 8,
+      "ТМ (2.5)": 8
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (SE)": 1.62,
+       "Unibet (NL)": 1.62,
+       "1xBet": 1.55,
+       "Nordic Bet": 1.55,
+       "Betsson": 1.55,
+       "Marathon Bet": 1.55,
+       "Codere (IT)": 1.54,
+       "Tipico": 1.5
+      },
+      "ТМ (2.5)": {
+       "Tipico": 2.35,
+       "1xBet": 2.33,
+       "Marathon Bet": 2.33,
+       "Nordic Bet": 2.32,
+       "Betsson": 2.32,
+       "Codere (IT)": 2.27,
+       "Unibet (SE)": 2.12,
+       "Unibet (NL)": 2.12
+      }
+     },
+     "books_count": 8
+    },
+    "spread:+0.00": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.0)": 1.93,
+      "Ф1 (0.0)": 1.92
+     },
+     "soft_best": {
+      "Ф1 (0.0)": 1.86
+     },
+     "soft_books": {
+      "Ф1 (0.0)": "Marathon Bet"
+     },
+     "soft_median": {
+      "Ф1 (0.0)": 1.86
+     },
+     "soft_counts": {
+      "Ф1 (0.0)": 2
+     },
+     "clean_soft_prices": {
+      "Ф1 (0.0)": {
+       "1xBet": 1.86,
+       "Marathon Bet": 1.86
+      }
+     },
+     "books_count": 3
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.9,
+      "ТМ (3.0)": 1.93
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "btts": {
+     "market_key": "btts",
+     "pinnacle": {
+      "Обе забьют — Да": 1.52,
+      "Обе забьют — Нет": 2.56
+     },
+     "soft_best": {
+      "Обе забьют — Да": 1.44,
+      "Обе забьют — Нет": 2.5
+     },
+     "soft_books": {
+      "Обе забьют — Да": "LeoVegas (SE)",
+      "Обе забьют — Нет": "LeoVegas (SE)"
+     },
+     "soft_median": {
+      "Обе забьют — Да": 1.44,
+      "Обе забьют — Нет": 2.5
+     },
+     "soft_counts": {
+      "Обе забьют — Да": 3,
+      "Обе забьют — Нет": 3
+     },
+     "clean_soft_prices": {
+      "Обе забьют — Да": {
+       "1xBet": 1.47,
+       "LeoVegas (SE)": 1.44,
+       "William Hill": 1.44
+      },
+      "Обе забьют — Нет": {
+       "William Hill": 2.62,
+       "LeoVegas (SE)": 2.5,
+       "1xBet": 2.5
+      }
+     },
+     "books_count": 4
+    },
+    "team_totals:2:1.5": {
+     "market_key": "team_totals",
+     "pinnacle": {
+      "ИТБ2 (1.5)": 2.04,
+      "ИТМ2 (1.5)": 1.78
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "team_totals:1:1.5": {
+     "market_key": "team_totals",
+     "pinnacle": {
+      "ИТБ1 (1.5)": 2.03,
+      "ИТМ1 (1.5)": 1.79
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "b02cc0fc14e0a0b74035b261495338eb",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Colchester United",
+   "away": "Crawley Town",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 1.92,
+    "away": 3.7,
+    "draw": 3.45
+   },
+   "totals": {
+    "ТБ (2.5)": 1.81,
+    "ТМ (2.5)": 1.9
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.98,
+      "П2": 3.8,
+      "Х": 3.6
+     },
+     "soft_best": {
+      "П1": 1.95,
+      "П2": 3.75,
+      "Х": 3.55
+     },
+     "soft_books": {
+      "П1": "888sport",
+      "П2": "Coolbet",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П1": 1.92,
+      "П2": 3.7,
+      "Х": 3.45
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "LeoVegas (SE)": 1.95,
+       "888sport": 1.95,
+       "William Hill": 1.95,
+       "Coolbet": 1.93,
+       "Nordic Bet": 1.92,
+       "Betsson": 1.92,
+       "Unibet (SE)": 1.91,
+       "Unibet (NL)": 1.91
+      },
+      "П2": {
+       "Tipico": 3.8,
+       "Coolbet": 3.75,
+       "Unibet (SE)": 3.7,
+       "Unibet (NL)": 3.7,
+       "Nordic Bet": 3.7,
+       "Betsson": 3.7,
+       "1xBet": 3.69,
+       "Marathon Bet": 3.68
+      },
+      "Х": {
+       "Unibet (SE)": 3.55,
+       "Unibet (NL)": 3.55,
+       "1xBet": 3.5,
+       "Coolbet": 3.5,
+       "Marathon Bet": 3.5,
+       "LeoVegas (SE)": 3.45,
+       "Nordic Bet": 3.45,
+       "Betsson": 3.45
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.5)": 1.9,
+      "ТМ (2.5)": 1.93
+     },
+     "soft_best": {
+      "ТБ (2.5)": 1.85,
+      "ТМ (2.5)": 1.96
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Betsson",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.81,
+      "ТМ (2.5)": 1.9
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Nordic Bet": 1.85,
+       "Betsson": 1.85,
+       "1xBet": 1.83,
+       "Marathon Bet": 1.83,
+       "Coolbet": 1.82,
+       "Codere (IT)": 1.8,
+       "LeoVegas (SE)": 1.77,
+       "Unibet (SE)": 1.73
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 1.96,
+       "Unibet (NL)": 1.96,
+       "Tipico": 1.93,
+       "Coolbet": 1.92,
+       "LeoVegas (SE)": 1.91,
+       "1xBet": 1.89,
+       "Marathon Bet": 1.89,
+       "Nordic Bet": 1.88
+      }
+     },
+     "books_count": 11
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.5)": 1.98,
+      "Ф2 (+0.5)": 1.88
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "25a02894ed0deb2521cb3f46d17ec5fc",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Crewe Alexandra",
+   "away": "Tranmere Rovers",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 2.52,
+    "away": 2.49,
+    "draw": 3.42
+   },
+   "totals": {
+    "ТБ (2.5)": 1.72,
+    "ТМ (2.5)": 2.02,
+    "ТБ (2.75)": 1.97,
+    "ТМ (2.75)": 1.86
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 2.67,
+      "П2": 2.52,
+      "Х": 3.66
+     },
+     "soft_best": {
+      "П1": 2.63,
+      "П2": 2.51,
+      "Х": 3.52
+     },
+     "soft_books": {
+      "П1": "Unibet (NL)",
+      "П2": "1xBet",
+      "Х": "Marathon Bet"
+     },
+     "soft_median": {
+      "П1": 2.52,
+      "П2": 2.49,
+      "Х": 3.42
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Tipico": 2.65,
+       "Unibet (NL)": 2.63,
+       "Unibet (SE)": 2.63,
+       "Nordic Bet": 2.62,
+       "Betsson": 2.62,
+       "Coolbet": 2.55,
+       "LeoVegas (SE)": 2.5,
+       "Codere (IT)": 2.5
+      },
+      "П2": {
+       "Coolbet": 2.55,
+       "1xBet": 2.51,
+       "Marathon Bet": 2.51,
+       "LeoVegas (SE)": 2.5,
+       "888sport": 2.5,
+       "William Hill": 2.5,
+       "Unibet (NL)": 2.48,
+       "Unibet (SE)": 2.48
+      },
+      "Х": {
+       "1xBet": 3.52,
+       "Marathon Bet": 3.52,
+       "Coolbet": 3.5,
+       "Unibet (NL)": 3.45,
+       "LeoVegas (SE)": 3.45,
+       "Unibet (SE)": 3.45,
+       "Codere (IT)": 3.4,
+       "Nordic Bet": 3.4
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.78,
+      "ТМ (2.5)": 2.05
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (SE)",
+      "ТМ (2.5)": "Tipico"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.72,
+      "ТМ (2.5)": 2.02
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (NL)": 1.78,
+       "Unibet (SE)": 1.78,
+       "1xBet": 1.72,
+       "Nordic Bet": 1.72,
+       "Betsson": 1.72,
+       "Marathon Bet": 1.72,
+       "Coolbet": 1.71,
+       "Codere (IT)": 1.7
+      },
+      "ТМ (2.5)": {
+       "Coolbet": 2.06,
+       "Tipico": 2.05,
+       "1xBet": 2.03,
+       "Marathon Bet": 2.03,
+       "LeoVegas (SE)": 2.02,
+       "Nordic Bet": 2.02,
+       "Betsson": 2.02,
+       "Codere (IT)": 1.99
+      }
+     },
+     "books_count": 10
+    },
+    "spread:+0.00": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (0.0)": 1.98,
+      "Ф2 (-0.0)": 1.87
+     },
+     "soft_best": {
+      "Ф1 (0.0)": 1.85
+     },
+     "soft_books": {
+      "Ф1 (0.0)": "Marathon Bet"
+     },
+     "soft_median": {
+      "Ф1 (0.0)": 1.85
+     },
+     "soft_counts": {
+      "Ф1 (0.0)": 2
+     },
+     "clean_soft_prices": {
+      "Ф1 (0.0)": {
+       "1xBet": 1.85,
+       "Marathon Bet": 1.85
+      }
+     },
+     "books_count": 3
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.97,
+      "ТМ (2.75)": 1.86
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "3be81d88e39056f786fc02faa06465e0",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Swindon Town",
+   "away": "Exeter City",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 2.55,
+    "away": 2.65,
+    "draw": 3.12
+   },
+   "totals": {
+    "ТБ (2.5)": 2.0,
+    "ТМ (2.5)": 1.72,
+    "ТБ (2.25)": 1.85,
+    "ТМ (2.25)": 1.98
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 2.81,
+      "П1": 2.68,
+      "Х": 3.17
+     },
+     "soft_best": {
+      "П2": 2.72,
+      "П1": 2.6,
+      "Х": 3.3
+     },
+     "soft_books": {
+      "П2": "Betsson",
+      "П1": "Tipico",
+      "Х": "Unibet (NL)"
+     },
+     "soft_median": {
+      "П2": 2.65,
+      "П1": 2.55,
+      "Х": 3.12
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Nordic Bet": 2.72,
+       "Betsson": 2.72,
+       "Coolbet": 2.7,
+       "1xBet": 2.67,
+       "Marathon Bet": 2.67,
+       "Unibet (SE)": 2.65,
+       "Unibet (NL)": 2.65,
+       "888sport": 2.62
+      },
+      "П1": {
+       "Coolbet": 2.6,
+       "Tipico": 2.6,
+       "1xBet": 2.56,
+       "Marathon Bet": 2.56,
+       "Unibet (SE)": 2.55,
+       "Unibet (NL)": 2.55,
+       "Nordic Bet": 2.55,
+       "Betsson": 2.55
+      },
+      "Х": {
+       "Unibet (SE)": 3.3,
+       "Unibet (NL)": 3.3,
+       "LeoVegas (SE)": 3.25,
+       "Codere (IT)": 3.2,
+       "Coolbet": 3.15,
+       "1xBet": 3.12,
+       "Marathon Bet": 3.12,
+       "Nordic Bet": 3.1
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 2.08,
+      "ТМ (2.5)": 1.75
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Betsson",
+      "ТМ (2.5)": "Unibet (NL)"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 2.0,
+      "ТМ (2.5)": 1.72
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Nordic Bet": 2.08,
+       "Betsson": 2.08,
+       "1xBet": 2.03,
+       "Marathon Bet": 2.03,
+       "Coolbet": 2.02,
+       "Codere (IT)": 1.99,
+       "LeoVegas (SE)": 1.95,
+       "Unibet (SE)": 1.93
+      },
+      "ТМ (2.5)": {
+       "Unibet (SE)": 1.75,
+       "Unibet (NL)": 1.75,
+       "Coolbet": 1.74,
+       "LeoVegas (SE)": 1.73,
+       "1xBet": 1.72,
+       "Marathon Bet": 1.72,
+       "Tipico": 1.72,
+       "Codere (IT)": 1.7
+      }
+     },
+     "books_count": 10
+    },
+    "spread:+0.00": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (-0.0)": 1.97,
+      "Ф1 (0.0)": 1.88
+     },
+     "soft_best": {
+      "Ф1 (0.0)": 1.82
+     },
+     "soft_books": {
+      "Ф1 (0.0)": "Marathon Bet"
+     },
+     "soft_median": {
+      "Ф1 (0.0)": 1.82
+     },
+     "soft_counts": {
+      "Ф1 (0.0)": 2
+     },
+     "clean_soft_prices": {
+      "Ф1 (0.0)": {
+       "1xBet": 1.82,
+       "Marathon Bet": 1.82
+      }
+     },
+     "books_count": 3
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.85,
+      "ТМ (2.25)": 1.98
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "e52fb0686f4fa0a94191be3c45ea8620",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "York City",
+   "away": "Fleetwood Town",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 2.05,
+    "away": 3.26,
+    "draw": 3.46
+   },
+   "totals": {
+    "ТБ (2.5)": 1.65,
+    "ТМ (2.5)": 2.07,
+    "ТБ (2.75)": 1.85,
+    "ТМ (2.75)": 1.99
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П2": 3.41,
+      "П1": 2.08,
+      "Х": 3.68
+     },
+     "soft_best": {
+      "П2": 3.4,
+      "П1": 2.08,
+      "Х": 3.6
+     },
+     "soft_books": {
+      "П2": "Unibet (SE)",
+      "П1": "Betsson",
+      "Х": "Tipico"
+     },
+     "soft_median": {
+      "П2": 3.26,
+      "П1": 2.05,
+      "Х": 3.46
+     },
+     "soft_counts": {
+      "П2": 12,
+      "П1": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П2": {
+       "Unibet (NL)": 3.4,
+       "Unibet (SE)": 3.4,
+       "1xBet": 3.3,
+       "Coolbet": 3.3,
+       "Tipico": 3.3,
+       "Marathon Bet": 3.28,
+       "Nordic Bet": 3.25,
+       "Betsson": 3.25
+      },
+      "П1": {
+       "Nordic Bet": 2.08,
+       "Betsson": 2.08,
+       "LeoVegas (SE)": 2.05,
+       "1xBet": 2.05,
+       "Coolbet": 2.05,
+       "888sport": 2.05,
+       "William Hill": 2.05,
+       "Codere (IT)": 2.04
+      },
+      "Х": {
+       "Coolbet": 3.6,
+       "Tipico": 3.6,
+       "Unibet (NL)": 3.5,
+       "LeoVegas (SE)": 3.5,
+       "Unibet (SE)": 3.5,
+       "1xBet": 3.46,
+       "Marathon Bet": 3.46,
+       "Codere (IT)": 3.45
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.7,
+      "ТМ (2.5)": 2.18
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Marathon Bet",
+      "ТМ (2.5)": "Betsson"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.65,
+      "ТМ (2.5)": 2.07
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 9,
+      "ТМ (2.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 1.7,
+       "Marathon Bet": 1.7,
+       "Unibet (NL)": 1.66,
+       "Unibet (SE)": 1.66,
+       "Codere (IT)": 1.65,
+       "Nordic Bet": 1.65,
+       "Betsson": 1.65,
+       "LeoVegas (SE)": 1.64
+      },
+      "ТМ (2.5)": {
+       "Nordic Bet": 2.18,
+       "Betsson": 2.18,
+       "Tipico": 2.15,
+       "LeoVegas (SE)": 2.08,
+       "Codere (IT)": 2.07,
+       "Unibet (NL)": 2.06,
+       "Unibet (SE)": 2.06,
+       "1xBet": 2.06
+      }
+     },
+     "books_count": 9
+    },
+    "spread:-0.25": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф2 (+0.25)": 2.05,
+      "Ф1 (-0.25)": 1.82
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.75": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.75)": 1.85,
+      "ТМ (2.75)": 1.99
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "30411248ee424a2624dc992759a11e7a",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Grimsby Town",
+   "away": "Oldham Athletic",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 1.7,
+    "away": 4.17,
+    "draw": 3.83
+   },
+   "totals": {
+    "ТБ (2.5)": 1.62,
+    "ТМ (2.5)": 2.16,
+    "ТБ (3.0)": 2.04,
+    "ТМ (3.0)": 1.81
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.74,
+      "П2": 4.29,
+      "Х": 4.18
+     },
+     "soft_best": {
+      "П1": 1.7,
+      "П2": 4.3,
+      "Х": 3.9
+     },
+     "soft_books": {
+      "П1": "LeoVegas (SE)",
+      "П2": "Tipico",
+      "Х": "1xBet"
+     },
+     "soft_median": {
+      "П1": 1.7,
+      "П2": 4.17,
+      "Х": 3.83
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (SE)": 1.7,
+       "LeoVegas (SE)": 1.7,
+       "Unibet (NL)": 1.7,
+       "Codere (IT)": 1.7,
+       "1xBet": 1.7,
+       "Nordic Bet": 1.7,
+       "Betsson": 1.7,
+       "Coolbet": 1.7
+      },
+      "П2": {
+       "Coolbet": 4.3,
+       "Tipico": 4.3,
+       "1xBet": 4.25,
+       "Nordic Bet": 4.25,
+       "Betsson": 4.25,
+       "Marathon Bet": 4.25,
+       "Unibet (SE)": 4.1,
+       "LeoVegas (SE)": 4.1
+      },
+      "Х": {
+       "Coolbet": 4.0,
+       "1xBet": 3.9,
+       "Marathon Bet": 3.9,
+       "Tipico": 3.9,
+       "Nordic Bet": 3.85,
+       "Betsson": 3.85,
+       "LeoVegas (SE)": 3.8,
+       "888sport": 3.8
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.68,
+      "ТМ (2.5)": 2.22
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (NL)",
+      "ТМ (2.5)": "Betsson"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.62,
+      "ТМ (2.5)": 2.16
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 9,
+      "ТМ (2.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (SE)": 1.68,
+       "Unibet (NL)": 1.68,
+       "1xBet": 1.64,
+       "Marathon Bet": 1.64,
+       "LeoVegas (SE)": 1.62,
+       "Nordic Bet": 1.62,
+       "Betsson": 1.62,
+       "Codere (IT)": 1.61
+      },
+      "ТМ (2.5)": {
+       "Nordic Bet": 2.22,
+       "Betsson": 2.22,
+       "Tipico": 2.2,
+       "1xBet": 2.16,
+       "Marathon Bet": 2.16,
+       "Codere (IT)": 2.13,
+       "LeoVegas (SE)": 2.12,
+       "Unibet (SE)": 2.02
+      }
+     },
+     "books_count": 9
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 2.04,
+      "ТМ (3.0)": 1.81
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:-0.75": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.75)": 1.94,
+      "Ф2 (+0.75)": 1.9
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "e13599e04b0fe53570c72c586353ebc9",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Newport County",
+   "away": "Shrewsbury Town",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 1.91,
+    "away": 3.81,
+    "draw": 3.38
+   },
+   "totals": {
+    "ТБ (2.5)": 1.96,
+    "ТМ (2.5)": 1.75,
+    "ТБ (2.25)": 1.8,
+    "ТМ (2.25)": 2.05
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 1.92,
+      "П2": 4.04,
+      "Х": 3.61
+     },
+     "soft_best": {
+      "П1": 1.95,
+      "П2": 3.95,
+      "Х": 3.4
+     },
+     "soft_books": {
+      "П1": "Unibet (NL)",
+      "П2": "Nordic Bet",
+      "Х": "Nordic Bet"
+     },
+     "soft_median": {
+      "П1": 1.91,
+      "П2": 3.81,
+      "Х": 3.38
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (SE)": 1.95,
+       "Unibet (NL)": 1.95,
+       "Coolbet": 1.93,
+       "LeoVegas (SE)": 1.92,
+       "1xBet": 1.91,
+       "888sport": 1.91,
+       "William Hill": 1.91,
+       "Marathon Bet": 1.89
+      },
+      "П2": {
+       "Tipico": 4.1,
+       "Nordic Bet": 3.95,
+       "Betsson": 3.95,
+       "Coolbet": 3.85,
+       "1xBet": 3.84,
+       "Marathon Bet": 3.82,
+       "888sport": 3.8,
+       "William Hill": 3.8
+      },
+      "Х": {
+       "LeoVegas (SE)": 3.4,
+       "Nordic Bet": 3.4,
+       "Betsson": 3.4,
+       "Coolbet": 3.4,
+       "Tipico": 3.4,
+       "1xBet": 3.38,
+       "Marathon Bet": 3.38,
+       "Codere (IT)": 3.35
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.99,
+      "ТМ (2.5)": 1.77
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Marathon Bet",
+      "ТМ (2.5)": "Tipico"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.96,
+      "ТМ (2.5)": 1.75
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 10,
+      "ТМ (2.5)": 10
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "1xBet": 1.99,
+       "Marathon Bet": 1.99,
+       "Nordic Bet": 1.98,
+       "Betsson": 1.98,
+       "Coolbet": 1.97,
+       "Unibet (SE)": 1.95,
+       "Unibet (NL)": 1.95,
+       "LeoVegas (SE)": 1.95
+      },
+      "ТМ (2.5)": {
+       "Coolbet": 1.78,
+       "Tipico": 1.77,
+       "LeoVegas (SE)": 1.75,
+       "1xBet": 1.75,
+       "Nordic Bet": 1.75,
+       "Betsson": 1.75,
+       "Marathon Bet": 1.75,
+       "Unibet (SE)": 1.73
+      }
+     },
+     "books_count": 10
+    },
+    "spread:-0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (-0.5)": 1.92,
+      "Ф2 (+0.5)": 1.93
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    },
+    "totals:2.25": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (2.25)": 1.8,
+      "ТМ (2.25)": 2.05
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  },
+  {
+   "event_id": "f66bf158474904f31c9c95c446bf7a1f",
+   "sport": "Футбол",
+   "league": "Вторая лига Англии",
+   "tier": "lower",
+   "espn_path": "soccer/eng.4",
+   "sport_key": "soccer_england_league2",
+   "time_scope": "regular_time",
+   "home": "Rochdale",
+   "away": "Salford City",
+   "commence_utc": "2026-12-29T19:45:00+00:00",
+   "commence_time": "2026-12-29T19:45:00+00:00",
+   "kickoff_msk": "29.12 22:45 МСК",
+   "bookmakers": 17,
+   "h2h": {
+    "home": 3.43,
+    "away": 1.91,
+    "draw": 3.65
+   },
+   "totals": {
+    "ТБ (2.5)": 1.58,
+    "ТМ (2.5)": 2.27,
+    "ТБ (3.0)": 1.99,
+    "ТМ (3.0)": 1.85
+   },
+   "market_groups": {
+    "h2h": {
+     "market_key": "h2h",
+     "pinnacle": {
+      "П1": 3.42,
+      "П2": 1.94,
+      "Х": 4.17
+     },
+     "soft_best": {
+      "П1": 3.65,
+      "П2": 1.95,
+      "Х": 3.85
+     },
+     "soft_books": {
+      "П1": "Unibet (NL)",
+      "П2": "William Hill",
+      "Х": "Coolbet"
+     },
+     "soft_median": {
+      "П1": 3.43,
+      "П2": 1.91,
+      "Х": 3.65
+     },
+     "soft_counts": {
+      "П1": 12,
+      "П2": 12,
+      "Х": 12
+     },
+     "clean_soft_prices": {
+      "П1": {
+       "Unibet (SE)": 3.65,
+       "Unibet (NL)": 3.65,
+       "Nordic Bet": 3.55,
+       "Betsson": 3.55,
+       "Tipico": 3.5,
+       "1xBet": 3.44,
+       "Marathon Bet": 3.42,
+       "Coolbet": 3.4
+      },
+      "П2": {
+       "888sport": 1.95,
+       "William Hill": 1.95,
+       "Coolbet": 1.93,
+       "LeoVegas (SE)": 1.92,
+       "Nordic Bet": 1.92,
+       "Betsson": 1.92,
+       "Codere (IT)": 1.9,
+       "1xBet": 1.89
+      },
+      "Х": {
+       "1xBet": 3.85,
+       "Coolbet": 3.85,
+       "Marathon Bet": 3.85,
+       "Tipico": 3.8,
+       "LeoVegas (SE)": 3.7,
+       "Codere (IT)": 3.7,
+       "Nordic Bet": 3.6,
+       "Betsson": 3.6
+      }
+     },
+     "books_count": 13
+    },
+    "totals:2.5": {
+     "market_key": "totals",
+     "pinnacle": {},
+     "soft_best": {
+      "ТБ (2.5)": 1.62,
+      "ТМ (2.5)": 2.28
+     },
+     "soft_books": {
+      "ТБ (2.5)": "Unibet (NL)",
+      "ТМ (2.5)": "Nordic Bet"
+     },
+     "soft_median": {
+      "ТБ (2.5)": 1.58,
+      "ТМ (2.5)": 2.27
+     },
+     "soft_counts": {
+      "ТБ (2.5)": 9,
+      "ТМ (2.5)": 9
+     },
+     "clean_soft_prices": {
+      "ТБ (2.5)": {
+       "Unibet (SE)": 1.62,
+       "Unibet (NL)": 1.62,
+       "Nordic Bet": 1.6,
+       "Betsson": 1.6,
+       "1xBet": 1.58,
+       "Marathon Bet": 1.58,
+       "Codere (IT)": 1.55,
+       "LeoVegas (SE)": 1.53
+      },
+      "ТМ (2.5)": {
+       "Tipico": 2.3,
+       "Nordic Bet": 2.28,
+       "Betsson": 2.28,
+       "1xBet": 2.27,
+       "Marathon Bet": 2.27,
+       "LeoVegas (SE)": 2.25,
+       "Codere (IT)": 2.25,
+       "Unibet (SE)": 2.12
+      }
+     },
+     "books_count": 9
+    },
+    "totals:3.0": {
+     "market_key": "totals",
+     "pinnacle": {
+      "ТБ (3.0)": 1.99,
+      "ТМ (3.0)": 1.85
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 2
+    },
+    "spread:+0.50": {
+     "market_key": "spreads",
+     "pinnacle": {
+      "Ф1 (+0.5)": 1.91,
+      "Ф2 (-0.5)": 1.94
+     },
+     "soft_best": {},
+     "soft_books": {},
+     "soft_median": {},
+     "soft_counts": {},
+     "clean_soft_prices": {},
+     "books_count": 1
+    }
+   },
+   "_has_team_stats": true
+  }
+ ],
+ "critical_api_failure": false,
+ "failure_reason": "",
+ "credits_spent_stage2": 2
+}

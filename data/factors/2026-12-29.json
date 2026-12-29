@@ -1,0 +1,30 @@
+[
+ {
+  "event_id": "d81204c5ccbb5c398f828485430bd212",
+  "category": "Отставка тренера / Назначение",
+  "fact_ru": "Bristol City получил разрешение на переговоры с главным тренером Oxford Аароном Рэмси по поводу вакантной должности.",
+  "impact_ru": "Неопределенность на тренерском мостике может негативно сказаться на структуре игры и эмоциональном состоянии команды.",
+  "affected_market": "Победа гостей / Фора",
+  "strength": "MEDIUM",
+  "item_ids": [
+   31,
+   32,
+   37
+  ],
+  "sources": [
+   {
+    "publisher": "talkSPORT",
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQRmQ0TnNja2lfZl9FbVRGdFdsQ2ZTSGw1YzlPejhRZDJoVTM5eUNZa0t2OGg3ekxSYmVSS1ZXUEltd3BQV1FNalpFUS1RdnpOSURUc1BYckxYdEpDa1UteWtpZEVsdEQyYjZteVVOT0dadHF1R0xBbDlZWW51X0tjMzR2akpNVFZ3S1Rub2FWUzc?oc=5"
+   },
+   {
+    "publisher": "Bristol Live",
+    "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQ2o0bWJsSzVsMHN6M3Znam9zbTRVRUR0cHFNQmswWWVBSjUxa1IzdS1WVGRBZ3M4T29aYXNMWGlHMERQOTNJVVl5UmVRWGpTZ0FYM1lod2tBSUN5cTMtRnl0NmlHOGdNUE9SLWI5aVFNOTNsSU1WWDRZaGh5Rkc4Szh0ZldXT1dWZThmbUl0clBSZ2xXNDd1cVo3eFFfSTNUbG5NUEp3?oc=5"
+   },
+   {
+    "publisher": "The Scottish Sun",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORUhBTzFhSDhZWTFaNWQwRmY3UzVKS3dQZXhCaWN0Ym82anp3Mm5FVG5GNENYdzhCc0RxbzQ0a3Q0ODVnOGpqN09hc1VJMk9nV0luLU5fb2g0WFFXX1RvRVdKclF2QVFrUVNXbjMxRlQxTmxiX3BZRTNEUV9PRlA2SkRvWlRGY19Ea2NXTEJ5Rlc5ZU1MZkFKWQ?oc=5"
+   }
+  ],
+  "verified": true
+ }
+]
