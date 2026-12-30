@@ -1,0 +1,62 @@
+[
+ {
+  "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
+  "category": "вспышка болезни в команде",
+  "fact_ru": "Crystal Palace подходит к матчу против Борнмута с семью травмированными игроками, включая Жана-Филиппа Матету.",
+  "impact_ru": "Серьезный кадровый дефицит может ослабить атакующую мощь и глубину состава хозяев.",
+  "affected_market": "1X2, Handicap, Total Goals",
+  "strength": "HIGH",
+  "item_ids": [
+   1,
+   3,
+   9,
+   14
+  ],
+  "sources": [
+   {
+    "publisher": "Dave.Sport",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1xdEd3eXBaelZ6LWVYX0pGM2IxQ0VhSW9CTkxybHlxN2xVRGdXUFVTZlVwLTNNZThZZHhHdGZrWjZzOXR4cGRESElnYlEtdGZDVUgyanMwREFoSWFoOUkxU3ZvTXFEQ0hGRUE?oc=5"
+   },
+   {
+    "publisher": "Tu Futbolero",
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWlg5WGt0ZFlMZUxibGJVQ185VlZWeVh6YnZfZ190Z3BBd2tmbUlxSkhtc1VHWEJpOU5rLTVEYVVuZ2VGODIySFRGeGIwT1BOMUZoZnA2U0NMemZnNm5wc0h3cjZudnEtQ3l2aHhTdEZuTjNDUnBFZm9kc3FjWXBMMFg5dG1GSWlyQ2NKcl9tazBocGEyRWpwTmpJWHFpMXdH?oc=5"
+   },
+   {
+    "publisher": "Tu Futbolero",
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWlg5WGt0ZFlMZUxibGJVQ185VlZWeVh6YnZfZ190Z3BBd2tmbUlxSkhtc1VHWEJpOU5rLTVEYVVuZ2VGODIySFRGeGIwT1BOMUZoZnA2U0NMemZnNm5wc0h3cjZudnEtQ3l2aHhTdEZuTjNDUnBFZm9kc3FjWXBMMFg5dG1GSWlyQ2NKcl9tazBocGEyRWpwTmpJWHFpMXdH?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "dd26c58d8d16d61459d2f466db206ed5",
+  "category": "отставка тренера накануне",
+  "fact_ru": "В «Фулхэме» наблюдается разлад в раздевалке, а главный тренер Альваро Арбелоа находится на грани увольнения после разгромного поражения.",
+  "impact_ru": "Нестабильная атмосфера и возможная смена руководства могут привести к потере концентрации и слаженности игроков.",
+  "affected_market": "1X2, Team Total Goals",
+  "strength": "HIGH",
+  "item_ids": [
+   17,
+   18,
+   19,
+   21,
+   22,
+   23
+  ],
+  "sources": [
+   {
+    "publisher": "Sky Sports",
+    "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPdEExTWw2UGg2SHMyVHFETU5qWlpLWUtoRXlJUTMtZ1BwTXdPZWVPVTQtN0JxSElKYTB5Q0U0Rm5HdWdHb2JOUEwxSFFycnJJX1NQbGdXTTItb2EzT0o1a2tocEtaMDBfbHdEM1JlNTlqSzliMlNGZWY2LU1BclBaX1dKcjBZamVFX1ByTWhMQVRRWlduVEpWYW1vNHVjcFJfeU5IUnZFOTA2Z3R6WUNtWTdxUEN5YXlhVDlMRExGOFZNbm9zN2twMmpveXVYbUVXQkp4LU05bmR3b2d0dHFWZlh4OFFVRUxKTk9zcQ?oc=5"
+   },
+   {
+    "publisher": "The Sun",
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONDNUQXJnWXpzSWFnRi1mTFFCQklQd0p3c003bzljRE5Lc2Y5TENTa0d3TXpSMGJTdHJVZVdpQm4yN3ByN1JpVGhkWjkwemU3U0FPaERyOGdNR0lOQkZBRXh1cU1taEN3amNTNmMzOTVCN2JQQWs4MzNRX2JYemdLa0xGMGs0TW9kcFRPSEp5S0JuYjA1Tnc?oc=5"
+   },
+   {
+    "publisher": "talkSPORT",
+    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGY0NGbHkzWnVLUEN2TWkybmxkNHZCeXotNF91TWNwa1BpOUFWYzJoOFMxazhUQTcyTXRMREFuQWFyMXpjSmZhaUNIN19TSllEQzFIM21RYjRYdVM3SVhsT09ONWpJdng1VUlvaERhOF9KWG1wdEhyNk5QRXpHWk0?oc=5"
+   }
+  ],
+  "verified": true
+ }
+]

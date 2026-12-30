@@ -2,8 +2,8 @@
   "cooldowns": {
     "tool:google_search": {
       "status": 429,
-      "reason": "google_search failed on 4 model(s)",
-      "cooldown_until": "2026-12-29T20:26:47+00:00"
+      "reason": "google_search failed on 3 model(s)",
+      "cooldown_until": "2026-12-30T20:26:40+00:00"
     },
     "model:gemini-3.1-pro-preview": {
       "status": 429,

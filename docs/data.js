@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "30.12.2026 01:03 МСК",
+  "updated_at": "30.12.2026 11:28 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -572,6 +572,55 @@ window.PRO_SPORTIK_DATA = {
       "clv_captured_at": "2026-12-29T19:30+00:00",
       "score": "0:3",
       "match_est_xg": 2.89
+    },
+    {
+      "id": "2026-12-30-01",
+      "event_id": "614e16c3fea8e90c03ccb61f5f66eea7",
+      "sport_key": "soccer_epl",
+      "espn_path": "soccer/eng.1",
+      "commence_utc": "2026-12-30T19:30:00+00:00",
+      "commence_time": "2026-12-30T19:30:00+00:00",
+      "date": "2026-12-30",
+      "sport": "Футбол",
+      "league": "Английская Премьер-лига",
+      "match": "Кристал Пэлас — Борнмут",
+      "home_en": "Crystal Palace",
+      "away_en": "Bournemouth",
+      "kickoff": "30.12 22:30 МСК",
+      "market": "ТБ (2.5)",
+      "market_key": "totals",
+      "market_type": "Тотал",
+      "selection_path": "C",
+      "time_scope": "regular_time",
+      "odds_bucket": "1.60-1.79",
+      "odds": 1.77,
+      "open_odds": 1.77,
+      "odds_open": 1.77,
+      "bookmaker": "Betsson",
+      "sharp_odds": null,
+      "fair_odds": 1.6,
+      "math_prob": 0.6234,
+      "math_edge_pct": 10.35,
+      "ewma_edge_pct": 23.09,
+      "expected_total": 3.59,
+      "close_odds": null,
+      "odds_close": null,
+      "clv_pct": null,
+      "reg_score": null,
+      "final_score": null,
+      "profit_units": 0.0,
+      "triggers": [
+        "ewma_market_liquid",
+        "off_table_factor"
+      ],
+      "key_factors": [
+        "Математический перевес 10.35% над линией при расчётном тотале 3.59 гола",
+        "Кадровые потери хозяев ослабляют структуру обороны против сверхинтенсивной атаки «Борнмута»"
+      ],
+      "stake": 20,
+      "status": "PENDING",
+      "reasoning": "Модель фиксирует устойчивый перевес по коэффициенту 1.77 при справедливом значении 1.60 (по Пуассону 1.44). «Борнмут» генерирует высокий темп и xG на пространстве, а кадровый дефицит «Кристал Пэлас» увеличивает вероятность ошибок в оборонительной линии, компенсируя возможное снижение атакующего потенциала хозяев.",
+      "published": true
     }
   ],
   "clv_summary": {
