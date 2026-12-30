@@ -2,7 +2,7 @@
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "30.12.2026 11:28 МСК",
+  "updated_at": "30.12.2026 22:30 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -603,9 +603,9 @@
       "math_edge_pct": 10.35,
       "ewma_edge_pct": 23.09,
       "expected_total": 3.59,
-      "close_odds": null,
-      "odds_close": null,
-      "clv_pct": null,
+      "close_odds": 1.86,
+      "odds_close": 1.86,
+      "clv_pct": -4.84,
       "reg_score": null,
       "final_score": null,
       "profit_units": 0.0,
@@ -620,12 +620,13 @@
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Модель фиксирует устойчивый перевес по коэффициенту 1.77 при справедливом значении 1.60 (по Пуассону 1.44). «Борнмут» генерирует высокий темп и xG на пространстве, а кадровый дефицит «Кристал Пэлас» увеличивает вероятность ошибок в оборонительной линии, компенсируя возможное снижение атакующего потенциала хозяев.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2026-12-30T19:30+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 11,
-    "avg_clv_pct": 1.4,
+    "tracked_count": 12,
+    "avg_clv_pct": 0.88,
     "positive_clv_count": 6
   },
   "learning_meta": {
