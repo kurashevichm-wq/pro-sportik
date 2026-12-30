@@ -105,5 +105,7 @@
       "expires_at": "2027-01-13"
     }
   ],
-  "deserved_fail_streaks": {}
+  "deserved_fail_streaks": {
+    "West Bromwich Albion": 1
+  }
 }
