@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "01.01.2027 11:26 МСК",
+  "updated_at": "01.01.2027 17:27 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -655,9 +655,9 @@ window.PRO_SPORTIK_DATA = {
       "math_edge_pct": 6.07,
       "ewma_edge_pct": 16.03,
       "expected_total": 2.84,
-      "close_odds": null,
-      "odds_close": null,
-      "clv_pct": null,
+      "close_odds": 2.02,
+      "odds_close": 2.02,
+      "clv_pct": 6.44,
       "reg_score": null,
       "final_score": null,
       "profit_units": 0.0,
@@ -671,13 +671,14 @@ window.PRO_SPORTIK_DATA = {
       "stake": 20,
       "status": "PENDING",
       "reasoning": "Математическая модель EWMA фиксирует существенную недооценку результативности (справедливый коэффициент 1.85–2.03 против рыночной котировки 2.15). Обе команды регулярно создают моменты за счет фланговой активности, а плотный график матчей традиционно снижает концентрацию защитных линий во вторых таймах.",
-      "published": true
+      "published": true,
+      "clv_captured_at": "2027-01-01T14:27+00:00"
     }
   ],
   "clv_summary": {
-    "tracked_count": 12,
-    "avg_clv_pct": 0.88,
-    "positive_clv_count": 6
+    "tracked_count": 13,
+    "avg_clv_pct": 1.31,
+    "positive_clv_count": 7
   },
   "learning_meta": {
     "updated_at": "31.12.2026 01:10 МСК",
