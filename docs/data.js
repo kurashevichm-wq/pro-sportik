@@ -2,7 +2,7 @@ window.PRO_SPORTIK_DATA = {
   "starting_bank": 1000,
   "flat_stake": 20,
   "channel_url": "https://t.me/pro_sportik_ai",
-  "updated_at": "31.12.2026 01:10 МСК",
+  "updated_at": "01.01.2027 11:26 МСК",
   "picks": [
     {
       "id": "2026-12-15-01",
@@ -624,6 +624,54 @@ window.PRO_SPORTIK_DATA = {
       "clv_captured_at": "2026-12-30T19:30+00:00",
       "score": "0:2",
       "match_est_xg": 3.01
+    },
+    {
+      "id": "2027-01-01-01",
+      "event_id": "1bc2adecf74f1d68e8e32c5d96fdba5b",
+      "sport_key": "soccer_efl_champ",
+      "espn_path": "soccer/eng.2",
+      "commence_utc": "2027-01-01T15:00:00+00:00",
+      "commence_time": "2027-01-01T15:00:00+00:00",
+      "date": "2027-01-01",
+      "sport": "Футбол",
+      "league": "Чемпионшип (Англия)",
+      "match": "Вест Бромвич — Сток Сити",
+      "home_en": "West Bromwich Albion",
+      "away_en": "Stoke City",
+      "kickoff": "01.01 18:00 МСК",
+      "market": "ТБ (2.5)",
+      "market_key": "totals",
+      "market_type": "Тотал",
+      "selection_path": "C",
+      "time_scope": "regular_time",
+      "odds_bucket": "2.00+",
+      "odds": 2.15,
+      "open_odds": 2.15,
+      "odds_open": 2.15,
+      "bookmaker": "Coolbet",
+      "sharp_odds": null,
+      "fair_odds": 2.03,
+      "math_prob": 0.4933,
+      "math_edge_pct": 6.07,
+      "ewma_edge_pct": 16.03,
+      "expected_total": 2.84,
+      "close_odds": null,
+      "odds_close": null,
+      "clv_pct": null,
+      "reg_score": null,
+      "final_score": null,
+      "profit_units": 0.0,
+      "triggers": [
+        "ewma_market_liquid"
+      ],
+      "key_factors": [
+        "Модельный расчетный тотал матча составляет 2.84 гола при коэффициенте 2.15 с перевесом более 6%",
+        "Атакующий профиль команд в Чемпионшипе и накопленная усталость обороны в новогоднем цикле способствуют открытой игре"
+      ],
+      "stake": 20,
+      "status": "PENDING",
+      "reasoning": "Математическая модель EWMA фиксирует существенную недооценку результативности (справедливый коэффициент 1.85–2.03 против рыночной котировки 2.15). Обе команды регулярно создают моменты за счет фланговой активности, а плотный график матчей традиционно снижает концентрацию защитных линий во вторых таймах.",
+      "published": true
     }
   ],
   "clv_summary": {
