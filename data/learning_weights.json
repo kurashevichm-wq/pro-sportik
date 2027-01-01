@@ -1,5 +1,5 @@
 {
-  "updated_at": "31.12.2026 01:10 МСК",
+  "updated_at": "02.01.2027 00:59 МСК",
   "min_samples_rule": 15,
   "segments": {
     "league::НХЛ": {
@@ -133,11 +133,11 @@
       "required_edge_pct": 1.5
     },
     "odds::2.00+": {
-      "count": 6,
+      "count": 7,
       "wins": 2,
-      "losses": 4,
-      "roi_pct": -31.83,
-      "avg_clv_pct": -0.38,
+      "losses": 5,
+      "roi_pct": -41.57,
+      "avg_clv_pct": 0.59,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
@@ -243,11 +243,11 @@
       "required_edge_pct": 1.5
     },
     "market::Тотал": {
-      "count": 4,
+      "count": 5,
       "wins": 2,
-      "losses": 2,
-      "roi_pct": 2.25,
-      "avg_clv_pct": -0.94,
+      "losses": 3,
+      "roi_pct": -18.2,
+      "avg_clv_pct": 0.53,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
@@ -263,11 +263,11 @@
       "required_edge_pct": 1.5
     },
     "trigger::ewma_market_liquid": {
-      "count": 4,
+      "count": 5,
       "wins": 2,
-      "losses": 2,
-      "roi_pct": 2.25,
-      "avg_clv_pct": -0.94,
+      "losses": 3,
+      "roi_pct": -18.2,
+      "avg_clv_pct": 0.53,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
@@ -293,21 +293,21 @@
       "required_edge_pct": 1.5
     },
     "league::Чемпионшип (Англия)": {
-      "count": 1,
+      "count": 2,
       "wins": 1,
-      "losses": 0,
-      "roi_pct": 104.0,
-      "avg_clv_pct": 0.99,
+      "losses": 1,
+      "roi_pct": 2.0,
+      "avg_clv_pct": 3.72,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
     },
     "combo::Чемпионшип (Англия)::Тотал": {
-      "count": 1,
+      "count": 2,
       "wins": 1,
-      "losses": 0,
-      "roi_pct": 104.0,
-      "avg_clv_pct": 0.99,
+      "losses": 1,
+      "roi_pct": 2.0,
+      "avg_clv_pct": 3.72,
       "status": "NEUTRAL_LEARNING",
       "priority_weight": 1.0,
       "required_edge_pct": 1.5
