@@ -1,0 +1,111 @@
+[
+ {
+  "event_id": "ff08e916069f446df13d7d0f27d89022",
+  "category": "rotation/coach_words",
+  "fact_ru": "Ключевой нападающий «Атлетико» Хулиан Альварес вернулся в состав после пропуска трех матчей.",
+  "impact_ru": "Значительное усиление атакующего потенциала гостей и вариативности в завершающей фазе.",
+  "affected_market": "Победа Атлетико / Индивидуальный тотал Атлетико больше",
+  "strength": "HIGH",
+  "item_ids": [
+   4,
+   5,
+   8,
+   10,
+   14,
+   15
+  ],
+  "sources": [
+   {
+    "publisher": "Mundo Deportivo",
+    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPdmZ6TjZlbWFBT2RULXRHSTExTUZsMWhkU3pVcGtGRmxYM1FmMXlGenJSR2RqY2hoMTZMWksxRjhZZEJEMHhkeUg1ZDJmbTNHeU1tdWhaN1dlTDFXWDJaX1pGX0t2SWlGUDJxQ2JhYk5IaGN6R3N1SWE5VjV6d2lja3luV3U4VEtVWlY4T3BmX0xHVHFKczA4dUR6Mk1kQlVLMWZuc2lJMkk2NDltaUVZSzJhWF9oczhmY0VzaWU2dC1GUVg4NENMcWtfX0swTkg40gHeAUFVX3lxTE9YN0lXdUpFQ0hpLVFfN0NkRkRPM0tEcHZYMzZLd0xZZmxhMFhzU1VZNlVuUm5wVUlnRHFvUVQ4V2prdnh6elk4Y2pRejI2TzVUeUNpazEzMlBIYWczOTM5SU01ZERnTHFSVGZvSUhxMWp0RzlpakRPQ3JHd0FQcTJ0Nm9vbGlNbzR1a2ZDUFlvXy1LR1JpQVA0WGJNcG5yd25hN3BzZ0NUT2hKM0FSbHlHUS01Vjlwd3lMZ1ZOc19GTjU5VEIwR2I5Y1FFTTlFcDNXSWp5OS1VNXd4VGNHZw?oc=5"
+   },
+   {
+    "publisher": "ABC Noticias",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNNzZMN1UzU2U4QnVyanFLOFppWW9rME9jRlZsbjJKeGZTblczZi1GV2tkZzFGUDhnMFk2MU1ucFpQbi1zemlyWFNCU09ZOVJfZGVva0NHNFZ4NG9NWHRIaGlTbVIzQkJfdFEwdF84MlM2Zi00VEY0VzZBRmlJNUdidDB6YTNVTDFNMFdDLVZIVmpDUGVqV0Z1VG1hcHE5SlA0dDEzbmg5ajRuSWZLckIxanpGVQ?oc=5"
+   },
+   {
+    "publisher": "Mundo Deportivo",
+    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPdmZ6TjZlbWFBT2RULXRHSTExTUZsMWhkU3pVcGtGRmxYM1FmMXlGenJSR2RqY2hoMTZMWksxRjhZZEJEMHhkeUg1ZDJmbTNHeU1tdWhaN1dlTDFXWDJaX1pGX0t2SWlGUDJxQ2JhYk5IaGN6R3N1SWE5VjV6d2lja3luV3U4VEtVWlY4T3BmX0xHVHFKczA4dUR6Mk1kQlVLMWZuc2lJMkk2NDltaUVZSzJhWF9oczhmY0VzaWU2dC1GUVg4NENMcWtfX0swTkg40gHeAUFVX3lxTE9YN0lXdUpFQ0hpLVFfN0NkRkRPM0tEcHZYMzZLd0xZZmxhMFhzU1VZNlVuUm5wVUlnRHFvUVQ4V2prdnh6elk4Y2pRejI2TzVUeUNpazEzMlBIYWczOTM5SU01ZERnTHFSVGZvSUhxMWp0RzlpakRPQ3JHd0FQcTJ0Nm9vbGlNbzR1a2ZDUFlvXy1LR1JpQVA0WGJNcG5yd25hN3BzZ0NUT2hKM0FSbHlHUS01Vjlwd3lMZ1ZOc19GTjU5VEIwR2I5Y1FFTTlFcDNXSWp5OS1VNXd4VGNHZw?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "4702c08839779282168d2aa43c5574e3",
+  "category": "illness_outbreak",
+  "fact_ru": "Защитник «Барселоны» Эрик Гарсия пропустил последнюю тренировку из-за гриппа, но включен в заявку.",
+  "impact_ru": "Физическое состояние игрока после болезни может быть неудовлетворительным, что ослабляет глубину обороны.",
+  "affected_market": "Обе забьют — да / Индивидуальный тотал Эспаньола больше",
+  "strength": "MEDIUM",
+  "item_ids": [
+   18,
+   21,
+   24,
+   25,
+   27,
+   28,
+   29,
+   30
+  ],
+  "sources": [
+   {
+    "publisher": "La Vanguardia",
+    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOYTNCbTkyQzI4MXpjQXpoenp3aHhZLUpTZTNTQ2ZZVmREWWUzMlp2X2ZHeWZqMmlOZVh4ZXI0SGI2Q1BNOEJjeDJkWjFfVUdaY1ZTc1B1dUtKRG9rY1dpcmp1SllWZ0U2ZVBvQ0twcFB4aHZpNUZEQ0FVaFNmVHdXaDEzbkxhVVplajd6ZmRiUDF0SEgyNjJFNTZIcDJPUUctWktCSWFpbWhvUFhPME1LZ1RUbVo0bnl3aHVOa2pMbWNxdUlTZzRya1V2ajZqa2Z5dmxsUDBvNlVWM1paREHSAeMBQVVfeXFMUDZKeDNmUm5iS2tSa184M2dGNHZsY2dRVFkxUnkxaEZVWHVfazNLaDVId3Y0bFZ4OVpXOEo5M0pfY0l2WjJSODM4WU52NjNMUldydW1RSk85RWM4d2tvZUF6aTJNOW54MkRqTGRWN0RiTUh0MkJYSFhWTXp2RDFGeW9fZjN6dVo5TXNrcXoyYUgyR1JVc3RsRC1wSTY4UkxWdHhvcmVDRHpXM1FoQjZqTUEtWUM5cVpadmxZd0VDR3BVMG1nUndLZkhmQ1MwS3h0d0dnekFTQnEyY0tOWWx5ajJBeHM?oc=5"
+   },
+   {
+    "publisher": "MARCA",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQmlvVkZ2YlBQRWZ5YUxuX3hCY2g3bWNXYVJEQTY4dFYyRVRfRXlaTkNFYlJZbzBLT1l5anhmOVZuS0Uxejl5M0VsWVBtTGVzU3c5MmVrN0NscFFXZzYwd0lLRUhOcDUtbFBEWXpobGJZbHFoVUlWdTJCZGU5RHdGWC0yVmlJNm9USWJZdnU1Z05YMGp5MFMwNENHa2lwa1hBWXE0R3ViQUNJUdIBqgFBVV95cUxPZkN1N3BvaUo5andMV0RIZHU3Y3lMQm9GMWREYldvdVk2WXI1eG5jbXhCSlFnMlY2TUNmc1I5MGVaVVRlWl9WX1BrVU14UTYxZzdoSlRNRGdNWVZCT1RZWUlkeFByQTFSdGZ4OFNZMXRiY2l2TG9WT3R2Q3pYX3FORE9HOXBPd2NTbWVLbTltcFdHUFh6eWFMU2ZnaUw2alU1Umh4RWRrTlB2QQ?oc=5"
+   },
+   {
+    "publisher": "ABC",
+    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQamN0RlJzNThIbG1semFxUnFqUzU3M1hiMlJhUEpkREhscE1fQ3RIVDljQkN0NVFQVGRtQUlTT1psUjZ5TTl5bGJWTjk2bHM2ak9IUWFTbFdVZ1lKNVBxbWlsOEJBTkJwVjdPM2d6NDJHZHVQNURjRER4NFNsb2NmWGk1ZWtfZHBrTHA1b3lBajBXVjdEcEZQNDdyMzcwc2UxVXdxM241MWRWVjFMNTlzTtIBtgFBVV95cUxOSEtHZm00X3NvMUVRYXV6NEVGUlVsUzJUNnFqSUptdXZoWWllY2lwczBpMjJ6eENzV1lBMkU3WC1KQnB2NzdDeDRjX2YzR21ndmF6NWlyUVJNektkS3FSSGtTVkhoc0t5aUV1dGJZNnJtenAxVnZBVWdmb2trdGlZRjRaMEZSeW4tOGdGRVZvMkZPNzBtQWhsWHM1Z2pmMi11QzNfb2dDblo1TnIzQTdSLXFsSXpCQQ?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "548e3a827dcbe0ca258fc8b87c6cf651",
+  "category": "rotation/coach_words",
+  "fact_ru": "У «Фрозиноне» выбыли из-за травм защитники Ойоно и Монтеризи.",
+  "impact_ru": "Потеря двух игроков оборонительной линии вынуждает тренера использовать экспериментальные сочетания в защите.",
+  "affected_market": "Индивидуальный тотал Ромы больше",
+  "strength": "HIGH",
+  "item_ids": [
+   40,
+   41,
+   43,
+   44,
+   45
+  ],
+  "sources": [
+   {
+    "publisher": "Fantacalcio",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbS1fMVc4STJKR2hwaDBqdXUtc2NoRzAtSmlNa3JrY2h5bkVuWFYzNDdWNlpZMEhoT1Y3VU1RVmtvV2laYUJ6SzlmaURrTXpKNFJpeFZpM0xSSXc2a1d1X1oybFU3WGhSQ1lkanFTeXJVMFZMYkVFeUpXUE5mUDdmRTVkWVp2SHphekhPUl83MXpWUWx4d1lXTWhLYmw4Z3ROOWxTcjR2bno0Z3kxR21tMk5DcTRINDhKYTF4a1lyODZwNUtCMjZRa2dVQURzc0MyR3fSAdcBQVVfeXFMT1ctS1luR1pzY1BGQ2NDS1d3bzg5cC04OGkyTC1jU0oxSjZhaXRyTm9yemx0a3MtZkhNYUgyRldFVFJ5d1g2YmsxenRQOHpVdlVNZ0NkN3ZFWnVKQzdBQnMtNGlKbEZCRHlUZHZ4X2NEQU0zaEQyLWh5eDRvekwtcy1zejRwSHcxRmJRcXdhb0lUQUc5WkItNlE5V3I3LTFCdGluZFZVRjdUZkR2NWdBU0VuWk9GZGdWWWR1WXc5OXB6TnlFcEhPdXdxTDYwejRtWEJqNGtVdkE?oc=5"
+   },
+   {
+    "publisher": "ANSA",
+    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNN01PWjViZ2lXNzYxeEVGZmV2cmd1Ym9IUjVOX1pmd3l4dmgxNUplT0lNUko4LTQ2MGZ3ZlpiY3pvYVh3UkNIandpUGVLWU9hRV9VZkszb2tBb2hVZGk4OHVIT0VyWmZkc0xCcmd2LWpRTHFURVRnWVJsUmpTSWJxcmJ5eWVhSHV3c0FqdFVnc3o5cGJWTS0wckdibTl3em1VOERhWVBlTmJyNVBfUURoR1BCUTRqTXp6WG9TOVpWdXpQLXR1ZVVWaWVtalhqUWljREhLY3hIc2Rxb0NCYnfSAeMBQVVfeXFMT190UHdkT0k1UHRsN2xkU0o1c05DTmhvMlZxRmlwV2ppWHhTRHJIZFNlRGJVdTU1a2NOWFRTYzJDb1FKVlRtSzNoWTAyNzhjMDF3UTUxZ1pBNWJmLTl4X3JIZXB4ekNfV3JKQUN3alU5aE1pN1JvSHdYaVR1MFVGQ0pTSDJhenNJSl9HTXhSZkk2V055NXByUnZ6aUVBV1VlNHpJdzN0TnoyTVFPMjNmanlzSzBTWHhNanZhUVpTdXhyc1M3dlBHdDJkb1VMYUVyRDdjWFJQdW8wQXBYdV85WkxwX2c?oc=5"
+   },
+   {
+    "publisher": "FrosinoneToday",
+    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcmUwVUl6eC1VZW9hb0xuNmxpQTM2ekM4WC1tbjcyd2tUVFN2NUxPaDFrX1lvMEwwTHJYX1N1RnZuSTRzMXZCWms4ZWY2Y2l4OUdET1N0OU5jMkhIZTVpeUlWS28yaG96VUhuSW10YlR5c3AzMlpnbFdjLUdQUFY3bWg0eW1oSE1EUmJTbndKem1IQjBpb01FR0lYMFU3TlFrenIzYUk3MFdWY0ZkUUVSNVZIdGlRdlVVdXZVSFIzcw?oc=5"
+   }
+  ],
+  "verified": true
+ },
+ {
+  "event_id": "ff08e916069f446df13d7d0f27d89022",
+  "category": "Экстремальная погода",
+  "fact_ru": "Прогноз на время матча (Madrid): порывы ветра до 59 км/ч.",
+  "impact_ru": "Мешает комбинационной игре и точным передачам, смещает вероятность к низовому сценарию.",
+  "affected_market": "Тоталы (риск для ТБ)",
+  "strength": "HIGH",
+  "sources": [
+   {
+    "publisher": "Open-Meteo (метеоданные)",
+    "link": "https://open-meteo.com"
+   }
+  ],
+  "verified": true
+ }
+]
